@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="1.introduction">1. Introduction</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#1.introduction">1. Introduction</a>
+<ul>
+<li><a href="#whatrenkubasicis">What RenkuBASIC is</a>
+<ul>
+<li><a href="#runningaprogram">Running a program</a></li>
+</ul>
+</li>
+<li><a href="#afirstprogram">A first program</a></li>
+<li><a href="#directmode">Direct mode</a></li>
+<li><a href="#command-lineoptions">Command-line options</a></li>
+<li><a href="#programstructure">Program structure</a>
+<ul>
+<li><a href="#labels">Labels</a></li>
+<li><a href="#comments">Comments</a></li>
+</ul>
+</li>
+<li><a href="#expressionsandconditions">Expressions and conditions</a></li>
+<li><a href="#numericandstringliterals">Numeric and string literals</a></li>
+<li><a href="#errors">Errors</a></li>
+<li><a href="#endingaprogram">Ending a program</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="whatrenkubasicis">What RenkuBASIC is</h2>
+
+<p>RenkuBASIC is a traditional BASIC interpreter with a modern graphical
+interface. It understands the classicall BASIC constructs - line numbers, <code>goto</code>
+, <code>gosub</code>, <code>read</code>/<code>data</code>, string variables ending in <code>$</code> - and adds proper
+subroutines and functions, libraries, arrays, structured loops, and direct
+access to the RenkuOS user interface.</p>
+
+<p>It is based on <a href="https://github.com/lorglas/yab">yab</a>, which in turn is based on
+<a href="https://github.com/marcIhm/yabasic">yabasic</a>. Programs written for yab usually
+run unchanged. yabasic programs will run as long as they don&#8217;t invoke the
+&#8220;graphic-window&#8221;. RenkuBASIC is the RenkuOS edition of this programming
+tradition: the graphical commands speak the RenkuOS API, the interpreter
+registers itself as a RenkuOS application, and a small launcher stub gives each
+program its own Deskbar and &#8220;Recent applications&#8221; entry (see
+<a href="Appendix-D.html">Appendix D</a>).</p>
+
+<p>RenkuBASIC consists of the <code>renkubasic</code> executable and the <code>librenkubasic.so</code>
+library. That&#8217;s all you really need. There is one interpreter for console and
+GUI programs. A program that opens no window behaves like any terminal BASIC;
+one that opens a window gets a RenkuOS application, whichever tradition it
+uses. RenkuBASIC can execute this 50-year old CLi code:</p>
+
+<figure>
+<img src="../manual-images/1.2.png" alt="Hammurabi" />
+<figcaption>Hammurabi</figcaption>
+</figure>
+
+<p>and it can create a modern GUI program loaded to the gills with fully
+functional widgets:</p>
+
+<figure>
+<img src="../manual-images/1.3.png" alt="AllInOne" />
+<figcaption>AllInOne</figcaption>
+</figure>
+
+<p>and anything in between.</p>
+
+<h3 id="runningaprogram">Running a program</h3>
+
+<p>Write your program in a text editor and save it with the extension <code>.yab</code>, for
+example <code>Hello.yab</code>. Then run it from a Terminal:</p>
+
+<pre><code class="sh">renkubasic Hello.yab
+</code></pre>
+
+<p>A program can also be started from Tracker by making <code>renkubasic</code> the program
+that opens <code>.yab</code> files, or by building a launcher stub for it (see
+<a href="Appendix-D.html">Appendix D</a>).</p>
+
+<p>The interpreter reads the file, compiles it, and runs it. Errors are reported
+with the line number and the offending text; nothing runs until the whole
+program has been parsed and compiled, so a syntax error anywhere prevents the
+program from starting.</p>
+
+<p>An Integrated Development Environment is a more sophisticated text editor, in
+which you can run your program at the touch of a button. RenkuBASIC does not
+ship with an IDE. That does not mean that there will never be one, just that
+any IDE&#8217;s we develop for the language will be shipped in separate packages.</p>
+
+<h2 id="afirstprogram">A first program</h2>
+
+<p>Save this as <code>Hello.yab</code> (or <code>test.bas</code>, or whatever you like, really), and run
+it:</p>
+
+<pre><code class="basic">print &quot;Hello, world!&quot;
+name$ = &quot;RenkuBASIC&quot;
+print &quot;This is &quot; + name$
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.0.png" alt="Our first program!" />
+<figcaption>Our first program!</figcaption>
+</figure>
+
+<p><code>print</code> writes to the Terminal window (see <a href="07-Console_printing.html">chapter 7</a>
+). The second line assigns a string to the variable <code>name$</code>; the <code>$</code> marks a
+string variable, and a variable without it holds a number.</p>
+
+<p>Every RenkuBASIC program is a RenkuOS application, so it has a MIME signature:
+<code>application/x-vnd.renkubasic-app</code>, unless the program names its own in a
+comment near the top of the file.</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+print &quot;Hello, world!&quot;
+name$ = &quot;RenkuBASIC&quot;
+print &quot;This is &quot; + name$
+</code></pre>
+
+<p>Other programs use the signature to send this one a message (see <code>message send</code>
+in <a href="10-Windows.html#message-send">chapter 10</a>). Two applications cannot share a
+signature, so a program that has to run beside another one needs a signature of
+its own. The interpreter carries no signature resource, so it never warns about
+a mismatch.</p>
+
+<h2 id="directmode">Direct mode</h2>
+
+<p>Started without a file name, RenkuBASIC reads a program from the keyboard and
+runs it as soon as you type Return twice:</p>
+
+<pre><code class="sh">renkubasic
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.1.png" alt="direct mode" />
+<figcaption>direct mode</figcaption>
+</figure>
+
+<p>This is meant for quick experiments: the program cannot be saved, so use an
+editor for anything you want to keep.</p>
+
+<h2 id="command-lineoptions">Command-line options</h2>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option   </th>
+	<th>Meaning                   </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\-help</code>   </td>
+	<td>short help; <code>\-help-usage</code> and <code>\-help-license</code> print the usage and the licence </td>
+</tr>
+<tr>
+	<td><code>\-version</code>  </td>
+	<td>print the version and exit              </td>
+</tr>
+<tr>
+	<td><code>\-execute COMMANDS</code></td>
+	<td>run the commands given as one string, e.g. <code>renkubasic -execute &quot;print 2+2&quot;</code>  </td>
+</tr>
+<tr>
+	<td><code>\-check</code>  </td>
+	<td>compile only and report possible compatibility problems       </td>
+</tr>
+<tr>
+	<td><code>\-docu NAME</code> </td>
+	<td>print the embedded documentation of a program or library (see <code>doc</code>)    </td>
+</tr>
+<tr>
+	<td><code>\-librarypath DIR</code></td>
+	<td>look for libraries in DIR before the default library directory     </td>
+</tr>
+<tr>
+	<td><code>\-infolevel LEVEL</code></td>
+	<td>how much diagnostic output to show: <code>debug</code>, <code>note</code>, <code>warning</code> (default), <code>error</code> or <code>fatal</code></td>
+</tr>
+<tr>
+	<td><code>\-enter</code>  </td>
+	<td>wait for Return after the program has finished         </td>
+</tr>
+<tr>
+	<td><code>\--</code>   </td>
+	<td>everything after this belongs to the program, not to the interpreter    </td>
+</tr>
+</tbody>
+</table>
+
+<p>Options may be shortened. A short form selects the first option in the
+interpreter&#8217;s own list that it fits, so <code>\-e</code> means <code>\-enter</code>, not <code>\-execute</code>
+; write <code>\-ex</code> or <code>\-execute</code> for the latter.</p>
+
+<h2 id="programstructure">Program structure</h2>
+
+<p>A program is a sequence of lines. There are no mandatory line numbers, but you
+may use them, and <code>goto</code> and <code>gosub</code> accept either a line number or a label. One
+line may hold several statements, separated by a colon:</p>
+
+<pre><code class="basic">a = 1
+b = 2
+print a + b
+</code></pre>
+
+<p>and</p>
+
+<pre><code class="basic">a = 1 : b = 2 : print a + b
+</code></pre>
+
+<p>are exactly the same piece of code. A colon at the end of a line is allowed. So
+is a line containing nothing but a colon.</p>
+
+<p>RenkuBASIC has no line continuation: keep each statement on one line, or
+separate several statements with colons.</p>
+
+<h3 id="labels">Labels</h3>
+
+<p>A label is a name on its own line; <code>goto</code> and <code>gosub</code> jump to it:</p>
+
+<pre><code class="basic">goto skip
+print &quot;never printed&quot;
+label skip
+print &quot;jumped here&quot;
+</code></pre>
+
+<p><strong>We mention this only for the sake of historical completeness. RenkuBASIC is
+capable of modern, structured programming that makes line numbers and GOTO
+programming unnecessary. We would have removed labels completely if we could
+figure out how else to use the restore command.</strong></p>
+
+<h3 id="comments">Comments</h3>
+
+<p>Four forms of comment exist:</p>
+
+<ul>
+<li><code>rem</code> (followed by a space) comments out the rest of the line, wherever it
+appears;</li>
+<li><code>//</code> does the same;</li>
+<li><code>\#</code> does too, but only as the very first character of a line - anywhere else
+a <code>\#</code> is a file number;</li>
+<li><code>'</code> works like <code>\#</code> and is also only a comment at the very first character of
+a line.</li>
+</ul>
+
+<p><code>doc</code> (also <code>docu</code> or <code>documentation</code>) marks a line as embedded documentation
+instead of a comment (see <code>doc</code> in <a href="08-System_interactions.html">chapter 8</a>).</p>
+
+<pre><code class="basic">rem This whole line is a comment
+// This one too
+' and this
+# and this
+print &quot;comments do not run&quot; // trailing comment
+print &quot;they are for your eyes only&quot; rem trailing comment
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.5.png" alt="comments" />
+<figcaption>comments</figcaption>
+</figure>
+
+<p><strong>Variables</strong></p>
+
+<p>A variable name may contain letters, digits, dots and underscores, and is case
+sensitive. <code>myvariable</code>, <code>MyVariable</code> and <code>MYVARIABLE</code> are three different
+variables. Here, let me prove it to you.</p>
+
+<pre><code class="basic">myvariable = 1: MyVariable = 2 : MYVARIABLE = 3
+print myvariable, MyVariable , MYVARIABLE
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.4.png" alt="case sensitivity" />
+<figcaption>case sensitivity</figcaption>
+</figure>
+
+<p>Keywords like <code>print</code>, on the other hand, are case-insensitive. You can use <code>PRINT</code> or <code>Print</code> if you prefer. We may address this anomaly in later versions
+of RenkuBASIC</p>
+
+<p>Two kinds of variables exist in RenkuBASIC:</p>
+
+<ul>
+<li>numeric variables, for example <code>count</code> or <code>total.price</code>, which hold a
+double-precision floating-point number and start as 0 until a different value
+is assigned to them; There is no separate integer variable. Integers are just
+numbers with nothing after the point, and large integers lose precision the
+way any double does.</li>
+<li>string variables, whose name ends in <code>$</code>, for example <code>name$</code> or <code>line$</code>,
+which hold text and start empty.</li>
+<li>for most of this manual we will be using 1-character variable names like a
+and a$. But you can use much longer names, as you can see below. But beware,
+if they get too long you start to make spelling errors when writing them!</li>
+</ul>
+
+<pre><code class="basic">count = 3
+count = count + 1
+name$ = &quot;Renku&quot;
+print name$, &quot; &quot;, count
+</code></pre>
+
+<p>There is no declaration for ordinary variables: assigning to one creates it.
+Arrays are the exception and must be dimensioned with <code>dim</code> (see
+<a href="05-Arrays.html">chapter 5</a>). Strings and numbers are never mixed implicitly:
+use<code>str$()</code> and <code>val()</code> to convert between them (see
+<a href="03-Strings.html">chapter 3</a>).</p>
+
+<p>Having said that, explicitly declaring variables when you start using them is
+good programming practice.</p>
+
+<h2 id="expressionsandconditions">Expressions and conditions</h2>
+
+<p>There is no difference between an expression and a condition: a comparison
+simply produces 1 for true and 0 for false. That means you can store a
+condition in a variable and use any number in an <code>if</code>:</p>
+
+<pre><code class="basic">a = 5
+ok = a &gt; 3 and a &lt; 10
+if (ok) print &quot;in range&quot;
+</code></pre>
+
+<p><code>and</code> and <code>or</code> stop evaluating as soon as the result is known, so <code>if (a &lt;&gt; 0
+and 10/a &gt; 2)</code> is safe even when <code>a</code> is zero. <code>not</code> inverts a condition. See
+<a href="04-Loops_and-conditions.html">chapter 4</a> for the full set of control
+structures.</p>
+
+<h2 id="numericandstringliterals">Numeric and string literals</h2>
+
+<p>Numbers are written in decimal (<code>42</code>, <code>\-1.5</code>), in hexadecimal with <code>0x</code> (<code>0xFF</code>
+) or in binary with <code>0b</code> (<code>0b1010</code>). Strings are enclosed in double quotes. The
+backslash introduces escape sequences inside strings:</p>
+
+<pre><code class="basic">print &quot;a tab:\there&quot;
+print &quot;a quote: \&quot; and a backslash: \\&quot;
+print 0xFF, 0b1010
+</code></pre>
+
+<p>The full list of escape sequences is in
+<a href="16-Miscellaneous.html#escape-sequences">chapter 16</a>.</p>
+
+<h2 id="errors">Errors</h2>
+
+<p>A run-time error prints a message and stops the program. You can raise one
+yourself with <code>error</code> (see <a href="08-System_interactions.html">chapter 8</a>); <code>exit</code>
+ends the program normally, optionally with an exit code:</p>
+
+<pre><code class="basic">print &quot;before&quot;
+error &quot;something went wrong&quot;
+print &quot;never reached&quot;
+</code></pre>
+
+<h2 id="endingaprogram">Ending a program</h2>
+
+<p><code>exit n</code> exits with n. Use <code>exit 0</code> for a normal ending.</p>
+
+<p>An uncaught error — a syntax error, a missing file, a runtime error such as
+dividing by zero — prints the message and exits nonzero; the interpreter&#8217;s own
+errors name the statement or the missing thing rather than a generic failure.</p>
+
+<p><strong>Where to go next</strong></p>
+
+<p>Chapter <a href="02-Numbers.html">2</a> covers numbers and arithmetic, chapter <a href="03-Strings.html">3</a> strings, chapter <a href="04-Loops_and-conditions.html">4</a> the control structures and subroutines. The graphical chapters start at <a href="09-Alerts_and_filepanels.html">chapter 9</a>.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="15.gestiondesmédias">15. Gestion des médias</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#15.gestiondesmédias">15. Gestion des médias</a>
+<ul>
+<li><a href="#bitmap">Bitmap</a>
+<ul>
+<li><a href="#bitmap">bitmap</a></li>
+<li><a href="#bitmapcolor">bitmap color</a></li>
+<li><a href="#bitmapget">bitmap get</a></li>
+<li><a href="#bitmapimage">bitmap image</a></li>
+<li><a href="#bitmapsave">bitmap save</a></li>
+<li><a href="#bitmapremove">bitmap remove</a></li>
+<li><a href="#screenshot">screenshot</a></li>
+</ul>
+</li>
+<li><a href="#son">Son</a>
+<ul>
+<li><a href="#soundplaysoundstopetsoundwait">sound play, sound stop et sound wait</a></li>
+<li><a href="#mediasoundplayetmediasoundstop">mediasound play et mediasound stop</a></li>
+<li><a href="#beepetbell">beep et bell</a></li>
+<li><a href="#loudnessset">loudness set</a></li>
+<li><a href="#concevoirleson">Concevoir le son</a></li>
+</ul>
+</li>
+<li><a href="#impression">Impression</a>
+<ul>
+<li><a href="#printer">printer</a></li>
+<li><a href="#printersetup">printer setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="bitmap">Bitmap</h2>
+
+<p>Une bitmap est une image en mémoire. Vous pouvez y dessiner avec les commandes
+<code>draw</code> et la montrer dans une vue avec <code>draw bitmap</code>.</p>
+
+<h3 id="bitmap">bitmap</h3>
+
+<p><code>bitmap width, height, id$</code> crée une bitmap de cette taille, remplie de blanc
+transparent.</p>
+
+<pre><code class="basic">bitmap 100, 100, &quot;Tile&quot;
+draw set true, &quot;HighSolidFill&quot;, &quot;Tile&quot;
+draw circle 50, 50, 40, &quot;Tile&quot;
+</code></pre>
+
+<h3 id="bitmapcolor">bitmap color</h3>
+
+<p><code>bitmap color x, y, id$, part$</code> renvoie la valeur de rouge, de vert ou de bleu
+d&#8217;un pixel.</p>
+
+<pre><code class="basic">print bitmap color 50, 50, &quot;Tile&quot;, &quot;red&quot;
+</code></pre>
+
+<h3 id="bitmapget">bitmap get</h3>
+
+<p><code>bitmap get x1, y1 to x2, y2, target$, source$</code> copie un rectangle d&#8217;une bitmap
+ou d&#8217;un canvas dans une nouvelle bitmap.</p>
+
+<p><code>bitmap get size, bitmap$, file$</code> copie l&#8217;icône du Tracker d&#8217;un fichier à la
+taille carrée donnée, par exemple 40 pour 40×40 pixels.</p>
+
+<p><code>bitmap get bitmap$, option$, path$</code> copie une icône : avec <code>&quot;Path&quot;</code> la grande
+icône d&#8217;un fichier (32×32), avec <code>&quot;Mime&quot;</code> ou <code>&quot;Mime16&quot;</code> l&#8217;icône 16×16 d&#8217;un type
+MIME et avec <code>&quot;Mime32&quot;</code> l&#8217;icône 32×32.</p>
+
+<p><code>bitmap get bitmap$, &quot;Width&quot;</code> et <code>&quot;Height&quot;</code> renvoient les dimensions.</p>
+
+<pre><code class="basic">bitmap get &quot;Icon&quot;, &quot;mime32&quot;, &quot;application/x-vnd.Be-MAIL&quot;
+print bitmap get &quot;Icon&quot;, &quot;width&quot;
+</code></pre>
+
+<h3 id="bitmapimage">bitmap image</h3>
+
+<p><code>bitmap image file$, bitmap$</code> charge un fichier image dans une nouvelle bitmap et
+renvoie 0, ou une valeur non nulle si le fichier n&#8217;a pas pu être chargé.</p>
+
+<pre><code class="basic">err = bitmap image &quot;/boot/home/picture.png&quot;, &quot;Photo&quot;
+</code></pre>
+
+<h3 id="bitmapsave">bitmap save</h3>
+
+<p><code>bitmap save bitmap$, file$, format$</code> écrit une bitmap sur le disque, en
+remplaçant un fichier existant. Le format est <code>&quot;png&quot;</code>, <code>&quot;tiff&quot;</code>, <code>&quot;ppm&quot;</code>,
+<code>&quot;bmp&quot;</code>, <code>&quot;jpeg&quot;</code> ou <code>&quot;tga&quot;</code>. Elle renvoie 0 en cas de succès.</p>
+
+<pre><code class="basic">bitmap 20, 20, &quot;Sq&quot;
+draw rect 0, 0 to 19, 19, &quot;Sq&quot;
+print bitmap save &quot;Sq&quot;, &quot;/boot/home/square.png&quot;, &quot;png&quot;
+</code></pre>
+
+<h3 id="bitmapremove">bitmap remove</h3>
+
+<p><code>bitmap remove bitmap$</code> libère une bitmap.</p>
+
+<pre><code class="basic">bitmap remove &quot;Sq&quot;
+</code></pre>
+
+<h3 id="screenshot">screenshot</h3>
+
+<p><code>screenshot x1, y1 to x2, y2, bitmap$</code> copie une partie du bureau dans une
+nouvelle bitmap.</p>
+
+<pre><code class="basic">screenshot 0, 0 to 200, 100, &quot;Shot&quot;
+bitmap save &quot;Shot&quot;, &quot;/boot/home/shot.png&quot;, &quot;png&quot;
+</code></pre>
+
+<h2 id="son">Son</h2>
+
+<h3 id="soundplaysoundstopetsoundwait">sound play, sound stop et sound wait</h3>
+
+<p><code>sound play file$, loop</code> lance un fichier son et renvoie un id ; <code>loop</code> égal à 1
+le répète. <code>sound stop id</code> l&#8217;arrête, <code>sound wait id</code> se bloque jusqu&#8217;à la fin. Les
+formats pris en charge par le système, comme WAV et MP3, marchent tous.</p>
+
+<pre><code class="basic">id = sound play &quot;/boot/home/ding.wav&quot;, 0
+sound wait id
+</code></pre>
+
+<h3 id="mediasoundplayetmediasoundstop">mediasound play et mediasound stop</h3>
+
+<p><code>mediasound play file$</code> joue un flux et renvoie un id, et <code>mediasound stop id</code>
+l&#8217;arrête. Laissez au système un moment avant d&#8217;arrêter un flux :</p>
+
+<pre><code class="basic">id = mediasound play &quot;/boot/home/tune.mp3&quot;
+sleep 3
+mediasound stop id
+</code></pre>
+
+<h3 id="beepetbell">beep et bell</h3>
+
+<p><code>beep</code> et <code>bell</code> font sonner une fois la cloche du système. Ce sont des synonymes.</p>
+
+<pre><code class="basic">beep
+print &quot;that was the bell&quot;
+</code></pre>
+
+<p>Note : la plupart des ordinateurs d&#8217;aujourd&#8217;hui ne réagissent plus à cette
+instruction, qui est d&#8217;ailleurs le caractère ASCII chr$(7). Au mieux, vous la
+reconnaîtrez comme le son que fait votre ordinateur au démarrage, même si cela
+aussi semble disparaître. Elle reste en RenkuBASIC pour la compatibilité avec le
+passé.</p>
+
+<h3 id="loudnessset">loudness set</h3>
+
+<p><code>loudness set n</code> fixe le volume du système. <code>peek(&quot;loudness&quot;)</code> le relit.</p>
+
+<pre><code class="basic">loudness set -20
+print peek(&quot;loudness&quot;)
+</code></pre>
+
+<h3 id="concevoirleson">Concevoir le son</h3>
+
+<p>Le son doit soutenir l&#8217;interface, pas la décorer : tout le monde ne peut pas
+l&#8217;entendre (il peut être coupé, ou l&#8217;utilisateur peut être sourd), donc ne mettez
+jamais d&#8217;information essentielle dans le son seul, et ne faites pas sonner la
+cloche à chaque clic.</p>
+
+<h2 id="impression">Impression</h2>
+
+<h3 id="printer">printer</h3>
+
+<p><code>printer job$, setup$, view$</code> envoie une vue à la file de l&#8217;imprimante sous le nom
+<code>job$</code>. Un <code>setup$</code> vide demande d&#8217;abord la configuration de l&#8217;imprimante ; sinon
+le fichier enregistré par <code>printer setup</code> est utilisé. Utilisez des noms de
+travail courts et sans barres obliques.</p>
+
+<p>Elle renvoie 0 en cas de succès, 1 si la configuration de page a échoué, 2 si le
+chargement de la configuration a échoué, 3 si la vue n&#8217;a pas été trouvée, 4 si le
+travail n&#8217;a pas de pages et 5 si l&#8217;impression a été annulée ou a échoué.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+view 10, 10 to 190, 160, &quot;Page&quot;, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 255, 255, 255, &quot;Page&quot;
+draw text 20, 40, &quot;Printed page&quot;, &quot;Page&quot;
+print printer &quot;My job&quot;, &quot;&quot;, &quot;Page&quot;
+</code></pre>
+
+<p>Une vue blanche s&#8217;imprime le mieux, et les dessins transparents
+(<code>draw set alpha</code>) ne s&#8217;impriment pas correctement. Les images de <code>button image</code>
+et de <code>checkbox image</code> peuvent aussi ne pas s&#8217;imprimer ; utilisez <code>draw image</code> à
+la place.</p>
+
+<h3 id="printersetup">printer setup</h3>
+
+<p><code>printer setup file$</code> ouvre la configuration de l&#8217;imprimante et l&#8217;enregistre dans
+<code>file$</code> ; rien n&#8217;est écrit si l&#8217;utilisateur annule. Au moins une fenêtre doit être
+ouverte.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+printer setup &quot;/boot/home/printer.conf&quot;
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

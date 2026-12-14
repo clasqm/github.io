@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="10.windows">10. Windows</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#10.windows">10. Windows</a>
+<ul>
+<li><a href="#windowopen">window open</a></li>
+<li><a href="#windowclose">window close</a></li>
+<li><a href="#windowcount">window count</a></li>
+<li><a href="#windowget">window get</a></li>
+<li><a href="#windowset">window set</a></li>
+<li><a href="#pcworkspaces">pcworkspaces</a></li>
+<li><a href="#messages">Messages</a>
+<ul>
+<li><a href="#message">message$</a></li>
+<li><a href="#messagesend">message send</a></li>
+</ul>
+</li>
+<li><a href="#mouse">Mouse</a>
+<ul>
+<li><a href="#ismousein">ismousein()</a></li>
+<li><a href="#mousemessage">mouse message$()</a></li>
+<li><a href="#mousemessage">mouse message$</a></li>
+<li><a href="#mouseset">mouse set</a></li>
+</ul>
+</li>
+<li><a href="#keyboard">Keyboard</a>
+<ul>
+<li><a href="#keyboardmessage">keyboard message$()</a></li>
+<li><a href="#shortcut">shortcut</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>A RenkuBASIC program with a graphical interface opens one or more windows, puts
+widgets and drawings in them, and then reads messages in a loop.</p>
+
+<h2 id="windowopen">window open</h2>
+
+<p><code>window open x1, y1 to x2, y2, id$, title$</code> opens a window at screen coordinates <code>(x1, y1)</code> with its lower right corner at <code>(x2, y2)</code>. <code>id$</code> names the window for
+every later command; the window is also a view and can be drawn on or filled
+with widgets. <code>title$</code> is the text in the tab and may be empty.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;My first window&quot;
+sleep 10
+window close &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/10.0.png" alt="My first window" />
+<figcaption>My first window</figcaption>
+</figure>
+
+<p>Nothing is shown until the program gives the window a chance to draw. Calling
+<code>message$</code> does that (see below); a <code>sleep</code> command works too.</p>
+
+<p>If a window has a lot to draw at startup, you can open it off screen with
+negative coordinates, fill it in, and then move it into place with <code>window set
+..., &quot;MoveTo&quot;, x, y</code>.</p>
+
+<h2 id="windowclose">window close</h2>
+
+<p><code>window close id$</code> closes a window and deletes everything in it: widgets, views
+and drawings. Their ids are invalid afterwards and using them is an error, so
+also remove them from your bookkeeping.</p>
+
+<pre><code class="basic">window open 300, 300 to 500, 420, &quot;Small&quot;, &quot;Small&quot;
+window close &quot;Small&quot;
+</code></pre>
+
+<h2 id="windowcount">window count</h2>
+
+<p><code>window count</code> returns the number of open windows of your application.</p>
+
+<pre><code class="basic">window open 100, 100 to 200, 200, &quot;One&quot;, &quot;One&quot;
+window open 300, 100 to 400, 200, &quot;Two&quot;, &quot;Two&quot;
+print window count
+</code></pre>
+
+<p>Prints <code>2</code>.</p>
+
+<h2 id="windowget">window get</h2>
+
+<p><code>window get id$, option$</code> returns one property of a window. The options are:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option       </th>
+	<th>Returns         </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;Position-X&quot;</code>, <code>&quot;Position-Y&quot;</code> </td>
+	<td>upper left corner relative to the screen</td>
+</tr>
+<tr>
+	<td><code>&quot;Width&quot;</code>, <code>&quot;Height&quot;</code>   </td>
+	<td>current size       </td>
+</tr>
+<tr>
+	<td><code>&quot;Minimum-Width&quot;</code>, <code>&quot;Minimum-Height&quot;</code></td>
+	<td>smallest allowed size     </td>
+</tr>
+<tr>
+	<td><code>&quot;Maximum-Width&quot;</code>, <code>&quot;Maximum-Height&quot;</code></td>
+	<td>largest allowed size     </td>
+</tr>
+<tr>
+	<td><code>&quot;Exists&quot;</code>      </td>
+	<td>1 if the window exists, 0 if not  </td>
+</tr>
+<tr>
+	<td><code>&quot;Minimized-To-Deskbar&quot;</code>   </td>
+	<td>1 if the window is minimised   </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+print window get &quot;Main&quot;, &quot;Width&quot;
+print window get &quot;Main&quot;, &quot;Exists&quot;
+</code></pre>
+
+<h2 id="windowset">window set</h2>
+
+<p><code>window set id$, option$</code>, with optional numbers or a value, changes how a
+window looks and behaves.</p>
+
+<p>Options without arguments:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option        </th>
+	<th>Effect          </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;Activate&quot;</code>, <code>&quot;Deactivate&quot;</code>  </td>
+	<td>bring the window to the front or send it back</td>
+</tr>
+<tr>
+	<td><code>&quot;Minimize&quot;</code>      </td>
+	<td>minimise, or restore a minimised window  </td>
+</tr>
+<tr>
+	<td><code>&quot;Maximize&quot;</code>      </td>
+	<td>zoom the window        </td>
+</tr>
+<tr>
+	<td><code>&quot;Enable-Updates&quot;</code>, <code>&quot;Disable-Updates&quot;</code></td>
+	<td>turn drawing updates on or off    </td>
+</tr>
+</tbody>
+</table>
+
+<p>Options with <code>x, y</code>: <code>&quot;ResizeTo&quot;</code>, <code>&quot;MoveTo&quot;</code>, <code>&quot;MinimumTo&quot;</code>, <code>&quot;MaximumTo&quot;</code>.</p>
+
+<pre><code class="basic">window set &quot;Main&quot;, &quot;MinimumTo&quot;, 200, 150
+window set &quot;Main&quot;, &quot;MoveTo&quot;, 50, 50
+</code></pre>
+
+<p>Options with a string value:</p>
+
+<ul>
+<li><code>&quot;Look&quot;</code>: <code>&quot;Document&quot;</code>, <code>&quot;Titled&quot;</code> (default), <code>&quot;Floating&quot;</code>, <code>&quot;Modal&quot;</code>, <code>&quot;Bordered&quot;</code>, <code>&quot;No-Border&quot;</code>;</li>
+<li><code>&quot;Feel&quot;</code>: <code>&quot;Normal&quot;</code> (default), <code>&quot;Modal-App&quot;</code>, <code>&quot;Modal-All&quot;</code>, <code>&quot;Floating-App&quot;</code>
+, <code>&quot;Floating-All&quot;</code>;</li>
+<li><code>&quot;Flags&quot;</code>: any combination of <code>&quot;Not-Closable&quot;</code>, <code>&quot;Not-Zoomable&quot;</code>, <code>&quot;Not-Minimizable&quot;</code>, <code>&quot;Not-H-Resizable&quot;</code>, <code>&quot;Not-V-Resizable&quot;</code>, <code>&quot;Not-Resizable&quot;</code>
+, <code>&quot;Accept-First-Click&quot;</code>, or <code>&quot;Reset&quot;</code>;</li>
+<li><code>&quot;Workspace&quot;</code>: <code>&quot;Current&quot;</code> (default) or <code>&quot;All&quot;</code>;</li>
+<li><code>&quot;Title&quot;</code>: the new title.</li>
+</ul>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+window set &quot;Main&quot;, &quot;Look&quot;, &quot;Document&quot;
+window set &quot;Main&quot;, &quot;Flags&quot;, &quot;Not-Resizable&quot;
+window set &quot;Main&quot;, &quot;Title&quot;, &quot;Renamed&quot;
+</code></pre>
+
+<p>A <code>&quot;Modal-All&quot;</code> window blocks the whole system; avoid it unless that is really
+what the program needs.</p>
+
+<h2 id="pcworkspaces">pcworkspaces</h2>
+
+<p><code>pcworkspaces</code> returns the number of workspaces the system is configured for.</p>
+
+<pre><code class="basic">print &quot;You have &quot;, pcworkspaces, &quot; workspaces&quot;
+</code></pre>
+
+<h2 id="messages">Messages</h2>
+
+<h3 id="message">message$</h3>
+
+<p><code>message$</code> returns the messages that have arrived since the last call, as one
+string with the parts separated by <code>|</code>. It never blocks; when nothing has
+happened it returns <code>&quot;&quot;</code>. The queue is emptied by the call, so a message is seen
+once — store it or split it immediately.</p>
+
+<p>Messages you should handle:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Message       </th>
+	<th>Meaning           </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>_QuitRequested</code>    </td>
+	<td>the application was asked to quit    </td>
+</tr>
+<tr>
+	<td><code>id$:_QuitRequested</code>   </td>
+	<td>the window&#8217;s close button was pressed   </td>
+</tr>
+<tr>
+	<td><code>id$:_Activated</code>, <code>id$:_Deactivated</code></td>
+	<td>the window gained or lost focus     </td>
+</tr>
+<tr>
+	<td>widget id and value    </td>
+	<td>a widget was used (see chapters 12 and 13)  </td>
+</tr>
+<tr>
+	<td><code>_Scripting:...</code>    </td>
+	<td>a message from another program (see <code>message send</code>)</td>
+</tr>
+</tbody>
+</table>
+
+<p>This is the recommended loop: split the whole string into tokens and deal with
+each part.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+dim m$(8)
+while (not quitting)
+    for i = 1 to token(message$, m$(), &quot;|&quot;)
+        if (m$(i) = &quot;Main:_QuitRequested&quot; or m$(i) = &quot;_QuitRequested&quot;) quitting = true
+    next i
+wend
+window close &quot;Main&quot;
+</code></pre>
+
+<p><code>message$</code> also gives windows and widgets the time they need to draw, so a
+drawing program should call it regularly even when it does not care about the
+messages.</p>
+
+<h3 id="messagesend">message send</h3>
+
+<p><code>message send signature$, text$</code> sends a message to another RenkuBASIC program,
+which receives it as <code>_Scripting:text$</code>. It returns 0 on success, or 1 if the
+program was not found, 2 if its queue is full, 3 on a timeout and 4 for other
+errors.</p>
+
+<pre><code class="basic">r = message send &quot;application/x-vnd.myapp&quot;, &quot;hello&quot;
+print &quot;result: &quot;, r
+</code></pre>
+
+<p>A program&#8217;s signature is <code>application/x-vnd.renkubasic-app</code> unless a comment
+near the top of the file (the first kilobyte) sets one. The comment must start
+with <code>#</code> as the first character of the line, or with <code>//</code>, and the word <code>mimetype</code> is found whatever its case:</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+// mimetype &quot;application/x-vnd.myapp&quot;
+</code></pre>
+
+<p>Two applications cannot share a signature, so only one program at a time can
+run with the default. Give every program a signature of its own as soon as it
+has to run next to another one: the classic Ping and Pong pair of demo programs
+does this by giving <code>Pong.yab</code> the signature <code>application/x-vnd.Pong.yab</code> and
+sending to it from <code>Ping.yab</code>.</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+window open 400, 100 to 600, 300, &quot;Pong&quot;, &quot;Pong&quot;
+while (not quitting)
+    m$ = message$
+    if (instr(m$, &quot;_Scripting&quot;)) print &quot;got &quot;, m$
+    if (instr(m$, &quot;Quit&quot;)) quitting = true
+wend
+window close &quot;Pong&quot;
+</code></pre>
+
+<h2 id="mouse">Mouse</h2>
+
+<h3 id="ismousein">ismousein()</h3>
+
+<p><code>ismousein(view$)</code> returns 1 while the mouse pointer is over the named view,
+even if its window is not active.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+print ismousein(&quot;Main&quot;)
+</code></pre>
+
+<h3 id="mousemessage">mouse message$()</h3>
+
+<p><code>mouse message$(view$)</code> returns <code>&quot;x:y:left:middle:right&quot;</code> with coordinates
+relative to the view and 1 or 0 for each button.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+dim p$(5)
+token(mouse message$(&quot;Main&quot;), p$(), &quot;:&quot;)
+print &quot;mouse at &quot;, p$(1), &quot;,&quot;, p$(2)
+</code></pre>
+
+<h3 id="mousemessage">mouse message$</h3>
+
+<p><code>mouse message$</code> without a view returns the same information preceded by the
+name of the view the pointer is over: <code>&quot;view:x:y:left:middle:right&quot;</code>.</p>
+
+<pre><code class="basic">print mouse message$
+</code></pre>
+
+<h3 id="mouseset">mouse set</h3>
+
+<p><code>mouse set option$</code> changes the pointer. <code>&quot;Hide&quot;</code> hides it, <code>&quot;Show&quot;</code> brings it
+back, <code>&quot;Obscure&quot;</code> hides it until it is moved, and the options <code>&quot;CROSSHAIR&quot;</code>, <code>&quot;CROSSHAIR2&quot;</code>, <code>&quot;FACE&quot;</code>, <code>&quot;CLOCK1&quot;</code> to <code>&quot;CLOCK6&quot;</code> and <code>&quot;WAIT&quot;</code> change its shape.</p>
+
+<pre><code class="basic">mouse set &quot;Hide&quot;
+sleep 2
+mouse set &quot;Show&quot;
+</code></pre>
+
+<h2 id="keyboard">Keyboard</h2>
+
+<h3 id="keyboardmessage">keyboard message$()</h3>
+
+<p><code>keyboard message$(view$)</code> returns the key that was pressed while the view had
+the focus, or <code>&quot;&quot;</code>. Ordinary keys return themselves, function keys return <code>f1</code>
+to <code>f24</code>, and the special keys return <code>enter</code>, <code>backspace</code>, <code>del</code>, <code>esc</code>, <code>pageup</code>
+, <code>pagedown</code> and <code>tab</code>. Give the view the focus first, so that text widgets are
+not disturbed.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+option set &quot;Main&quot;, &quot;Focus&quot;, true
+print keyboard message$(&quot;Main&quot;)
+</code></pre>
+
+<h3 id="shortcut">shortcut</h3>
+
+<p><code>shortcut view$, keys$, message$</code> sends a message whenever a key combination is
+pressed while the view has the focus. The last letter is the key; <code>S</code>, <code>C</code> and <code>O</code>
+before it add Shift, Control and Option. The command key (Alt, or Control if
+the user swapped them) is always included. <code>&quot;B&quot;</code> is Alt-B, <code>&quot;SQ&quot;</code> is Shift-Alt-Q.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+shortcut &quot;Main&quot;, &quot;B&quot;, &quot;About&quot;
+option set &quot;Main&quot;, &quot;Focus&quot;, true
+if (instr(message$, &quot;About&quot;)) alert &quot;About this program&quot;, &quot;Ok&quot;, &quot;info&quot;
+</code></pre>
+
+<p>Alt-X, Alt-C, Alt-V and Alt-A are the system&#8217;s own cut, copy, paste and select
+all shortcuts, and Alt-W and Alt-Q close the window and quit the program. Do not
+give these combinations another meaning: <code>shortcut</code> is for keys the system does
+not already use. For the standard operations, use menu items with the
+conventional shortcuts (see
+<a href="14-Menus.html#shortcuts-and-localization">chapter 14</a>), because the user can see
+them.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

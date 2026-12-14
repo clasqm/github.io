@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="shanty-relatedsubroutines">Shanty-related subroutines</h1>
+
+<p><strong>Display a variety of graphical widgets and obtain information from the user.</strong></p>
+
+<p>These subroutines require the utility <em>shanty</em>. This is not part of the
+default RenkuOS installation and must be installed with the command
+<code>pkgman install shanty</code>
+or set as a dependency in your app&#8217;s <code>.PackageInfo.</code>
+These routines will NOT check for the availability of <em>shanty</em>.</p>
+
+<p>To use this library put the following commands early in your code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_shanty</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#shanty-relatedsubroutines">Shanty-related subroutines</a>
+<ul>
+<li><a href="#shantycalendar">ShantyCalendar$()</a></li>
+<li><a href="#shantycolor">ShantyColor$()</a></li>
+<li><a href="#shantyerror">ShantyError()</a></li>
+<li><a href="#shantyinfo">ShantyInfo()</a></li>
+<li><a href="#shantynotify">ShantyNotify()</a></li>
+<li><a href="#shantyopenfile">ShantyOpenFile$()</a></li>
+<li><a href="#shantyopenfolder">ShantyOpenFolder$()</a></li>
+<li><a href="#shantyquestion">ShantyQuestion()</a></li>
+<li><a href="#shantysavefile">ShantySaveFile$()</a></li>
+<li><a href="#shantysavefolder">ShantySaveFolder$()</a></li>
+<li><a href="#shantyscale10">ShantyScale10()</a></li>
+<li><a href="#shantyscale100">ShantyScale100()</a></li>
+<li><a href="#shantytextinfo">ShantyTextInfo()</a></li>
+<li><a href="#shantytextinfo">ShantyTextInfo$()</a></li>
+<li><a href="#shantytextinput">ShantyTextInput$()</a></li>
+<li><a href="#shantywarning">ShantyWarning()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="shantycalendar">ShantyCalendar$()</h2>
+
+<p>Pick a date from a calendar widget</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyCalendar$(Title$,Text$, year$, month$, day$)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text to appear in titlebar</li>
+<li><code>Text$</code>: Text to appear in widget</li>
+<li><code>year$</code>: Default year e.g &#8220;1960&#8221;</li>
+<li><code>month$</code>: default month e.g &#8220;2&#8221; or &#8220;02&#8221;</li>
+<li><code>day$</code>: default day e.g &#8220;11&#8221;</li>
+</ul>
+
+<p>All of these can be given as empty strings, in which case built-in default
+values are used. Starting date defaults to today</p>
+
+<p>Returns the chosen date in American format MM/DD/YY<br />
+<code>--date-format</code> seems to be broken</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyCalendar$ (&quot;Date selector&quot;, &quot;Pick a date&quot;, &quot;1960&quot;, &quot;2&quot;, &quot;11&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_date.png" alt="" />
+</figure>
+
+<h2 id="shantycolor">ShantyColor$()</h2>
+
+<p>Display a colour selector</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyColor$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text to appear in titlebar (can be an empty string)</li>
+</ul>
+
+<p>Returns a hexadecimal string with the chosen colour code</p>
+
+<p><strong>Example</strong>: <code>Print ShantyColor$(&quot;Pick a colour&quot;)</code></p>
+
+<h2 id="shantyerror">ShantyError()</h2>
+
+<p>Create a dialog box with an &#8220;Error&#8221; icon and a single button</p>
+
+<p><strong>Usage</strong>: <code>ShantyError (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text to appear in the dialog</li>
+</ul>
+
+<p><strong>Example</strong>: <code>ShantyError (&quot;This is an example of a Shanty error box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_error.png" alt="" />
+</figure>
+
+<h2 id="shantyinfo">ShantyInfo()</h2>
+
+<p>Create a dialog box with an &#8220;info&#8221; icon and a single button</p>
+
+<p><strong>Usage</strong>: <code>ShantyInfo (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text to appear in the dialog</li>
+</ul>
+
+<p><strong>Example</strong>: <code>ShantyInfo (&quot;This is an example of a Shanty info box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_info.png" alt="" />
+</figure>
+
+<h2 id="shantynotify">ShantyNotify()</h2>
+
+<p>Display a notification in the bottom left corner</p>
+
+<p><strong>DO NOT USE THIS UNTIL SHANTY HAS BEEN FIXED</strong></p>
+
+<p>FWIW, it works flawlessly in Boxer</p>
+
+<p><strong>Usage</strong>: <code>ShantyNotify(Title$, Text$)</code></p>
+
+<p>DOCU - <code>Title$</code>: Text to appear in titlebar
+DOCU - <code>Text$</code>: Text to appear in widget</p>
+
+<h2 id="shantyopenfile">ShantyOpenFile$()</h2>
+
+<p>Open the Shanty filepanel using file-open mode. Only one item can be selected.</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyOpenFile$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code> - The text to be printed in the title tab.</li>
+</ul>
+
+<p><strong>Returns</strong>: The name of the selected file as a string</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+FTitle$ = &quot;Pick a file&quot;
+print ShantyOpenFile$(FTitle$)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_openfile.png" alt="" />
+</figure>
+
+<h2 id="shantyopenfolder">ShantyOpenFolder$()</h2>
+
+<p>Open the Shanty filepanel using directory-open mode. Only one item can be selected.</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyOpenFolder$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code> - The text to be printed in the title tab.</li>
+</ul>
+
+<p><strong>Returns</strong>: The name of the selected directory as a string</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+DTitle$ = &quot;Pick a folder&quot;
+print ShantyOpenFolder$(DTitle$)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_openfolder.png" alt="" />
+</figure>
+
+<h2 id="shantyquestion">ShantyQuestion()</h2>
+
+<p>Display a message dialog with two buttons</p>
+
+<p><strong>Usage</strong>: <code>a= ShantyQuestion(text$, yes$, no$)</code></p>
+
+<ul>
+<li><code>text$</code>: The tet to be displayed</li>
+<li><code>yes$</code>: The text on the Yes/OK button (default: Yes)</li>
+<li><code>no$</code>: The text on the No/Cancel button (default: No)</li>
+</ul>
+
+<p><strong>Returns</strong>: 1 for Yes, 0 for No</p>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>import stdlib_shanty: clear screen
+print ShantyQuestion(&quot;Is this a question?&quot;, &quot;Yes&quot;, &quot;No&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_question.png" alt="" />
+</figure>
+
+<h2 id="shantysavefile">ShantySaveFile$()</h2>
+
+<p>Open the Shanty filepanel using file-save mode. Only one item can be selected.</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantySaveFile$(Title$, DefName$)</code></p>
+
+<ul>
+<li><code>Title$</code> - The text to be printed in the title tab.</li>
+<li><code>DefName$</code> - Default filename to be filled in.</li>
+</ul>
+
+<p><strong>Returns</strong>: The name of the selected file as a string</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+FTitle$ = &quot;Save a file&quot;
+print ShantySaveFile$(FTitle$, &quot;test.txt&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_savefile.png" alt="" />
+</figure>
+
+<h2 id="shantysavefolder">ShantySaveFolder$()</h2>
+
+<p>Open the Shanty filepanel using directory-save mode. Only one item can be selected.</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantySaveFolder$(Title$, DefName$)</code></p>
+
+<ul>
+<li><code>Title$</code> - The text to be printed in the title tab.</li>
+<li><code>DefName$</code> - Default filename to be filled in.</li>
+</ul>
+
+<p><strong>Returns</strong>: The name of the selected directory as a string</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+DTitle$ = &quot;Create a folder&quot;
+print ShantySaveFolder$(DTitle$, &quot;testing&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_savefolder.png" alt="" />
+</figure>
+
+<h2 id="shantyscale10">ShantyScale10()</h2>
+
+<p>Put up a widget with a sliding scale from 0 to 10</p>
+
+<p><strong>Usage</strong>: a= ShantyScale10(text$)</p>
+
+<ul>
+<li><code>text$</code>: The text to be printed in the widget (Default: Adjust the scale value)</li>
+</ul>
+
+<p><strong>Returns</strong>: The chosen vale as a numeric variable</p>
+
+<p>Note: Pressing Cancel will return 0</p>
+
+<h2 id="shantyscale100">ShantyScale100()</h2>
+
+<p>Put up a widget with a sliding scale from 0 to 100</p>
+
+<p><strong>Usage</strong>: a= ShantyScale100(text$)</p>
+
+<p><strong>Returns</strong>: The chosen vale as a numeric variable</p>
+
+<ul>
+<li><code>text$</code>: The text to be printed in the widget (Default: Adjust the scale value)</li>
+</ul>
+
+<p>Note: Pressing Cancel will return 0</p>
+
+<h2 id="shantytextinfo">ShantyTextInfo()</h2>
+
+<p>Display a text file. Not editable, meant for displaying help files and such</p>
+
+<p><strong>Usage</strong>: <code>ShantyTextInfo(FileName$, Title$)</code></p>
+
+<ul>
+<li><code>FileName$</code>: The file to display</li>
+<li><code>Title$</code>: The text in the titlebar</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty
+ShantyTextInfo (&quot;stdlib_shanty.yab&quot;, &quot;An Example&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinfo.png" alt="" />
+</figure>
+
+<h2 id="shantytextinfo">ShantyTextInfo$()</h2>
+
+<p>Display a text file. Like ShantyTextInfo(), but editable.</p>
+
+<p><strong>Returns</strong>: the edited text as a string.</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyTextInfo(FileName$, Title$)</code></p>
+
+<ul>
+<li><code>FileName$</code>: The file to edit</li>
+<li><code>Title$</code>: The text in the titlebar</li>
+</ul>
+
+<h2 id="shantytextinput">ShantyTextInput$()</h2>
+
+<p>Put up a widget that allows user to supply a line of text</p>
+
+<p><strong>Usage</strong>: <code>a$ = ShantyTextInput$(Title$, Text$, DefaultText$, hide)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text to appear in titlebar</li>
+<li><code>Text$</code>: Text to appear in widget</li>
+<li><code>DefaultText$</code>: Text to appear initially in input field</li>
+<li><code>Hide</code>: 1 to hide entered text, otherwise 0</li>
+</ul>
+
+<p>All of these can be given as empty strings, in which case built-in default values are used.</p>
+
+<p><strong>Example 1</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyTextInput$(&quot;Text Input Widget&quot;, &quot;This is a test of the shanty text input box&quot;, &quot;some text&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinput1.png" alt="" />
+</figure>
+
+<p><strong>Example2</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyTextInput$(&quot;Text Input Widget&quot;, &quot;Enter a password&quot;, &quot;&quot;, 1)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinput2.png" alt="" />
+</figure>
+
+<h2 id="shantywarning">ShantyWarning()</h2>
+
+<p>Create a dialog box with an &#8220;Warning&#8221; icon and a single button</p>
+
+<p><strong>Usage</strong>: <code>ShantyWarning (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text to appear in the dialog</li>
+</ul>
+
+<p><strong>Example</strong>: <code>ShantyWarning (&quot;This is an example of a Shanty warning box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_warning.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

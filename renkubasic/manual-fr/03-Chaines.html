@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="3.chaînesdecaractères">3. Chaînes de caractères</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#3.chaînesdecaractères">3. Chaînes de caractères</a>
+<ul>
+<li><a href="#joindredeschaînes">Joindre des chaînes</a></li>
+<li><a href="#comparerdeschaînes">Comparer des chaînes</a></li>
+<li><a href="#longueuretconversion">Longueur et conversion</a>
+<ul>
+<li><a href="#len">len()</a></li>
+<li><a href="#str">str$()</a></li>
+<li><a href="#val">val()</a></li>
+<li><a href="#asc">asc()</a></li>
+<li><a href="#chr">chr$()</a></li>
+</ul>
+</li>
+<li><a href="#découperdeschaînes">Découper des chaînes</a>
+<ul>
+<li><a href="#left">left$()</a></li>
+<li><a href="#right">right$()</a></li>
+<li><a href="#mid">mid$()</a></li>
+<li><a href="#instr">instr()</a></li>
+<li><a href="#rinstr">rinstr()</a></li>
+<li><a href="#token">token()</a></li>
+<li><a href="#split">split()</a></li>
+</ul>
+</li>
+<li><a href="#changerlacasseetlesbords">Changer la casse et les bords</a>
+<ul>
+<li><a href="#upperetlower">upper$() et lower$()</a></li>
+<li><a href="#ltrimrtrimettrim">ltrim$(), rtrim$() et trim$()</a></li>
+<li><a href="#chomp">chomp$()</a></li>
+</ul>
+</li>
+<li><a href="#chercheravecdesmotifs">Chercher avec des motifs</a>
+<ul>
+<li><a href="#glob">glob()</a></li>
+</ul>
+</li>
+<li><a href="#remplacerdutexte">Remplacer du texte</a>
+<ul>
+<li><a href="#str_replace">str_replace$()</a></li>
+</ul>
+</li>
+<li><a href="#chaînesquisechangentelles-mêmes">Chaînes qui se changent elles-mêmes</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Une chaîne est un morceau de texte. Les variables de chaîne finissent par <code>$</code>,
+les littéraux de chaîne sont entre guillemets droits, et les fonctions de chaîne
+finissent par <code>$</code> quand elles renvoient une chaîne.</p>
+
+<p>Une chaîne est une suite d&#8217;octets, sans limite de longueur en dessous de la
+mémoire disponible. Il n&#8217;y a pas de type caractère séparé : une fonction comme
+<code>len()</code> compte des octets, et les fonctions de ce chapitre travaillent sur des
+octets, donc un texte UTF-8 se mesure en octets et non en caractères. Quand nous
+disons texte, nous voulons dire ASCII sur 7 bits - les lettres et les chiffres
+que vous voyez sur un clavier anglais. Pour l&#8217;instant, RenkuBASIC ne s&#8217;entend
+pas bien avec les caractères Unicode. C&#8217;est une chose que nous comptons corriger
+dans les versions futures.</p>
+
+<h2 id="joindredeschaînes">Joindre des chaînes</h2>
+
+<p>L&#8217;opérateur <code>\+</code> joint des chaînes :</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot; + name$ + &quot;!&quot;
+</code></pre>
+
+<p><code>\+</code> ne mélange jamais un nombre et une chaîne : la conversion se fait avec
+<code>str$()</code> et <code>val()</code>.</p>
+
+<h2 id="comparerdeschaînes">Comparer des chaînes</h2>
+
+<p>Les chaînes se comparent lettre par lettre. <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> et <code>&gt;=</code>
+fonctionnent tous et renvoient 1 ou 0 :</p>
+
+<pre><code class="basic">if (&quot;apple&quot; &lt; &quot;banana&quot;) print &quot;apple comes first&quot;
+</code></pre>
+
+<p>La comparaison distingue les majuscules des minuscules, parce que les majuscules
+viennent avant les minuscules ; <code>lower$()</code> et <code>upper$()</code> aident quand la casse ne
+doit pas compter.</p>
+
+<h2 id="longueuretconversion">Longueur et conversion</h2>
+
+<h3 id="len">len()</h3>
+
+<p><code>n = len(s$)</code> renvoie le nombre de caractères de <code>s$</code>.</p>
+
+<pre><code class="basic">print len(&quot;RenkuBASIC&quot;), len(&quot;&quot;)
+</code></pre>
+
+<p>Affiche <code>10 0</code>.</p>
+
+<h3 id="str">str$()</h3>
+
+<p><code>s$ = str$(n)</code> convertit un nombre en chaîne. Un deuxième argument facultatif
+est un format, soit dans le style de <code>printf</code> du C, soit comme image de la sortie
+voulue avec <code>\#</code> pour les chiffres.</p>
+
+<pre><code class="basic">print str$(42), str$(pi, &quot;%2.3f&quot;), str$(1000*pi, &quot;##,###.##&quot;)
+</code></pre>
+
+<p>Affiche <code>42 3.142 3,141.59</code>. Dans les formes de style C, <code>%f</code> et <code>%g</code> avec une
+largeur et une précision se comportent comme en C. Dans les formes à image, <code>\#</code>
+représente un chiffre, le point décimal est un <code>.</code> littéral, et les virgules
+groupent les chiffres. Un troisième argument remplace la virgule et le point, par
+exemple <code>str$(x, &quot;##,###.##&quot;, &quot;.,&quot;)</code> pour les langues qui écrivent <code>3.141,59</code>.</p>
+
+<p>Si le nombre ne rentre pas dans l&#8217;image - trop de chiffres avant le point - la
+chaîne de format elle-même est renvoyée sans changement, donc vérifiez vos
+formats.</p>
+
+<h3 id="val">val()</h3>
+
+<p><code>n = val(s$)</code> renvoie le nombre au début de <code>s$</code>. Les espaces de tête sont
+permis ; si la chaîne ne commence pas par un nombre, <code>val()</code> renvoie 0.</p>
+
+<pre><code class="basic">print val(&quot;12.5&quot;), val(&quot; 7 apples&quot;), val(&quot;none&quot;)
+</code></pre>
+
+<p>Affiche <code>12.5 7 0</code>.</p>
+
+<h3 id="asc">asc()</h3>
+
+<p><code>n = asc(s$)</code> renvoie le code du premier caractère de <code>s$</code>.</p>
+
+<pre><code class="basic">print asc(&quot;A&quot;), asc(&quot;a&quot;)
+</code></pre>
+
+<h3 id="chr">chr$()</h3>
+
+<p><code>s$ = chr$(n)</code> renvoie le caractère de code <code>n</code>. Les caractères de contrôle
+peuvent aussi s&#8217;écrire avec des séquences d&#8217;échappement dans un littéral (voir le
+<a href="16-Divers.html#caracteres-speciaux">chapitre 16</a>).</p>
+
+<p><strong>Table des codes de caractères :</strong></p>
+
+<pre><code>    0 NUL    16 DLE    32      48 0    64 @    80 P    96 `   112 p 
+    1 SOH    17 DC1    33 !    49 1    65 A    81 Q    97 a   113 q 
+    2 STX    18 DC2    34 &quot;    50 2    66 B    82 R    98 b   114 r 
+    3 ETX    19 DC3    35 #    51 3    67 C    83 S    99 c   115 s 
+    4 EOT    20 DC4    36 $    52 4    68 D    84 T   100 d   116 t 
+    5 ENQ    21 NAK    37 %    53 5    69 E    85 U   101 e   117 u 
+    6 ACK    22 SYN    38 &amp;    54 6    70 F    86 V   102 f   118 v 
+    7 BEL    23 ETB    39 '    55 7    71 G    87 W   103 g   119 w 
+    8 BS     24 CAN    40 (    56 8    72 H    88 X   104 h   120 x 
+    9 HT     25 EM     41 )    57 9    73 I    89 Y   105 i   121 y 
+   10 LF     26 SUB    42 *    58 :    74 J    90 Z   106 j   122 z 
+   11 VT     27 ESC    43 +    59 ;    75 K    91 [   107 k   123 { 
+   12 FF     28 FS     44 ,    60 &lt;    76 L    92 \   108 l   124 | 
+   13 CR     29 GS     45 -    61 =    77 M    93 ]   109 m   125 } 
+   14 SO     30 RS     46 .    62 &gt;    78 N    94 ^   110 n   126 ~ 
+   15 SI     31 US     47 /    63 ?    79 O    95 _   111 o   127 DEL 
+
+print &quot;a&quot;, chr$(10), &quot;b&quot;
+</code></pre>
+
+<p>Affiche <code>a</code> et <code>b</code> sur des lignes séparées parce que le caractère 10 est LF, qui
+veut dire Line Feed (saut de ligne). Sur les 32 premiers caractères, 10 et 27
+sont les seuls qui intéressent probablement les programmeurs RenkuBASIC.</p>
+
+<h2 id="découperdeschaînes">Découper des chaînes</h2>
+
+<p>Les positions dans les chaînes comptent à partir de 1, pas de 0.</p>
+
+<h3 id="left">left$()</h3>
+
+<p><code>s$ = left$(text$, n)</code> renvoie les <code>n</code> premiers caractères de <code>text$</code>. On peut
+aussi lui affecter une valeur, ce qui écrase ces caractères sur place :</p>
+
+<pre><code class="basic">a$ = &quot;Heiho World!&quot;
+left$(a$, 5) = &quot;Hello&quot;
+print a$
+</code></pre>
+
+<p>Affiche <code>Hello World!</code>. L&#8217;affectation ne change jamais la longueur de la chaîne.</p>
+
+<h3 id="right">right$()</h3>
+
+<p><code>s$ = right$(text$, n)</code> renvoie les <code>n</code> derniers caractères, et on peut lui
+affecter une valeur comme à <code>left$</code>.</p>
+
+<pre><code class="basic">print right$(&quot;RenkuBASIC&quot;, 5)
+</code></pre>
+
+<p>Affiche <code>BASIC</code>.</p>
+
+<h3 id="mid">mid$()</h3>
+
+<p><code>s$ = mid$(text$, start, n)</code> renvoie <code>n</code> caractères à partir de la position
+<code>start</code>. Sans le troisième argument, elle renvoie tout jusqu&#8217;à la fin de la
+chaîne. On peut aussi affecter à <code>mid$</code>.</p>
+
+<pre><code class="basic">a$ = &quot;Hello World!&quot;
+mid$(a$, 7, 5) = &quot;there&quot;
+print a$
+</code></pre>
+
+<p>Affiche <code>Hello there!</code>.</p>
+
+<h3 id="instr">instr()</h3>
+
+<p><code>p = instr(text$, find$)</code> renvoie la position de la première occurrence de
+<code>find$</code> dans <code>text$</code>, ou 0 si elle n&#8217;y est pas. Un troisième argument fixe la
+position où commence la recherche.</p>
+
+<pre><code class="basic">print instr(&quot;abcabc&quot;, &quot;bc&quot;), instr(&quot;abcabc&quot;, &quot;bc&quot;, 3), instr(&quot;abc&quot;, &quot;z&quot;)
+</code></pre>
+
+<p>Affiche <code>2 5 0</code>.</p>
+
+<h3 id="rinstr">rinstr()</h3>
+
+<p><code>p = rinstr(text$, find$)</code> renvoie la position de la dernière occurrence. Un
+troisième argument fixe le point de départ de la recherche.</p>
+
+<pre><code class="basic">print rinstr(&quot;foofoofoobar&quot;, &quot;foo&quot;), instr(&quot;foofoofoobar&quot;, &quot;foo&quot;)
+</code></pre>
+
+<p>Affiche <code>7 1</code>.</p>
+
+<h3 id="token">token()</h3>
+
+<p><code>n = token(text$, array$())</code> découpe <code>text$</code> en mots et les met dans un tableau
+de chaînes, redimensionné si besoin (voir le <a href="05-Tableaux.html">chapitre 5</a> pour
+les tableaux). Sans troisième argument, les espaces et les tabulations séparent
+les mots ; un troisième argument est un ensemble de caractères séparateurs.
+<code>token()</code> ne produit jamais de jetons vides et renvoie leur nombre. L&#8217;élément 0
+du tableau n&#8217;est pas utilisé.</p>
+
+<pre><code class="basic">dim w$(8)
+n = token(&quot;one,two;three&quot;, w$(), &quot;,;&quot;)
+for i = 1 to n : print w$(i) : next i
+</code></pre>
+
+<h3 id="split">split()</h3>
+
+<p><code>n = split(text$, array$())</code> est comme <code>token()</code>, mais garde les jetons vides :
+chaque séparateur produit un nouveau jeton. Elle renvoie le nombre de jetons.</p>
+
+<pre><code class="basic">dim w$(8)
+n = split(&quot;a,,b&quot;, w$(), &quot;,&quot;)
+print n, &quot; tokens&quot;
+</code></pre>
+
+<p>Affiche <code>3 tokens</code>.</p>
+
+<h2 id="changerlacasseetlesbords">Changer la casse et les bords</h2>
+
+<h3 id="upperetlower">upper$() et lower$()</h3>
+
+<p><code>upper$(s$)</code> renvoie la chaîne en majuscules, <code>lower$(s$)</code> en minuscules. Seules
+les lettres ASCII sont changées.</p>
+
+<pre><code class="basic">print upper$(&quot;Renku&quot;), lower$(&quot;BASIC&quot;)
+</code></pre>
+
+<h3 id="ltrimrtrimettrim">ltrim$(), rtrim$() et trim$()</h3>
+
+<p>Celles-ci retirent les espaces blancs (espaces et tabulations) du début, de la
+fin, ou des deux bouts d&#8217;une chaîne.</p>
+
+<pre><code class="basic">a$ = &quot;  Hello  &quot;
+print &quot;[&quot; + trim$(a$) + &quot;]&quot;, &quot;[&quot; + ltrim$(a$) + &quot;]&quot;, &quot;[&quot; + rtrim$(a$) + &quot;]&quot;
+</code></pre>
+
+<h3 id="chomp">chomp$()</h3>
+
+<p><code>chomp$(s$)</code> retire un saut de ligne final, s&#8217;il y en a un. C&#8217;est utile pour la
+sortie de <code>system$()</code>, qui finit par un saut de ligne (voir le
+<a href="08-Interactions_avec_le_systeme.html">chapitre 8</a>).</p>
+
+<pre><code class="basic">print &quot;Hello &quot; + chomp$(&quot;world\n&quot;) + &quot;!&quot;
+</code></pre>
+
+<h2 id="chercheravecdesmotifs">Chercher avec des motifs</h2>
+
+<h3 id="glob">glob()</h3>
+
+<p><code>glob(text$, pattern$)</code> renvoie 1 si tout <code>text$</code> correspond à <code>pattern$</code>. Dans un
+motif, <code>*</code> correspond à n&#8217;importe quel nombre de caractères (y compris aucun) et
+<code>?</code> à exactement un. La correspondance distingue les majuscules des minuscules.</p>
+
+<pre><code class="basic">print glob(&quot;abc&quot;, &quot;a*&quot;), glob(&quot;abc&quot;, &quot;a?&quot;), glob(&quot;abc&quot;, &quot;A*&quot;)
+</code></pre>
+
+<p>Affiche <code>1 0 0</code>.</p>
+
+<h2 id="remplacerdutexte">Remplacer du texte</h2>
+
+<h3 id="str_replace">str_replace$()</h3>
+
+<p><code>str_replace$(text$, find$, replace$)</code> renvoie <code>text$</code> avec chaque occurrence de
+<code>find$</code> remplacée par <code>replace$</code>.</p>
+
+<pre><code class="basic">print str_replace$(&quot;one fish, two fish&quot;, &quot;fish&quot;, &quot;cat&quot;)
+</code></pre>
+
+<p>Affiche <code>one cat, two cat</code>. La fonction ne change pas ses arguments ; affectez le
+résultat à une variable si vous voulez le garder.</p>
+
+<h2 id="chaînesquisechangentelles-mêmes">Chaînes qui se changent elles-mêmes</h2>
+
+<p><code>left$()</code>, <code>right$()</code> et <code>mid$()</code> sont les seules fonctions qui peuvent se
+trouver à gauche d&#8217;une affectation. Elles ne changent jamais la longueur de la
+chaîne : le remplacement s&#8217;écrit par-dessus les caractères existants, et l&#8217;excès
+est écarté (ou la chaîne est complétée par des espaces si le remplacement est plus
+court, et dans ce cas vous pouvez voir des espaces à la fin).</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+mid$(s$, 3, 4) = &quot;abcd&quot;
+print s$
+</code></pre>
+
+<p>Affiche <code>12abcd78</code>.</p>
+
+<p>Une autre façon de faire serait</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+print left$(s$, 2) + &quot;abcd&quot; + mid$(s$, 7)
+</code></pre>
+
+<p>Utilisez la forme que vous trouvez la plus commode.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

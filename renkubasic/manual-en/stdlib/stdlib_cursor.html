@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="cursor-relatedsubroutines">Cursor-related subroutines</h1>
+
+<p><strong>Manipulate the cursor.</strong></p>
+
+<p>These subroutines require the utility <em>tput</em>. This is part of the
+package <code>ncurses</code>and should be already present in a default
+RenkuOS Installation.</p>
+
+<p>Sure, you can do it with PRINT AT. This is easier. Keep in mind
+that <code>tput</code> starts counting at 0,0 in the top left corner.</p>
+
+<p>To use this library put the following commands early in your code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_cursor</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#cursor-relatedsubroutines">Cursor-related subroutines</a>
+<ul>
+<li><a href="#cursorbottom">CursorBottom()</a></li>
+<li><a href="#cursordown">CursorDown()</a></li>
+<li><a href="#cursordownone">CursorDownOne()</a></li>
+<li><a href="#cursorhide">CursorHide()</a></li>
+<li><a href="#cursorhome">CursorHome()</a></li>
+<li><a href="#cursorleft">CursorLeft()</a></li>
+<li><a href="#cursorleftone">CursorLeftOne()</a></li>
+<li><a href="#cursorrestore">CursorRestore()</a></li>
+<li><a href="#cursorright">CursorRight()</a></li>
+<li><a href="#cursorrightone">CursorRightOne()</a></li>
+<li><a href="#cursorsave">CursorSave()</a></li>
+<li><a href="#cursorshow">CursorShow()</a></li>
+<li><a href="#cursortocolzero">CursorToColZero()</a></li>
+<li><a href="#cursortolinezero">CursorToLineZero()</a></li>
+<li><a href="#cursortomiddle">CursorToMiddle()</a></li>
+<li><a href="#cursortop">CursorTop()</a></li>
+<li><a href="#cursortoxy">CursorToXY()</a></li>
+<li><a href="#cursorup">CursorUp()</a></li>
+<li><a href="#cursorupone">CursorUpOne()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="cursorbottom">CursorBottom()</h2>
+
+<p>Move the cursor to bottom left</p>
+
+<p><strong>Usage</strong>: <code>CursorBottom()</code></p>
+
+<h2 id="cursordown">CursorDown()</h2>
+
+<p>Move the cursor down x rows</p>
+
+<p><strong>Usage</strong>: <code>CursorDown(rows)</code></p>
+
+<h2 id="cursordownone">CursorDownOne()</h2>
+
+<p>Move the cursor down 1 row</p>
+
+<p><strong>Usage</strong>: <code>CursorDownOne()</code></p>
+
+<h2 id="cursorhide">CursorHide()</h2>
+
+<p>Hide the cursor</p>
+
+<p><strong>Usage</strong>: <code>CursorHide()</code></p>
+
+<h2 id="cursorhome">CursorHome()</h2>
+
+<p>Move the cursor to top left (0,0)</p>
+
+<p><strong>Usage</strong>: <code>CursorHome()</code></p>
+
+<h2 id="cursorleft">CursorLeft()</h2>
+
+<p>Move the cursor left x columns</p>
+
+<p><strong>Usage</strong>: <code>CursorLeft(columns)</code></p>
+
+<h2 id="cursorleftone">CursorLeftOne()</h2>
+
+<p>Move the cursor left 1 column</p>
+
+<p><strong>Usage</strong>: <code>CursorLeftOne()</code></p>
+
+<h2 id="cursorrestore">CursorRestore()</h2>
+
+<p>Restore the cursor position. Only useful after a <code>CursorSave()</code></p>
+
+<p>Note that this is saved in ONE spot, so if you have competing programs
+using this, results are unpredictable</p>
+
+<p><strong>Usage</strong>: <code>CursorRestore()</code></p>
+
+<h2 id="cursorright">CursorRight()</h2>
+
+<p>Move the cursor right x columns</p>
+
+<p><strong>Usage</strong>: <code>CursorRight(columns)</code></p>
+
+<h2 id="cursorrightone">CursorRightOne()</h2>
+
+<p>Move the cursor right 1 column</p>
+
+<p><strong>Usage</strong>: <code>CursorRightOne()</code></p>
+
+<h2 id="cursorsave">CursorSave()</h2>
+
+<p>Save the cursor position. Afterwards, use <code>CursorRestore</code> to put it back.</p>
+
+<p>Note that this is saved in ONE spot, so if you have competing programs
+using this, results are unpredictable</p>
+
+<p><strong>Usage</strong>: <code>CursorSave()</code></p>
+
+<h2 id="cursorshow">CursorShow()</h2>
+
+<p>Show the cursor.</p>
+
+<p><strong>Usage</strong>: <code>CursorShow()</code></p>
+
+<h2 id="cursortocolzero">CursorToColZero()</h2>
+
+<p>Move the cursor to column zero (extreme left)</p>
+
+<p><strong>Usage:</strong> <code>CursorToColZero()</code></p>
+
+<h2 id="cursortolinezero">CursorToLineZero()</h2>
+
+<p>Move the cursor to line zero (extreme top)</p>
+
+<p><strong>Usage:</strong> <code>CursorToLineZero()</code></p>
+
+<h2 id="cursortomiddle">CursorToMiddle()</h2>
+
+<p>Moves the cursor to the centre of the Terminal</p>
+
+<p><strong>Usage</strong>: <code>CursorToMiddle()</code></p>
+
+<h2 id="cursortop">CursorTop()</h2>
+
+<p>A sysnonym for <code>CursorHome()</code></p>
+
+<p>Move the cursor to top left (0,0)</p>
+
+<p><strong>Usage</strong>: <code>CursorTop()</code></p>
+
+<h2 id="cursortoxy">CursorToXY()</h2>
+
+<p>Move the cursor to position x, y (col, row)</p>
+
+<p>Note that this is the proper sequence, no matter how much other
+BASICs, and even tput itself, insist on (row, col).</p>
+
+<p><strong>Usage</strong>: <code>CursorToXY(col, row)</code></p>
+
+<h2 id="cursorup">CursorUp()</h2>
+
+<p>Move the cursor up x rows</p>
+
+<p><strong>Usage</strong>: <code>CursorUp(rows)</code></p>
+
+<h2 id="cursorupone">CursorUpOne()</h2>
+
+<p>Move the cursor up 1 row</p>
+
+<p><strong>Usage</strong>: <code>CursorUpOne()</code></p>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

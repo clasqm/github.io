@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="16.miscellaneous">16. Miscellaneous</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#16.miscellaneous">16. Miscellaneous</a>
+<ul>
+<li><a href="#escapesequences">Escape sequences</a></li>
+<li><a href="#separatorsandcomments">Separators and comments</a></li>
+<li><a href="#generatingcodewhiletheprogramruns">Generating code while the program runs</a>
+<ul>
+<li><a href="#compile">compile</a></li>
+<li><a href="#executeandexecute">execute and execute$</a></li>
+</ul>
+</li>
+<li><a href="#reservedwords">Reserved words</a></li>
+<li><a href="#oddsandends">Odds and ends</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="escapesequences">Escape sequences</h2>
+
+<p>Inside a string literal, a backslash introduces a special character. These
+sequences are replaced when the program is read, so <code>len(&quot;\n&quot;)</code> is 1.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Sequence</th>
+	<th>Character        </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\n</code> </td>
+	<td>newline        </td>
+</tr>
+<tr>
+	<td><code>\t</code> </td>
+	<td>tab         </td>
+</tr>
+<tr>
+	<td><code>\v</code> </td>
+	<td>vertical tab       </td>
+</tr>
+<tr>
+	<td><code>\b</code> </td>
+	<td>backspace        </td>
+</tr>
+<tr>
+	<td><code>\r</code> </td>
+	<td>carriage return      </td>
+</tr>
+<tr>
+	<td><code>\f</code> </td>
+	<td>form feed        </td>
+</tr>
+<tr>
+	<td><code>\a</code> </td>
+	<td>bell         </td>
+</tr>
+<tr>
+	<td><code>\\</code> </td>
+	<td>backslash        </td>
+</tr>
+<tr>
+	<td><code>\'</code> </td>
+	<td>single quote       </td>
+</tr>
+<tr>
+	<td><code>\&quot;</code> </td>
+	<td>double quote       </td>
+</tr>
+<tr>
+	<td><code>\xHEX</code></td>
+	<td>the character with hexadecimal code HEX</td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print &quot;two\nlines&quot;
+print &quot;a\ttab&quot;
+print &quot;\x41 is A&quot;
+</code></pre>
+
+<p>Because <code>\` is an escape character, a backslash in a path must be doubled.
+RenkuOS paths use</code>/`, so this matters mainly for text that is not a path.</p>
+
+<p>Input read with <code>input</code> or <code>line input</code> is not affected by escape sequences:
+only literal strings are.</p>
+
+<figure>
+<img src="../manual-images/16.0.png" alt="escapes" />
+<figcaption>escapes</figcaption>
+</figure>
+
+<h2 id="separatorsandcomments">Separators and comments</h2>
+
+<p><code>:</code> separates statements on one line:</p>
+
+<pre><code class="basic">a = 1 : b = 2 : print a + b
+</code></pre>
+
+<p>Four comment styles exist: <code>rem</code> and <code>//</code> anywhere on a line, and <code>\#</code> and <code>'</code>
+only as the very first character of a line. A <code>\#</code> elsewhere is a file number or
+a syntax error, and a <code>'</code> elsewhere makes the line a syntax error.</p>
+
+<pre><code class="basic"># a whole-line comment
+' and a second one
+rem another one
+print &quot;code&quot; // and a trailing comment
+</code></pre>
+
+<p><code>doc</code> (also written <code>docu</code> or <code>documentation</code>) is a comment that the compiler
+collects separately, so that documentation can live inside the program; see
+<a href="08-System_interactions.html#embedded-documentation">chapter 8</a>.</p>
+
+<h2 id="generatingcodewhiletheprogramruns">Generating code while the program runs</h2>
+
+<p>RenkuBASIC can compile and run code that was not in the file, which is useful
+when the code comes from the user.</p>
+
+<h3 id="compile">compile</h3>
+
+<p><code>compile(code$)</code> compiles a piece of code and makes it part of the running
+program. Compiled subroutines stay for the rest of the program&#8217;s life; there is
+no way to remove them.</p>
+
+<pre><code class="basic">compile(&quot;sub double(n):return n*2:end sub&quot;)
+print double(21)
+</code></pre>
+
+<h3 id="executeandexecute">execute and execute$</h3>
+
+<p><code>execute(name$, args...)</code> calls a numeric subroutine whose name is in a string; <code>execute$()</code> does the same for a string subroutine. This is the only way to call
+a subroutine whose name is not known when the program was written, for instance
+one just created with <code>compile()</code>.</p>
+
+<pre><code class="basic">compile(&quot;sub addit(a,b):return a+b:end sub&quot;)
+print execute(&quot;addit&quot;, 2, 3)
+print execute$(&quot;greet$&quot;, &quot;Renku&quot;)
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>Almost always you should just write the subroutine&#8217;s name directly; use <code>execute</code>
+when the name is data.</p>
+
+<h2 id="reservedwords">Reserved words</h2>
+
+<p>Every command and function name is a keyword and cannot be used as a variable
+name. The complete list is in <a href="Appendix-A.html">Appendix A</a>; the names that are
+easiest to trip over are <code>to</code>, <code>at</code>, <code>color</code>, <code>count</code>, <code>text</code>, <code>line</code>, <code>set</code>, <code>get</code>, <code>send</code>, <code>save</code>, <code>new</code>, <code>add</code>, <code>remove</code>, <code>sort</code>, <code>select</code>, <code>expand</code>, <code>collapse</code> and <code>scale</code>, which look like ordinary words until the compiler refuses
+them as variables.</p>
+
+<p>Function names ending in <code>$</code> are distinct from the numeric ones: <code>get</code> and <code>get$</code>
+are two different functions, and a variable may be named <code>getter$</code> because that
+is not a keyword.</p>
+
+<p>Some identifiers that look like variables are also reserved: <code>argument</code>, <code>debug</code>
+, <code>fatal</code>, <code>infolevel</code>, <code>library</code>, <code>main</code>, <code>note</code>, <code>os</code>, <code>screen</code>, <code>screenheight</code>
+, <code>screenwidth</code>, <code>version</code>, <code>warning</code>, plus the key names returned by <code>inkey$</code>
+and <code>keyboard message$()</code> such as <code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>, <code>ins</code>, <code>del</code>, <code>esc</code>, <code>enter</code>, <code>backspace</code>, <code>tab</code>, <code>scrnup</code>, <code>scrndown</code> and <code>f1</code>
+to <code>f24</code>.</p>
+
+<h2 id="oddsandends">Odds and ends</h2>
+
+<ul>
+<li><code>to</code> is both the upper bound in <code>for</code> loops and the separator between two
+points in drawing commands: <code>draw line 10,10 to 100,100, &quot;Main&quot;</code>.</li>
+<li><code>;</code> at the end of <code>print</code> suppresses the newline; <code>,</code> moves to the next tab
+stop.</li>
+<li><code>\--</code> as the only argument of a menu or popup menu item is a separator line.</li>
+<li>A program may start with a shebang line, <code>\#!/boot/system/bin/renkubasic</code>, to
+be run directly from a Terminal; the <code>\#</code> must be the first character.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

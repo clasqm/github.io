@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="anhangc.ausrenkubasicentferntebefehle">Anhang C. Aus RenkuBASIC entfernte Befehle</h1>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>Diese yab-Befehle und -Optionen gibt es in RenkuBASIC nicht mehr. Ein Programm,
+das einen davon verwendet, muss geändert werden: <code>bind</code> endet mit einem
+Syntaxfehler und <code>-bind</code> ist eine unbekannte Option. <code>peek(&quot;isbound&quot;)</code> ist die
+einzige Ausnahme - es wird weiterhin akzeptiert, damit alte Programme unverändert
+laufen, und gibt immer 0 zurück.</p>
+
+<h2 id="bind">bind</h2>
+
+<p><code>bind interpreter$</code> machte ein yab-Programm zu einer eigenständigen
+ausführbaren Datei, die ihre eigene Kopie des Interpreters trug. RenkuBASIC tut
+das nicht. Um einem Programm ein Symbol und einen Deskbar-Eintrag zu geben,
+bauen Sie stattdessen einen Launcher-Stub darum; siehe
+<a href="Anhang-D.html">Anhang D</a>.</p>
+
+<pre><code class="basic">rem this is a syntax error in RenkuBASIC
+rem bind &quot;/boot/system/bin/renkubasic&quot;
+</code></pre>
+
+<h2 id="peekisbound">peek(&#8220;isbound&#8221;)</h2>
+
+<p><code>peek(&quot;isbound&quot;)</code> meldete, ob das Programm aus einer gebundenen ausführbaren
+Datei lief. Der Aufruf wird weiterhin akzeptiert, damit alte Programme ohne
+Änderung laufen, gibt aber immer 0 zurück.</p>
+
+<pre><code class="basic">print peek(&quot;isbound&quot;)
+</code></pre>
+
+<h2 id="diekommandozeilenoption-bind">Die Kommandozeilenoption -bind</h2>
+
+<p>Der Interpreter hat keine Option <code>-bind</code> mehr und sucht auch nicht mehr nach
+einem eingebetteten Programm in der ausführbaren Datei, aus der er gestartet
+wurde. Nichts ersetzt sie: Starten Sie die <code>.yab</code>-Datei direkt, oder über einen
+Launcher-Stub.</p>
+
+<h2 id="verwandteentfernungenohneschlüsselwort">Verwandte Entfernungen ohne Schlüsselwort</h2>
+
+<ul>
+<li>Der Interpreter hat keine eigene Signaturressource, daher wird ein Programm
+ohne <code>#mimetype</code>-Zeile als <code>application/x-vnd.renkubasic-app</code> angemeldet statt
+als yabs <code>application/x-vnd.yab-app</code>. Programme, die ihre eigene Signatur
+nennen, sind nicht betroffen. Ein Programm, das auf den Interpreter gezogen
+wird, wird einfach gestartet.</li>
+<li>Die Skripteigenschaft <code>YabSendString</code> und die <code>Yab*</code>-Klassennamen der
+gemeinsamen Bibliothek bleiben erhalten, damit vorhandene RenkuOS-Skripte, die
+ein laufendes RenkuBASIC-Programm steuern, weiter funktionieren.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

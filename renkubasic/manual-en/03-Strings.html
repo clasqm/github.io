@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="3.strings">3. Strings</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#3.strings">3. Strings</a>
+<ul>
+<li><a href="#joiningstrings">Joining strings</a></li>
+<li><a href="#comparingstrings">Comparing strings</a></li>
+<li><a href="#lengthandconversion">Length and conversion</a>
+<ul>
+<li><a href="#len">len()</a></li>
+<li><a href="#str">str$()</a></li>
+<li><a href="#val">val()</a></li>
+<li><a href="#asc">asc()</a></li>
+<li><a href="#chr">chr$()</a></li>
+</ul>
+</li>
+<li><a href="#takingstringsapart">Taking strings apart</a>
+<ul>
+<li><a href="#left">left$()</a></li>
+<li><a href="#right">right$()</a></li>
+<li><a href="#mid">mid$()</a></li>
+<li><a href="#instr">instr()</a></li>
+<li><a href="#rinstr">rinstr()</a></li>
+<li><a href="#token">token()</a></li>
+<li><a href="#split">split()</a></li>
+</ul>
+</li>
+<li><a href="#changingthecaseandtheedges">Changing the case and the edges</a>
+<ul>
+<li><a href="#upperandlower">upper$() and lower$()</a></li>
+<li><a href="#uppersreturnsthestringinuppercaselowersinlowercase.only"><code>upper$(s$)</code> returns the string in upper case, <code>lower$(s$)</code> in lower case. Only</a></li>
+<li><a href="#ltrimrtrimandtrim">ltrim$(), rtrim$() and trim$()</a></li>
+<li><a href="#chomp">chomp$()</a></li>
+</ul>
+</li>
+<li><a href="#searchingwithpatterns">Searching with patterns</a>
+<ul>
+<li><a href="#glob">glob()</a></li>
+</ul>
+</li>
+<li><a href="#replacingtext">Replacing text</a>
+<ul>
+<li><a href="#str_replace">str_replace$()</a></li>
+</ul>
+</li>
+<li><a href="#stringsthatchangethemselves">Strings that change themselves</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>A string is a piece of text. String variables end in <code>$</code>, string literals are
+enclosed in double quotes, and string functions end in <code>$</code> when they return a
+string.</p>
+
+<p>A string is a sequence of bytes, with no length limit below the available
+memory. There is no separate character type: a keyword like <code>len()</code> counts
+bytes, and the functions here work on bytes, so a UTF-8 text is measured in
+bytes rather than in characters. When we say text, we mean 7-bit ASCII - the
+letters and numbers you can see on a US-English keyboard . For now, RenkuBASIC
+does not play well with Unicode characters. This is something we intend to fix
+in future versions.</p>
+
+<h2 id="joiningstrings">Joining strings</h2>
+
+<p>The <code>\+</code> operator joins strings:</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot; + name$ + &quot;!&quot;
+</code></pre>
+
+<p><code>\+</code> never mixes a number and a string: converting is done with <code>str$()</code> and <code>val()</code>.</p>
+
+<h2 id="comparingstrings">Comparing strings</h2>
+
+<p>Strings are compared letter by letter. <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> and <code>&gt;=</code> all
+work and return 1 or 0:</p>
+
+<pre><code class="basic">if (&quot;apple&quot; &lt; &quot;banana&quot;) print &quot;apple comes first&quot;
+</code></pre>
+
+<p>Comparison is case sensitive, because uppercase letters sort before lowercase
+ones; <code>lower$()</code> and <code>upper$()</code> help when case should not matter.</p>
+
+<h2 id="lengthandconversion">Length and conversion</h2>
+
+<h3 id="len">len()</h3>
+
+<p><code>n = len(s$)</code> returns the number of characters in <code>s$</code>.</p>
+
+<pre><code class="basic">print len(&quot;RenkuBASIC&quot;), len(&quot;&quot;)
+</code></pre>
+
+<p>Prints <code>10 0</code>.</p>
+
+<h3 id="str">str$()</h3>
+
+<p><code>s$ = str$(n)</code> converts a number to a string. An optional second argument is a
+format, either in the style of C&#8217;s <code>printf</code> or as a picture of the wanted output
+with <code>\#</code> for digits.</p>
+
+<pre><code class="basic">print str$(42), str$(pi, &quot;%2.3f&quot;), str$(1000*pi, &quot;##,###.##&quot;)
+</code></pre>
+
+<p>Prints <code>42 3.142 3,141.59</code>. In the C-style forms, <code>%f</code> and <code>%g</code> with a width and
+precision behave as in C. In the picture forms, <code>\#</code> stands for a digit, the
+decimal point is a literal <code>.</code>, and commas group digits. A third argument
+replaces the comma and the point, e.g. <code>str$(x, &quot;##,###.##&quot;, &quot;.,&quot;)</code> for
+languages that write <code>3.141,59</code>.</p>
+
+<p>If the number does not fit the picture — too many digits before the point — the
+format string itself is returned unchanged, so check your formats.</p>
+
+<h3 id="val">val()</h3>
+
+<p><code>n = val(s$)</code> returns the number at the start of <code>s$</code>. Leading spaces are
+allowed; if the string does not start with a number, <code>val()</code> returns 0.</p>
+
+<pre><code class="basic">print val(&quot;12.5&quot;), val(&quot; 7 apples&quot;), val(&quot;none&quot;)
+</code></pre>
+
+<p>Prints <code>12.5 7 0</code>.</p>
+
+<h3 id="asc">asc()</h3>
+
+<p><code>n = asc(s$)</code> returns the character code of the first character of <code>s$</code>.</p>
+
+<pre><code class="basic">print asc(&quot;A&quot;), asc(&quot;a&quot;)
+</code></pre>
+
+<h3 id="chr">chr$()</h3>
+
+<p><code>s$ = chr$(n)</code> returns the character with code <code>n</code>. The control characters can
+also be written with escape sequences inside a literal (see
+<a href="16-Miscellaneous.md#escape-sequences">chapter 16</a>).</p>
+
+<p><strong>Table of character codes:</strong></p>
+
+<pre><code>    0 NUL    16 DLE    32      48 0    64 @    80 P    96 `   112 p 
+    1 SOH    17 DC1    33 !    49 1    65 A    81 Q    97 a   113 q 
+    2 STX    18 DC2    34 &quot;    50 2    66 B    82 R    98 b   114 r 
+    3 ETX    19 DC3    35 #    51 3    67 C    83 S    99 c   115 s 
+    4 EOT    20 DC4    36 $    52 4    68 D    84 T   100 d   116 t 
+    5 ENQ    21 NAK    37 %    53 5    69 E    85 U   101 e   117 u 
+    6 ACK    22 SYN    38 &amp;    54 6    70 F    86 V   102 f   118 v 
+    7 BEL    23 ETB    39 '    55 7    71 G    87 W   103 g   119 w 
+    8 BS     24 CAN    40 (    56 8    72 H    88 X   104 h   120 x 
+    9 HT     25 EM     41 )    57 9    73 I    89 Y   105 i   121 y 
+   10 LF     26 SUB    42 *    58 :    74 J    90 Z   106 j   122 z 
+   11 VT     27 ESC    43 +    59 ;    75 K    91 [   107 k   123 { 
+   12 FF     28 FS     44 ,    60 &lt;    76 L    92 \   108 l   124 | 
+   13 CR     29 GS     45 -    61 =    77 M    93 ]   109 m   125 } 
+   14 SO     30 RS     46 .    62 &gt;    78 N    94 ^   110 n   126 ~ 
+   15 SI     31 US     47 /    63 ?    79 O    95 _   111 o   127 DEL 
+
+print &quot;a&quot;, chr$(10), &quot;b&quot;
+</code></pre>
+
+<p>Prints <code>a</code> and <code>b</code> on separate lines because character 10 is LF, which stands
+for Line Feed. Of the first 32 characters 10 and 27 are the only ones likely to
+be of interest to RenkuBASIC programmers.</p>
+
+<h2 id="takingstringsapart">Taking strings apart</h2>
+
+<p>String positions count from 1, not from 0.</p>
+
+<h3 id="left">left$()</h3>
+
+<p><code>s$ = left$(text$, n)</code> returns the first <code>n</code> characters of <code>text$</code>. It can also
+be assigned to, which overwrites those characters in place:</p>
+
+<pre><code class="basic">a$ = &quot;Heiho World!&quot;
+left$(a$, 5) = &quot;Hello&quot;
+print a$
+</code></pre>
+
+<p>Prints <code>Hello World!</code>. Assigning never changes the length of the string.</p>
+
+<h3 id="right">right$()</h3>
+
+<p><code>s$ = right$(text$, n)</code> returns the last <code>n</code> characters, and can be assigned to
+in the same way as <code>left$</code>.</p>
+
+<pre><code class="basic">print right$(&quot;RenkuBASIC&quot;, 5)
+</code></pre>
+
+<p>Prints <code>BASIC</code>.</p>
+
+<h3 id="mid">mid$()</h3>
+
+<p><code>s$ = mid$(text$, start, n)</code> returns <code>n</code> characters beginning at position <code>start</code>
+. Without the third argument it returns everything to the end of the string. <code>mid$</code> can also be assigned to.</p>
+
+<pre><code class="basic">a$ = &quot;Hello World!&quot;
+mid$(a$, 7, 5) = &quot;there&quot;
+print a$
+</code></pre>
+
+<p>Prints <code>Hello there!</code>.</p>
+
+<h3 id="instr">instr()</h3>
+
+<p><code>p = instr(text$, find$)</code> returns the position of the first occurrence of <code>find$</code>
+in <code>text$</code>, or 0 if it is not there. A third argument sets the position at which
+the search starts.</p>
+
+<pre><code class="basic">print instr(&quot;abcabc&quot;, &quot;bc&quot;), instr(&quot;abcabc&quot;, &quot;bc&quot;, 3), instr(&quot;abc&quot;, &quot;z&quot;)
+</code></pre>
+
+<p>Prints <code>2 5 0</code>.</p>
+
+<h3 id="rinstr">rinstr()</h3>
+
+<p><code>p = rinstr(text$, find$)</code> returns the position of the last occurrence. A third
+argument sets where the search starts.</p>
+
+<pre><code class="basic">print rinstr(&quot;foofoofoobar&quot;, &quot;foo&quot;), instr(&quot;foofoofoobar&quot;, &quot;foo&quot;)
+</code></pre>
+
+<p>Prints <code>7 1</code>.</p>
+
+<h3 id="token">token()</h3>
+
+<p><code>n = token(text$, array$())</code> splits <code>text$</code> into words and stores them in a
+string array, which is resized as needed (see <a href="05-Arrays.md">chapter 5</a> for
+arrays). Without a third argument, spaces and tabs separate the words; a third
+argument is a set of delimiter characters. <code>token()</code> never produces empty tokens
+and returns their number. Element 0 of the array is unused.</p>
+
+<pre><code class="basic">dim w$(8)
+n = token(&quot;one,two;three&quot;, w$(), &quot;,;&quot;)
+for i = 1 to n : print w$(i) : next i
+</code></pre>
+
+<h3 id="split">split()</h3>
+
+<p><code>n = split(text$, array$())</code> is like <code>token()</code>, but keeps empty tokens: every
+delimiter produces a new token. It returns the number of tokens.</p>
+
+<pre><code class="basic">dim w$(8)
+n = split(&quot;a,,b&quot;, w$(), &quot;,&quot;)
+print n, &quot; tokens&quot;
+</code></pre>
+
+<p>Prints <code>3 tokens</code>.</p>
+
+<h2 id="changingthecaseandtheedges">Changing the case and the edges</h2>
+
+<h3 id="upperandlower">upper$() and lower$()</h3>
+
+<h3 id="uppersreturnsthestringinuppercaselowersinlowercase.only"><code>upper$(s$)</code> returns the string in upper case, <code>lower$(s$)</code> in lower case. Only</h3>
+
+<p>ASCII letters are changed.</p>
+
+<pre><code class="basic">print upper$(&quot;Renku&quot;), lower$(&quot;BASIC&quot;)
+</code></pre>
+
+<h3 id="ltrimrtrimandtrim">ltrim$(), rtrim$() and trim$()</h3>
+
+<p>These remove whitespace (spaces and tabs) from the left end, the right end, or
+both ends of a string.</p>
+
+<pre><code class="basic">a$ = &quot;  Hello  &quot;
+print &quot;[&quot; + trim$(a$) + &quot;]&quot;, &quot;[&quot; + ltrim$(a$) + &quot;]&quot;, &quot;[&quot; + rtrim$(a$) + &quot;]&quot;
+</code></pre>
+
+<h3 id="chomp">chomp$()</h3>
+
+<p><code>chomp$(s$)</code> removes one trailing newline, if there is one. This is useful for
+the output of <code>system$()</code>, which ends in a newline (see
+<a href="08-System_interactions.md">chapter 8</a>).</p>
+
+<pre><code class="basic">print &quot;Hello &quot; + chomp$(&quot;world\n&quot;) + &quot;!&quot;
+</code></pre>
+
+<h2 id="searchingwithpatterns">Searching with patterns</h2>
+
+<h3 id="glob">glob()</h3>
+
+<p><code>glob(text$, pattern$)</code> returns 1 if the whole of <code>text$</code> matches <code>pattern$</code>. In
+a pattern, <code>*</code> matches any number of characters (including none) and <code>?</code>
+matches exactly one. Matching is case sensitive.</p>
+
+<pre><code class="basic">print glob(&quot;abc&quot;, &quot;a*&quot;), glob(&quot;abc&quot;, &quot;a?&quot;), glob(&quot;abc&quot;, &quot;A*&quot;)
+</code></pre>
+
+<p>Prints <code>1 0 0</code>.</p>
+
+<h2 id="replacingtext">Replacing text</h2>
+
+<h3 id="str_replace">str_replace$()</h3>
+
+<p><code>str_replace$(text$, find$, replace$)</code> returns <code>text$</code> with every occurrence of <code>find``````$</code> replaced by `replace$```````.</p>
+
+<pre><code class="basic">print str_replace$(&quot;one fish, two fish&quot;, &quot;fish&quot;, &quot;cat&quot;)
+</code></pre>
+
+<p>Prints <code>one cat, two cat</code>. The function does not change its arguments; assign
+the result to a variable if you want to keep it.</p>
+
+<h2 id="stringsthatchangethemselves">Strings that change themselves</h2>
+
+<p><code>left$()</code>, <code>right$()</code> and <code>mid$()</code> are the only functions that may appear on the
+left of an assignment. They never change the length of the string: the
+replacement is written over the existing characters, and any excess is
+discarded (or the string is padded with spaces if the replacement is shorter,
+in which case you may see trailing spaces).</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+mid$(s$, 3, 4) = &quot;abcd&quot;
+print s$
+</code></pre>
+
+<p>Prints <code>12abcd78</code>.</p>
+
+<p>Another way to do that would be</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+print left$(s$, 2) + &quot;abcd&quot; + mid$(s$, 7)
+</code></pre>
+
+<p>Use whichever form you find more comfortable.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

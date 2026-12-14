@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="dateibezogeneunterprogramme">Dateibezogene Unterprogramme</h1>
+
+<p><strong>Unterprogramme, die Informationen über Dateien holen oder sie bearbeiten.</strong></p>
+
+<p>Denken Sie daran: Wenn auch nur die geringste Chance besteht, dass Ihr Dateiname
+Leerzeichen enthält, sollten Sie ihn in Anführungszeichen setzen, z. B.
+<code>a$ = chr$(34) + &quot;/boot/home/Desktop/New text file&quot; + chr$(34)</code>.</p>
+
+<p>Für diese Bibliothek setzen Sie diesen Befehl früh in Ihren Code:<br />
+<code>import stdlib_files</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#dateibezogeneunterprogramme">Dateibezogene Unterprogramme</a>
+<ul>
+<li><a href="#basename">BaseName$()</a></li>
+<li><a href="#bytecount">ByteCount()</a></li>
+<li><a href="#charcount">CharCount()</a></li>
+<li><a href="#directoryexists">DirectoryExists()</a></li>
+<li><a href="#executablefileexists">ExecutableFileExists()</a></li>
+<li><a href="#fileexists">FileExists()</a></li>
+<li><a href="#killfile">Killfile()</a></li>
+<li><a href="#linecount">LineCount()</a></li>
+<li><a href="#makefileexecutable">MakeFileExecutable()</a></li>
+<li><a href="#makefilereadable">MakeFileReadable()</a></li>
+<li><a href="#makefilewritable">MakeFileWritable()</a></li>
+<li><a href="#makefileununexecutable">MakeFileUnUnExecutable()</a></li>
+<li><a href="#makefileununreadable">MakeFileUnUnReadable()</a></li>
+<li><a href="#makefileununwritable">MakeFileUnUnWritable()</a></li>
+<li><a href="#removeextension">RemoveExtension$()</a></li>
+<li><a href="#symlinkexists">SymlinkExists()</a></li>
+<li><a href="#wordcount">WordCount()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="basename">BaseName$()</h2>
+
+<p>Gibt einen Dateinamen ohne führende Verzeichnisteile zurück.</p>
+
+<p><strong>Verwendung:</strong> <code>a$ = BaseName(filename$)</code></p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print BaseName$(&quot;/boot/home/Nextcloud/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="bytecount">ByteCount()</h2>
+
+<p>Gibt eine Zahl mit der Anzahl der Bytes in einer Datei zurück</p>
+
+<p><strong>Verwendung</strong>: <code>a = ByteCount(File$)</code></p>
+
+<h2 id="charcount">CharCount()</h2>
+
+<p>Gibt eine Zahl mit der Anzahl der Zeichen in einer Datei zurück</p>
+
+<p><strong>Verwendung</strong>: <code>a = CharCount(File$)</code></p>
+
+<h2 id="directoryexists">DirectoryExists()</h2>
+
+<p>Prüft, ob ein Verzeichnis existiert.</p>
+
+<p><strong>Verwendung</strong>: DirectoryExists(File$)</p>
+
+<p>Ergebnis: 1 für ja, 0 für nein</p>
+
+<h2 id="executablefileexists">ExecutableFileExists()</h2>
+
+<p>Prüft, ob eine ausführbare Datei existiert.</p>
+
+<p><strong>Verwendung</strong>: ExecutableFileExists(File$)</p>
+
+<p>Ergebnis: 1 für ja, 0 für nein</p>
+
+<h2 id="fileexists">FileExists()</h2>
+
+<p>Prüft, ob eine Datei existiert.</p>
+
+<p><strong>Verwendung</strong>: FileExists(File$)</p>
+
+<p>Ergebnis: 1 für ja, 0 für nein</p>
+
+<h2 id="killfile">Killfile()</h2>
+
+<p>Löscht eine Datei</p>
+
+<p><strong>Verwendung</strong>: KillFile(filename$)</p>
+
+<p>Nein, ich mache keine Version zum Löschen vieler Dateien. Die Möglichkeit von
+Leerzeichen in den Dateinamen ist zu viel Aufwand. Versuchen Sie eine
+FOR&#8230;NEXT-Schleife.</p>
+
+<h2 id="linecount">LineCount()</h2>
+
+<p>Gibt eine Zahl mit der Anzahl der Zeilen in einer Datei zurück</p>
+
+<p><strong>Verwendung</strong>: <code>a = LineCount(File$)</code></p>
+
+<h2 id="makefileexecutable">MakeFileExecutable()</h2>
+
+<p>Macht eine Datei ausführbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileExecutable(File$)</code></p>
+
+<h2 id="makefilereadable">MakeFileReadable()</h2>
+
+<p>Macht eine Datei lesbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileReadable(File$)</code></p>
+
+<h2 id="makefilewritable">MakeFileWritable()</h2>
+
+<p>Macht eine Datei schreibbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileWritable(File$)</code></p>
+
+<h2 id="makefileununexecutable">MakeFileUnUnExecutable()</h2>
+
+<p>Macht eine Datei nicht ausführbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileUnUnExecutable(File$)</code></p>
+
+<h2 id="makefileununreadable">MakeFileUnUnReadable()</h2>
+
+<p>Macht eine Datei nicht lesbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileUnUnReadable(File$)</code></p>
+
+<h2 id="makefileununwritable">MakeFileUnUnWritable()</h2>
+
+<p>Macht eine Datei nicht schreibbar</p>
+
+<p><strong>Verwendung</strong>: <code>MakeFileUnUnWritable(File$)</code></p>
+
+<h2 id="removeextension">RemoveExtension$()</h2>
+
+<p>Entfernt die Erweiterung einer Datei</p>
+
+<p>Das kann als erster Schritt nützlich sein, wenn Sie die Erweiterung einer Datei
+ändern wollen, auch wenn Sie nicht wissen, welche sie hat.</p>
+
+<p>Punktdateien (Dateien, die mit einem Punkt beginnen, meist für Konfiguration und
+Einstellungen) und Dateien ohne Punkt im Namen werden NICHT geändert, weil Sie in
+beiden Fällen eine leere Zeichenkette bekämen.</p>
+
+<p>Beachten Sie, dass diese Routine die Datei nicht wirklich umbenennt: Das tut Ihr
+Code. Sie gibt Ihnen einfach den Dateinamen ohne die Erweiterung.</p>
+
+<p><strong>Verwendung</strong> <code>a$ = RemoveExtension$(filename$)</code></p>
+
+<p><strong>Ergebnis:</strong> <code>filename$</code> ohne die Erweiterung.</p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print RemoveExtension$(&quot;stdlib_files.yab&quot;)
+print RemoveExtension$(&quot;stdlib_files.yab&quot;) + &quot;.bas&quot;
+print RemoveExtension$(&quot;/boot/home/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="symlinkexists">SymlinkExists()</h2>
+
+<p>Prüft, ob ein symbolischer Link existiert.</p>
+
+<p><strong>Verwendung</strong>: SymlinkExists(File$)</p>
+
+<p>Ergebnis: 1 für ja, 0 für nein</p>
+
+<h2 id="wordcount">WordCount()</h2>
+
+<p>Gibt eine Zahl mit der Anzahl der Wörter in einer Datei zurück</p>
+
+<p><strong>Verwendung</strong>: <code>a = WordCount(File$)</code></p>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="color-relatedsubroutines">Color-related subroutines</h1>
+
+<p><strong>Subroutines that manipulate text and colors beyond what <code>RenkuBASIC</code> can easily do.</strong></p>
+
+<p>To use this library put the following command early in your code:<br />
+<code>import stdlib_color</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#color-relatedsubroutines">Color-related subroutines</a>
+<ul>
+<li><a href="#bold">Bold()</a></li>
+<li><a href="#cleartoblack">ClearToBlack()</a></li>
+<li><a href="#cleartowhite">ClearToWhite()</a></li>
+<li><a href="#inverse">Inverse()</a></li>
+<li><a href="#underline">Underline()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="bold">Bold()</h2>
+
+<p>Toggle Bold mode ON and OFF</p>
+
+<p><strong>Usage</strong>: <code>Bold(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 for ON, 0 (or omitted) for OFF</li>
+</ul>
+
+<p><strong>WARNING</strong>: Bold text is not enabled by default in RenkuOS Terminal&#8217;s settings.</p>
+
+<h2 id="cleartoblack">ClearToBlack()</h2>
+
+<p>Clear the screen to black - note that subsequent writes will be in the
+default colours for that terminal unless you take care to use
+specific PRINT COLOR instructions.</p>
+
+<p><strong>Usage</strong>: <code>ClearToBlack()</code></p>
+
+<h2 id="cleartowhite">ClearToWhite()</h2>
+
+<p>Clear the screen to white - note that subsequent writes will be in the
+default colours for that terminal unless you take care to use
+specific PRINT COLOR instructions.</p>
+
+<p><strong>Usage</strong>: <code>ClearToWhite()</code></p>
+
+<h2 id="inverse">Inverse()</h2>
+
+<p>Toggle Inverse mode ON and OFF<br />
+(same effect as <code>PRINT REVERSE</code>, but calling it <code>reverse</code> would be asking for trouble)</p>
+
+<p><strong>Usage</strong>: <code>Inverse(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 for ON, 0 (or omitted) for OFF</li>
+</ul>
+
+<h2 id="underline">Underline()</h2>
+
+<p>Toggle Underline mode ON and OFF</p>
+
+<p><strong>Usage</strong>: <code>Underline(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 for ON, 0 (or omitted) for OFF</li>
+</ul>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

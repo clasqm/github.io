@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="12.widgets">12. Widgets</h1>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#12.widgets">12. Widgets</a>
+<ul>
+<li><a href="#wiewidgetsmitihremprogrammsprechen">Wie Widgets mit Ihrem Programm sprechen</a></li>
+<li><a href="#schaltflächen">Schaltflächen</a>
+<ul>
+<li><a href="#button">button</a></li>
+</ul>
+</li>
+<li><a href="#kontrollkästchen">Kontrollkästchen</a>
+<ul>
+<li><a href="#checkbox">checkbox</a></li>
+<li><a href="#checkboxset">checkbox set</a></li>
+</ul>
+</li>
+<li><a href="#optionsfelder">Optionsfelder</a>
+<ul>
+<li><a href="#radiobutton">radiobutton</a></li>
+</ul>
+</li>
+<li><a href="#schieberegler">Schieberegler</a>
+<ul>
+<li><a href="#slider">slider</a></li>
+<li><a href="#sliderget">slider get</a></li>
+<li><a href="#sliderset">slider set</a></li>
+<li><a href="#sliderlabel">slider label</a></li>
+<li><a href="#slidercolor">slider color</a></li>
+</ul>
+</li>
+<li><a href="#drehfelder">Drehfelder</a>
+<ul>
+<li><a href="#spincontrol">spincontrol</a></li>
+</ul>
+</li>
+<li><a href="#statusleisten">Statusleisten</a>
+<ul>
+<li><a href="#statusbar">statusbar</a></li>
+</ul>
+</li>
+<li><a href="#statischertext">Statischer Text</a>
+<ul>
+<li><a href="#text">text</a></li>
+</ul>
+</li>
+<li><a href="#textfelder">Textfelder</a>
+<ul>
+<li><a href="#textcontrol">textcontrol</a></li>
+<li><a href="#textcontrolclear">textcontrol clear</a></li>
+<li><a href="#textcontrolset">textcontrol set</a></li>
+</ul>
+</li>
+<li><a href="#texteditoren">Texteditoren</a>
+<ul>
+<li><a href="#textedit">textedit</a></li>
+<li><a href="#texteditgetundtexteditget">textedit get$ und textedit get</a></li>
+<li><a href="#texteditset">textedit set</a></li>
+<li><a href="#texteditcolor">textedit color</a></li>
+</ul>
+</li>
+<li><a href="#hyperlinks">Hyperlinks</a>
+<ul>
+<li><a href="#texturl">texturl</a></li>
+</ul>
+</li>
+<li><a href="#farbwähler">Farbwähler</a>
+<ul>
+<li><a href="#colorcontrol">colorcontrol</a></li>
+</ul>
+</li>
+<li><a href="#kalender">Kalender</a>
+<ul>
+<li><a href="#calendar">calendar</a></li>
+</ul>
+</li>
+<li><a href="#optionenundtooltips">Optionen und Tooltips</a>
+<ul>
+<li><a href="#optionset">option set</a></li>
+<li><a href="#optioncolor">option color</a></li>
+<li><a href="#tooltip">tooltip</a></li>
+<li><a href="#tooltipcolor">tooltip color</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>Widgets sind die Steuerelemente in einem Fenster: Schaltflächen, Kontrollkästchen,
+Schieberegler und so weiter. Jedes Widget wird mit seinen Koordinaten, einer ID
+und der ID der View erzeugt, auf der es liegt, und jedes sendet Nachrichten mit
+seiner ID.</p>
+
+<h2 id="wiewidgetsmitihremprogrammsprechen">Wie Widgets mit Ihrem Programm sprechen</h2>
+
+<p>Ein Widget meldet seine Benutzung mit einer Nachricht, die seine ID enthält, und
+die Nachrichtenschleife (siehe <a href="10-Fenster.html#nachrichten">Kapitel 10</a>) nimmt
+sie auf:</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+button 20, 40 to 180, 60, &quot;MyButton&quot;, &quot;Hello&quot;, &quot;Main&quot;
+while (not quitting)
+    m$ = message$
+    if (m$ = &quot;MyButton|&quot;) alert &quot;You pressed the button&quot;, &quot;Ok&quot;, &quot;info&quot;
+    if (instr(m$, &quot;_QuitRequested&quot;)) quitting = true
+wend
+window close &quot;Main&quot;
+</code></pre>
+
+<p>Nachrichten enden mit <code>|</code>, und mehrere können zusammen ankommen, daher teilt die</p>
+
+<p>empfohlene Schleife die Zeichenkette mit <code>token()</code> auf (siehe
+<a href="10-Fenster.html#nachrichten">Kapitel 10</a>). Die genaue Nachricht jedes Widgets
+steht beim Widget unten.</p>
+
+<p>Widgets können nicht auf eine Canvas gesetzt werden, nur auf Fenster und Views.</p>
+
+<h2 id="schaltflächen">Schaltflächen</h2>
+
+<h3 id="button">button</h3>
+
+<p><code>button x1, y1 to x2, y2, id$, label$, view$</code> erzeugt eine Drucktaste, die beim
+Drücken ihre ID sendet.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+button 20, 40 to 180, 60, &quot;Ok&quot;, &quot;OK&quot;, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.0.png" alt="button" />
+<figcaption>button</figcaption>
+</figure>
+
+<p><strong>button image</strong></p>
+
+<p>Trotz des Namens zeigt dieses Widget keine Schaltfläche. Es zeigt ein Bild und
+macht es anklickbar. Wenn es wie eine Schaltfläche aussehen soll, müssen Sie das
+Bild so gestalten.</p>
+
+<p><code>button image x, y, id$, pressed$, normal$, disabled$, view$</code> erzeugt eine
+Schaltfläche, deren Flächen Bilddateien sind. Die Größe des ersten Bildes wird
+für die Schaltfläche verwendet. <code>disabled$</code> darf <code>&quot;&quot;</code> sein. Relative Pfade
+können fehlschlagen, wenn das Programm aus dem Tracker gestartet wird, verwenden
+Sie daher absolute Pfade.</p>
+
+<pre><code class="basic">button image 10, 10, &quot;IconButton&quot;, &quot;/boot/home/pressed.png&quot;, &quot;/boot/home/normal.png&quot;, &quot;&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="kontrollkästchen">Kontrollkästchen</h2>
+
+<h3 id="checkbox">checkbox</h3>
+
+<p><code>checkbox x, y, id$, label$, selected, view$</code> erzeugt ein Kontrollkästchen, das
+<code>id$:ON</code> und <code>id$:OFF</code> sendet.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 200, &quot;Main&quot;, &quot;Main&quot;
+checkbox 10, 10, &quot;Check&quot;, &quot;Select me&quot;, false, &quot;Main&quot;
+if (message$ = &quot;Check:ON|&quot;) print &quot;selected&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.1.png" alt="checkbox" />
+<figcaption>checkbox</figcaption>
+</figure>
+
+<p><strong>checkbox image</strong></p>
+
+<p><code>checkbox image x, y, id$, on$, off$, disabledOn$, disabledOff$, selected, view$</code>
+verwendet Bilder statt eines Kästchens und einer Beschriftung. Die letzten beiden
+dürfen <code>&quot;&quot;</code> sein.</p>
+
+<pre><code class="basic">checkbox image 10, 10, &quot;Check&quot;, &quot;on.png&quot;, &quot;off.png&quot;, &quot;&quot;, &quot;&quot;, false, &quot;Main&quot;
+</code></pre>
+
+<h3 id="checkboxset">checkbox set</h3>
+
+<p><code>checkbox set id$, selected</code> wählt ein Kontrollkästchen aus oder ab.</p>
+
+<pre><code class="basic">checkbox set &quot;Check&quot;, true
+</code></pre>
+
+<h2 id="optionsfelder">Optionsfelder</h2>
+
+<h3 id="radiobutton">radiobutton</h3>
+
+<p><code>radiobutton x, y, id$, label$, activated, view$</code> erzeugt ein Optionsfeld. Alle
+Optionsfelder auf einer View bilden eine Gruppe, aus der der Benutzer nur eines
+wählen kann. Jedes sendet seine eigene ID.</p>
+
+<pre><code class="basic">window open 100, 100 to 200, 200, &quot;Main&quot;, &quot;Main&quot;
+radiobutton 10, 10, &quot;Radio1&quot;, &quot;Classic&quot;, true, &quot;Main&quot;
+radiobutton 10, 30, &quot;Radio2&quot;, &quot;Jazz&quot;, false, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.3.png" alt="radiobutton" />
+<figcaption>radiobutton</figcaption>
+</figure>
+
+<p><strong>radiobutton set</strong></p>
+
+<p><code>radiobutton set id$, activated</code> wählt ein Optionsfeld aus oder ab. Code kann
+mehrere gleichzeitig wählen, was selten nützlich ist.</p>
+
+<pre><code class="basic">radiobutton set &quot;Radio2&quot;, true
+</code></pre>
+
+<h2 id="schieberegler">Schieberegler</h2>
+
+<h3 id="slider">slider</h3>
+
+<p><code>slider x1, y1 to x2, y2, id$, label$, min, max, view$</code> erzeugt einen waagerechten
+Schieberegler; eine Optionszeichenkette <code>&quot;block, vertical&quot;</code> oder
+<code>&quot;triangle, horizontal&quot;</code> (und so weiter) ändert seine Form und Richtung.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 160, &quot;Main&quot;, &quot;Main&quot;
+slider 10, 10 to 190, 60, &quot;Level&quot;, &quot;Volume&quot;, 0, 10, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.4.png" alt="slider" />
+<figcaption>slider</figcaption>
+</figure>
+
+<p>Halten Sie die Beschriftung kurz: Eine lange Beschriftung macht den
+Schieberegler breiter.</p>
+
+<h3 id="sliderget">slider get</h3>
+
+<p><code>slider get id$</code> gibt den aktuellen Wert zurück.</p>
+
+<pre><code class="basic">print slider get &quot;Level&quot;
+</code></pre>
+
+<h3 id="sliderset">slider set</h3>
+
+<p><code>slider set id$, value</code> bewegt den Schieberegler. <code>slider set id$, location$,
+count</code> fügt Teilstriche hinzu, wobei location <code>&quot;none&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;top&quot;</code> oder
+<code>&quot;both&quot;</code> ist (<code>&quot;left&quot;</code>, <code>&quot;right&quot;</code> bei senkrechten Schiebereglern).</p>
+
+<pre><code class="basic">slider set &quot;Level&quot;, 5
+slider set &quot;Level&quot;, &quot;both&quot;, 5
+</code></pre>
+
+<h3 id="sliderlabel">slider label</h3>
+
+<p><code>slider label id$, start$, end$</code> beschriftet die beiden Enden des
+Schiebereglers.</p>
+
+<pre><code class="basic">slider label &quot;Level&quot;, &quot;quiet&quot;, &quot;loud&quot;
+</code></pre>
+
+<h3 id="slidercolor">slider color</h3>
+
+<p><code>slider color id$, part$, r, g, b</code> färbt die <code>&quot;barcolor&quot;</code> (den gefüllten Teil)
+oder die <code>&quot;fillcolor&quot;</code> (den Rest).</p>
+
+<pre><code class="basic">slider color &quot;Level&quot;, &quot;barcolor&quot;, 0, 128, 255
+</code></pre>
+
+<h2 id="drehfelder">Drehfelder</h2>
+
+<h3 id="spincontrol">spincontrol</h3>
+
+<p><code>spincontrol x, y, id$, label$, min, max, step, view$</code> erzeugt ein Zahlenfeld
+mit Pfeilen nach oben und unten.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 160, &quot;Main&quot;, &quot;Main&quot;
+spincontrol 10, 10, &quot;Spin&quot;, &quot;Count&quot;, 0, 100, 5, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.5.png" alt="spin control" />
+<figcaption>spin control</figcaption>
+</figure>
+
+<p><strong>spincontrol get und spincontrol set</strong></p>
+
+<p><code>spincontrol get id$</code> gibt den aktuellen Wert zurück; <code>spincontrol set id$,
+value</code> setzt ihn.</p>
+
+<pre><code class="basic">spincontrol set &quot;Spin&quot;, 25
+print spincontrol get &quot;Spin&quot;
+</code></pre>
+
+<h2 id="statusleisten">Statusleisten</h2>
+
+<h3 id="statusbar">statusbar</h3>
+
+<p><code>statusbar x1, y1 to x2, y2, id$, left$, right$, view$</code> erzeugt einen
+Fortschrittsbalken mit einer Beschriftung an jedem Ende.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 150, &quot;Main&quot;, &quot;Main&quot;
+statusbar 10, 10 to 190, 40, &quot;Bar&quot;, &quot;Start&quot;, &quot;End&quot;, &quot;Main&quot;
+statusbar set &quot;Bar&quot;, &quot;Start&quot;, &quot;End&quot;, 40
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.6.png" alt="status bar" />
+<figcaption>status bar</figcaption>
+</figure>
+
+<p><strong>statusbar set</strong></p>
+
+<p><code>statusbar set id$, left$, right$, value</code> füllt den Balken bis <code>value</code>, das von 0
+bis 100 läuft. <code>statusbar set id$, r, g, b</code> färbt ihn.</p>
+
+<pre><code class="basic">statusbar set &quot;Bar&quot;, &quot;half way&quot;, &quot;done&quot;, 50
+statusbar set &quot;Bar&quot;, 0, 160, 0
+</code></pre>
+
+<h2 id="statischertext">Statischer Text</h2>
+
+<h3 id="text">text</h3>
+
+<p><code>text x, y, id$, text$, view$</code> platziert eine Textbeschriftung. Mit einem zweiten
+Koordinatenpaar kann die Beschriftung in diesem Bereich ausgerichtet werden.
+Anders als <code>draw text</code> flackert <code>text</code> nie, kann seinen Inhalt ändern, und seine
+y-Koordinate ist der obere Rand des Textes, nicht die Grundlinie.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 160, &quot;Main&quot;, &quot;Main&quot;
+text 10, 10, &quot;Label&quot;, &quot;Hello World&quot;, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.7.png" alt="text" />
+<figcaption>text</figcaption>
+</figure>
+
+<p><strong>text set</strong></p>
+
+<p><code>text set id$, alignment$</code> richtet eine Beschriftung im Bereich aus, der bei
+ihrer Erzeugung angegeben wurde: <code>&quot;Align-Left&quot;</code>, <code>&quot;Align-Center&quot;</code> oder
+<code>&quot;Align-Right&quot;</code>.</p>
+
+<pre><code class="basic">text 10, 20 to 190, 40, &quot;Label&quot;, &quot;Centred&quot;, &quot;Main&quot;
+text set &quot;Label&quot;, &quot;Align-Center&quot;
+</code></pre>
+
+<h2 id="textfelder">Textfelder</h2>
+
+<h3 id="textcontrol">textcontrol</h3>
+
+<p><code>textcontrol x1, y1 to x2, y2, id$, label$, text$, view$</code> erzeugt ein
+einzeiliges Texteingabefeld. Es sendet <code>id$:text</code>, wenn der Benutzer Return
+drückt.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 160, &quot;Main&quot;, &quot;Main&quot;
+textcontrol 10, 10 to 190, 35, &quot;Name&quot;, &quot;Name:&quot;, &quot;&quot;, &quot;Main&quot;
+if (instr(message$, &quot;Name&quot;)) print textcontrol get$ &quot;Name&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.8.png" alt="textcontrol" />
+<figcaption>textcontrol</figcaption>
+</figure>
+
+<p><strong>textcontrol get$</strong></p>
+
+<p><code>textcontrol get$ id$</code> gibt den Text zurück, auch wenn Return nicht gedrückt
+wurde.</p>
+
+<pre><code class="basic">print textcontrol get$ &quot;Name&quot;
+</code></pre>
+
+<h3 id="textcontrolclear">textcontrol clear</h3>
+
+<p><code>textcontrol clear id$</code> leert das Feld.</p>
+
+<pre><code class="basic">textcontrol clear &quot;Name&quot;
+</code></pre>
+
+<h3 id="textcontrolset">textcontrol set</h3>
+
+<p><code>textcontrol set id$, block$</code> versteckt die Eingabe mit <code>*</code> (<code>true</code>) oder zeigt
+sie (<code>false</code>). <code>textcontrol set id$, text$</code> ersetzt den Text.
+<code>textcontrol set id$, option$, value$</code> setzt <code>&quot;align&quot;</code> (<code>left</code>, <code>center</code>,
+<code>right</code>), <code>&quot;exclude&quot;</code> oder <code>&quot;include&quot;</code> (erlaubte Zeichen), <code>&quot;length&quot;</code> (maximale
+Zeichenzahl), <code>&quot;type&quot;</code> (<code>&quot;number&quot;</code> erlaubt Ziffern und einen Punkt,
+<code>&quot;alphanumeric&quot;</code> alles), <code>&quot;focus&quot;</code> (<code>true</code>/<code>false</code>) und <code>&quot;cursor&quot;</code> (eine
+Position, die dem Feld auch den Fokus gibt).</p>
+
+<pre><code class="basic">textcontrol set &quot;Name&quot;, true
+textcontrol set &quot;Name&quot;, &quot;length&quot;, &quot;20&quot;
+textcontrol set &quot;Name&quot;, &quot;type&quot;, &quot;number&quot;
+</code></pre>
+
+<h2 id="texteditoren">Texteditoren</h2>
+
+<h3 id="textedit">textedit</h3>
+
+<p><code>textedit x1, y1 to x2, y2, id$, scrollbarType, view$</code> erzeugt einen mehrzeiligen
+Editor. Bildlaufleistentyp 0 ist keine, 1 senkrecht, 2 waagerecht, 3 beide. Er
+folgt im Standardlayout allen Seiten.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+textedit 10, 10 to 290, 190, &quot;Edit&quot;, 3, &quot;Main&quot;
+textedit add &quot;Edit&quot;, &quot;first line&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.9.png" alt="textedit" />
+<figcaption>textedit</figcaption>
+</figure>
+
+<p><strong>textedit add</strong></p>
+
+<p><code>textedit add id$, text$</code> hängt Text an. <code>textedit clear id$</code> entfernt allen
+Text. Beides funktioniert auch, wenn der Editor nicht bearbeitbar ist.</p>
+
+<pre><code class="basic">textedit add &quot;Edit&quot;, &quot;another line&quot;
+</code></pre>
+
+<h3 id="texteditgetundtexteditget">textedit get$ und textedit get</h3>
+
+<p><code>textedit get$ id$</code> gibt den ganzen Text zurück; <code>textedit get$ id$, line</code> eine
+Zeile. <code>textedit get id$, option$</code> gibt Zahlen zurück: <code>&quot;countlines&quot;</code>,
+<code>&quot;countphysicallines&quot;</code>, <code>&quot;currentline&quot;</code>, <code>&quot;textlength&quot;</code>, <code>&quot;cursor-position&quot;</code>,
+<code>&quot;vertical-scrollbar&quot;</code>, <code>&quot;horizontal-scrollbar&quot;</code> und <code>&quot;hasChanged&quot;</code>. Die
+Optionen <code>&quot;Line-Width&quot;</code> und <code>&quot;Line-Height&quot;</code> nehmen eine Zeilennummer.</p>
+
+<p><code>textedit get id$, &quot;Find&quot;, text$</code> (oder <code>&quot;Case-Sensitive-Find&quot;</code>) gibt die Nummer
+der Zeile zurück, die den Text enthält, oder 0.</p>
+
+<pre><code class="basic">print textedit get$ &quot;Edit&quot;
+print textedit get &quot;Edit&quot;, &quot;countlines&quot;
+</code></pre>
+
+<h3 id="texteditset">textedit set</h3>
+
+<p>Mit zwei Argumenten führt <code>textedit set</code> Bearbeitungsbefehle aus: <code>&quot;cut&quot;</code>,
+<code>&quot;copy&quot;</code>, <code>&quot;paste&quot;</code>, <code>&quot;clear&quot;</code>, <code>&quot;select-all&quot;</code> und <code>&quot;undo&quot;</code>.</p>
+
+<p>Mit einem Wahr/Falsch-Wert setzt es <code>&quot;editable&quot;</code>, <code>&quot;wordwrap&quot;</code>, <code>&quot;autoindent&quot;</code>,
+<code>&quot;changed&quot;</code> (nach dem Speichern zurücksetzen), <code>&quot;has-autocompletion&quot;</code>,
+<code>&quot;color-case-sensitive&quot;</code> und <code>&quot;focus&quot;</code>.</p>
+
+<p>Mit einer Zahl setzt es <code>&quot;autocomplete-start&quot;</code> (Zeichen, bevor die Ergänzung
+beginnt), <code>&quot;Cursor&quot;</code> (Versatz), <code>&quot;gotoline&quot;</code>, <code>&quot;select&quot;</code> (Zeile), <code>&quot;tabwidth&quot;</code>
+und <code>&quot;textwidth&quot;</code> (beide in Pixeln).</p>
+
+<p>Mit einer Zeichenkette setzt es <code>&quot;font&quot;</code> (wie in <code>draw set</code>), <code>&quot;autocomplete&quot;</code>
+(ein Wort hinzufügen), <code>&quot;align&quot;</code> (<code>left</code>, <code>center</code>, <code>right</code>) oder <code>&quot;plain&quot;</code>,
+<code>&quot;fixed&quot;</code> und <code>&quot;bold&quot;</code> mit einer Punktgröße als Zeichenkette.</p>
+
+<pre><code class="basic">textedit set &quot;Edit&quot;, &quot;editable&quot;, false
+textedit set &quot;Edit&quot;, &quot;font&quot;, &quot;system-fixed&quot;
+textedit set &quot;Edit&quot;, &quot;gotoline&quot;, 1
+</code></pre>
+
+<h3 id="texteditcolor">textedit color</h3>
+
+<p><code>textedit color id$, part$, r, g, b</code> setzt <code>&quot;bgcolor&quot;</code>, <code>&quot;textcolor&quot;</code>, <code>&quot;color1&quot;</code>
+bis <code>&quot;color4&quot;</code> oder <code>&quot;char-color&quot;</code>. <code>textedit color id$, part$, command$</code> fügt
+ein Wort zur Syntaxhervorhebung hinzu; <code>&quot;char-color&quot;</code> hebt nur sein erstes
+Zeichen hervor.</p>
+
+<pre><code class="basic">textedit color &quot;Edit&quot;, &quot;color1&quot;, 0, 0, 200
+textedit color &quot;Edit&quot;, &quot;color1&quot;, &quot;print&quot;
+</code></pre>
+
+<h2 id="hyperlinks">Hyperlinks</h2>
+
+<h3 id="texturl">texturl</h3>
+
+<p><code>texturl x, y, id$, label$, address$, view$</code> platziert einen anklickbaren Link,
+der den Handler des Systems für die Adresse startet (Web, E-Mail oder FTP) und
+ein Kontextmenü und Ziehen anbietet.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 160, &quot;Main&quot;, &quot;Main&quot;
+texturl 10, 10, &quot;Link&quot;, &quot;RenkuOS wiki&quot;, &quot;https://wayofrenkuos.miraheze.org&quot;, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.10.png" alt="hyperlink" />
+<figcaption>hyperlink</figcaption>
+</figure>
+
+<p><strong>texturl color</strong></p>
+
+<p><code>texturl color id$, part$, r, g, b</code> setzt die Farbe <code>&quot;Label&quot;</code>, <code>&quot;Click&quot;</code> oder
+<code>&quot;Mouse-over&quot;</code>.</p>
+
+<pre><code class="basic">texturl color &quot;Link&quot;, &quot;Label&quot;, 0, 0, 200
+</code></pre>
+
+<h2 id="farbwähler">Farbwähler</h2>
+
+<h3 id="colorcontrol">colorcontrol</h3>
+
+<p><code>colorcontrol x, y, id$, view$</code> erzeugt den Standard-Farbwähler, 276 mal 54
+Pixel. Er sendet keine Nachricht; lesen Sie ihn mit <code>colorcontrol get</code> und
+setzen Sie ihn mit <code>colorcontrol set</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 426, 176, &quot;Main&quot;, &quot;Main&quot;
+colorcontrol 10, 10, &quot;Picker&quot;, &quot;Main&quot;
+colorcontrol set &quot;Picker&quot;, 255, 255, 255
+print colorcontrol get &quot;Picker&quot;, &quot;red&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.11.png" alt="colorcontrol" />
+<figcaption>colorcontrol</figcaption>
+</figure>
+
+<p><code>colorcontrol get id$, part$</code> gibt <code>&quot;red&quot;</code>, <code>&quot;green&quot;</code> oder <code>&quot;blue&quot;</code> zurück,
+jeweils 0 bis 255.</p>
+
+<h2 id="kalender">Kalender</h2>
+
+<h3 id="calendar">calendar</h3>
+
+<p><code>calendar x, y, id$, format$, date$, view$</code> erzeugt ein Datumsfeld mit einem
+aufklappbaren Kalender. Das Format ist <code>&quot;DDMMYYYY&quot;</code> oder <code>&quot;MMDDYYYY&quot;</code> gefolgt von
+<code>.</code>, <code>/</code> oder <code>\-</code>, zum Beispiel <code>&quot;DDMMYYYY.&quot;</code>. Ein leeres Datum bedeutet
+heute. Der Kalender sendet keine Nachrichten.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+calendar 10, 10, &quot;Cal&quot;, &quot;DDMMYYYY.&quot;, &quot;&quot;, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/12.12.png" alt="calendar" />
+<figcaption>calendar</figcaption>
+</figure>
+
+<p><strong>calendar get$ und calendar set</strong></p>
+
+<p><code>calendar get$ id$</code> gibt das gewählte Datum im eigenen Format des Kalenders
+zurück; <code>calendar set id$, date$</code> setzt es im selben Format.</p>
+
+<pre><code class="basic">calendar set &quot;Cal&quot;, &quot;07.12.2026&quot;
+print calendar get$ &quot;Cal&quot;
+</code></pre>
+
+<h2 id="optionenundtooltips">Optionen und Tooltips</h2>
+
+<h3 id="optionset">option set</h3>
+
+<p><code>option set id$, option$</code> und <code>option set id$, option$, value</code> stellen ein
+Steuerelement ein:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option  </th>
+	<th>Wert  </th>
+	<th>Wirkung            </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;Auto-Resize&quot;</code></td>
+	<td>-   </td>
+	<td>die View auf ihre bevorzugte Größe bringen    </td>
+</tr>
+<tr>
+	<td><code>&quot;Focus&quot;</code> </td>
+	<td>true/false </td>
+	<td>den Tastaturfokus geben oder nehmen     </td>
+</tr>
+<tr>
+	<td><code>&quot;Enabled&quot;</code> </td>
+	<td>true/false </td>
+	<td>ein Steuerelement aktivieren oder deaktivieren   </td>
+</tr>
+<tr>
+	<td><code>&quot;Label&quot;</code> </td>
+	<td>Text  </td>
+	<td>die Beschriftung eines Steuerelements ändern   </td>
+</tr>
+<tr>
+	<td><code>&quot;Visible&quot;</code> </td>
+	<td>true/false </td>
+	<td>ein Steuerelement zeigen oder verstecken    </td>
+</tr>
+<tr>
+	<td><code>&quot;Bgcolor&quot;</code> </td>
+	<td>Farbname </td>
+	<td>den Hintergrund ändern, z. B. <code>&quot;B_PANEL_BACKGROUND_COLOR&quot;</code></td>
+</tr>
+</tbody>
+</table>
+
+<p>Steuerelemente sind hier Kontrollkästchen, Optionsfelder, Schieberegler,
+Textfelder, Schaltflächen, Farbwähler, Drehfelder und Kalender.</p>
+
+<pre><code class="basic">option set &quot;Ok&quot;, &quot;Enabled&quot;, false
+option set &quot;Ok&quot;, &quot;Label&quot;, &quot;Not now&quot;
+option set &quot;Name&quot;, &quot;Focus&quot;, true
+</code></pre>
+
+<h3 id="optioncolor">option color</h3>
+
+<p><code>option color view$, &quot;BGColor&quot;, r, g, b</code> setzt den Hintergrund jeder View. Anders
+als <code>draw set</code> ändert es die View selbst und übersteht das Zeichnen.</p>
+
+<pre><code class="basic">option color &quot;Main&quot;, &quot;BGColor&quot;, 240, 240, 240
+</code></pre>
+
+<h3 id="tooltip">tooltip</h3>
+
+<p><code>tooltip id$, text$</code> zeigt einen einzeiligen Hinweis, wenn die Maus über einer
+View oder einem Widget ruht; ein leerer Text entfernt den Tooltip.</p>
+
+<pre><code class="basic">tooltip &quot;Ok&quot;, &quot;Save the file and close the window&quot;
+</code></pre>
+
+<h3 id="tooltipcolor">tooltip color</h3>
+
+<p><code>tooltip color &quot;bgcolor&quot;|&quot;textcolor&quot;, r, g, b</code> ändert die Farben aller Tooltips</p>
+
+<p>im Programm.</p>
+
+<pre><code class="basic">tooltip color &quot;bgcolor&quot;, 0, 0, 0
+tooltip color &quot;textcolor&quot;, 255, 255, 255
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="5.arraysanddata">5. Arrays and data</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#5.arraysanddata">5. Arrays and data</a>
+<ul>
+<li><a href="#dim">dim</a></li>
+<li><a href="#arrayreferences">Array references</a></li>
+<li><a href="#arraydim">arraydim()</a></li>
+<li><a href="#arraysize">arraysize()</a></li>
+<li><a href="#arrayerase">arrayerase()</a></li>
+<li><a href="#storeddata:dataandread">Stored data: data and read</a></li>
+<li><a href="#restore">restore</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>An array holds many values under one name. Numeric arrays are written <code>a(...)</code>,
+string arrays <code>a$(...)</code>.</p>
+
+<h2 id="dim">dim</h2>
+
+<p><code>dim</code> creates an array, or enlarges an existing one. Its arguments are the
+highest index for each dimension, and indices start at 0, so <code>dim a(5)</code> leaves
+you with the elements <code>a(0)</code> to <code>a(5)</code> — six of them. Elements start as 0 or <code>&quot;&quot;</code>
+.</p>
+
+<pre><code class="basic">dim a(5)
+for i = 1 to 5
+    a(i) = i * i
+next i
+print a(1), a(5)
+</code></pre>
+
+<p>Several arrays may be created on one line, and arrays may have up to ten
+dimensions:</p>
+
+<pre><code class="basic">dim a(10, 20), names$(5)
+a(3, 4) = 12
+names$(0) = &quot;zero&quot;
+print a(3, 4), names$(0)
+</code></pre>
+
+<p>We advise against using too many dimensions. Computers have no problem dealing
+with many dimensions, but human beings do.</p>
+
+<p>This represents a one-dimensional array: <code>dim a(12)</code></p>
+
+<figure>
+<img src="../manual-images/5.0.png" alt="An array with a single dimension" />
+<figcaption>An array with a single dimension</figcaption>
+</figure>
+
+<p>Our old friend the spreadsheet illustrates the two-dimensionsl array: <code>dim
+a(1000, 3000</code>)</p>
+
+<figure>
+<img src="../manual-images/5.1.png" alt="2-dimensional array" />
+<figcaption>2-dimensional array</figcaption>
+</figure>
+
+<p>Even three dimensions we can handle: <code>dim a(6,10,5)</code></p>
+
+<figure>
+<img src="../manual-images/5.2.png" alt="a three-dimensionsl spreadsheet" />
+<figcaption>a three-dimensionsl spreadsheet</figcaption>
+</figure>
+
+<p>But after that, what do things look like? If you can&#8217;t visualize it, you can&#8217;t
+program it. And you certainly can&#8217;t debug it. So even if RenkuBASIC can handle
+ten-dimensional arrays, trust us, you cannot.</p>
+
+<p><code>dim</code> can only enlarge. Calling it again with a larger size keeps the old values
+and fills the new elements with 0 or <code>&quot;&quot;</code>; calling it with a smaller size does
+nothing. The number of dimensions of an existing array cannot be changed. <code>redim</code>
+is an exact synonym for <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(5)
+a(3) = 99
+dim a(8)
+print a(3), a(8)
+</code></pre>
+
+<p>Prints <code>99 0</code>.</p>
+
+<p>Inside a subroutine, <code>local a(5)</code> or <code>static a(5)</code> creates a local array without <code>dim</code> (see <a href="04-Loops_and-conditions.html#subroutines">chapter 4</a>).</p>
+
+<h2 id="arrayreferences">Array references</h2>
+
+<p><code>a()</code> with empty parentheses refers to the array as a whole. Pass an array
+reference to a subroutine and the subroutine works on the caller&#8217;s array, not
+on a copy, so it can change the elements. This is also the only way a
+subroutine can return several values.</p>
+
+<pre><code class="basic">dim n(5)
+fill(n())
+print n(1), n(5)
+
+sub fill(arr())
+    local i
+    for i = 1 to 5 : arr(i) = i : next i
+end sub
+</code></pre>
+
+<h2 id="arraydim">arraydim()</h2>
+
+<p><code>n = arraydim(a())</code> returns the number of dimensions of an array: 1 for a
+vector, 2 for a matrix, and so on.</p>
+
+<pre><code class="basic">dim a(10, 10), b(10)
+print arraydim(a()), arraydim(b())
+</code></pre>
+
+<p>Prints <code>2 1</code>.</p>
+
+<h2 id="arraysize">arraysize()</h2>
+
+<p><code>n = arraysize(a(), d)</code> returns the highest index in dimension <code>d</code> of the array.
+For <code>dim a(10, 20)</code>, <code>arraysize(a(), 1)</code> is 10 and <code>arraysize(a(), 2)</code> is 20,
+matching the numbers given to <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(10, 20)
+for i = 1 to arraysize(a(), 1)
+    for j = 1 to arraysize(a(), 2)
+        a(i, j) = i * j
+    next j
+next i
+print a(10, 20)
+</code></pre>
+
+<h2 id="arrayerase">arrayerase()</h2>
+
+<p><code>arrayerase(a())</code> deletes a whole array, freeing its memory. It reports <code>array
+'a()' is Deleted</code> on the standard output.</p>
+
+<pre><code class="basic">dim a(5)
+a(1) = 1
+arrayerase(a())
+print &quot;array removed&quot;
+</code></pre>
+
+<p>Only whole arrays can be erased this way; individual elements cannot be
+removed. Set an element to 0 or <code>&quot;&quot;</code> to clear it.</p>
+
+<h2 id="storeddata:dataandread">Stored data: data and read</h2>
+
+<p><code>data</code> stores literal values in the program; <code>read</code> takes them back, one
+variable at a time, in the order they appear. Numbers and strings may be mixed
+in one <code>data</code> statement, and a program may contain as many <code>data</code> statements as
+it likes.</p>
+
+<pre><code class="basic">read name$, age
+print name$, &quot; is &quot;, age
+
+data &quot;Ada&quot;, 36
+</code></pre>
+
+<p><code>read</code> can fill array elements too. This is the classic way to load a table into
+an array:</p>
+
+<pre><code class="basic">dim prime(5)
+for i = 1 to 5 : read prime(i) : next i
+print prime(5)
+
+data 2, 3, 5, 7, 11
+</code></pre>
+
+<p><code>read</code> and <code>data</code> must agree in type: reading a number into a string variable or
+the reverse is an error. When the data run out, <code>read</code> produces a warning or an
+error and the variable is left at 0 or <code>&quot;&quot;</code>.</p>
+
+<p>How can this be useful? Consider the
+<a href="https://en.wikipedia.org/wiki/Netpbm">Netpbm</a> format. RenkuOS has translators
+that will write .pbm and .ppm files, graphics files entirely encoded in ASCII.
+These can be stored as data statements, read and restored as needed, and then
+used as graphics. In this way, you ship a single file rather than a whole bunch
+of little graphics files that could be corrupted or go missing. If you want to
+see this in action, see the Trope text editor in the Examples.</p>
+
+<h2 id="restore">restore</h2>
+
+<p><code>restore</code> moves the data pointer back to the beginning, so the next <code>read</code>
+starts at the first <code>data</code> statement again. With a label, reading starts at the
+first <code>data</code> statement after that label, which allows several independent data
+sets in one program.</p>
+
+<pre><code class="basic">for pass = 1 to 2
+    restore
+    read a, b
+    print a, b
+next pass
+
+data 1, 2
+</code></pre>
+
+<p>With labels:</p>
+
+<pre><code class="basic">restore german
+read one, one$
+print one, one$
+end
+
+label german
+data 1, &quot;eins&quot;
+</code></pre>
+
+<p>Element 0 of an array is a normal element. The string functions <code>token()</code> and <code>split()</code> (see <a href="03-Strings.html#token">chapter 3</a>) resize the array they are given
+and leave element 0 unused, so loops over their results start at 1.</p>
+
+<p>What is not possible (and we&#8217;ve tried it so many times) is to set up <code>label1</code>, <code>label2</code>, <code>label3</code> and so on and then compute which one to use: something like <code>restore &quot;label&quot; + chr$(choice)</code> simply will not work.</p>
+
+<p>The best you can do is more like</p>
+
+<pre><code class="basic">if choice = 1 then
+    restore label1
+elsif choice=2 then
+    restore label2
+else
+    restore label3
+end if
+</code></pre>
+
+<p>Yes, it is clumsy. But that is just a restriction of our chosen language</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="kdialog-relatedsubroutines">KDialog-related subroutines</h1>
+
+<p><strong>Display a variety of graphical widgets and obtain information from the user.</strong></p>
+
+<p>These subroutines require the utility <em>kdialog</em>. This is not part of the
+default RenkuOS installation and must be installed with the command
+<code>pkgman install kdialog</code> or <code>pkgman install kdialog_kf6</code>, depending on how your KDE
+apps are set up,
+or set as a dependency in your app&#8217;s <code>.PackageInfo.</code>
+These subroutines will NOT check for the availability of <em>kdialog</em>.</p>
+
+<p>KDE dialogs appear on ALL workspaces. If you don&#8217;t like this behaviour,
+explore some of the other libraries instead.</p>
+
+<p>To use this library put the following command early in your code:<br />
+<code>import stdlib_kdialog</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#kdialog-relatedsubroutines">KDialog-related subroutines</a>
+<ul>
+<li><a href="#kdlgerrorbox">KdlgErrorBox()</a></li>
+<li><a href="#kdlgimgbox">KdlgImgBox()</a></li>
+<li><a href="#kdlgmsgbox">KdlgMsgBox()</a></li>
+<li><a href="#kdlgnotify">KdlgNotify()</a></li>
+<li><a href="#kdlgsorrrybox">KdlgSorrryBox()</a></li>
+<li><a href="#kdlgtextbox">KdlgTextBox()</a></li>
+<li><a href="#kdlgwarningyesno">KdlgWarningYesNo()</a></li>
+<li><a href="#kdlgyesno">KdlgYesNo()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="kdlgerrorbox">KdlgErrorBox()</h2>
+
+<p>The basic kdialog message box with an STOP icon</p>
+
+<p><strong>Usage</strong>: <code>KdlgErrorBox(Title$, Text$)</code></p>
+
+<ul>
+<li>Title$ Will be printed in the widget&#8217;s tab. Can be an empty string.
+Text$ Will be printed in the body of the widget</li>
+</ul>
+
+<p>Returns nothing</p>
+
+<p><strong>Example</strong>: <code>KdlgErrorBox(&quot;Test1&quot;, &quot;This is a test of the kdialog\nerror function in RenkuBASIC.&quot;)</code></p>
+
+<figure>
+<img src="imgs/kdialog_errorbox.png" alt="" />
+</figure>
+
+<h2 id="kdlgimgbox">KdlgImgBox()</h2>
+
+<p>Display an image file in a widget</p>
+
+<p><strong>Usage</strong>: <code>KdlgImgBox (Title$, Picture$)</code></p>
+
+<ul>
+<li>Title$ Will be printed in the widget&#8217;s tab. Can be an empty string.</li>
+<li>Picture$ Will be printed in the body of the widget. ' You will have to
+give the full pathname. Extensions are also required. Tested on PNG and
+JPG. Keep in mind that this is KDE image translation,
+not native RenkuOS. Don&#8217;t go wild with weird image formats.</li>
+</ul>
+
+<p>Resize your images before displaying them! This is a brain-dead routine that will simply
+show your image pixel-for-pixel.</p>
+
+<p>Returns nothing</p>
+
+<p><strong>Example</strong>: KdlgImgBox (&#8220;This is a test&#8221;, &#8220;/boot/home/Desktop/Documents/Images/CAM_1528.png&#8221;)</p>
+
+<figure>
+<img src="imgs/kdialog_imgbox.png" alt="" />
+</figure>
+
+<h2 id="kdlgmsgbox">KdlgMsgBox()</h2>
+
+<p>The basic kdialog message box with an INFO icon</p>
+
+<p>Usage: <code>KdlgMsgBox(Title$, Text$)</code></p>
+
+<ul>
+<li>Title$ Will be printed in the widget&#8217;s tab. Can be an empty string.
+Text$ Will be printed in the body of the widget</li>
+</ul>
+
+<p>Returns nothing</p>
+
+<p><strong>Example</strong>: <code>KdlgMsgBox(&quot;Test1&quot;, &quot;This is a test of the kdialog\nmsgbox function in RenkuBASIC.&quot;)</code></p>
+
+<h2 id="kdlgnotify">KdlgNotify()</h2>
+
+<p>Creates a transient message box in the UPPER LEFT of the screen
+for a limited period or until clicked.</p>
+
+<p><strong>Usage</strong>: <code>KdlgNotify (Text$, duration)</code></p>
+
+<ul>
+<li><code>Text$</code> - Will be printed in the body of the widget</li>
+<li><code>duration</code> - seconds for the widget to persist, 0 to keep onscreen until clicked.</li>
+</ul>
+
+<p><strong>Example 1</strong>: <code>KdlgNotify(&quot;This is a test&quot;, 5)</code><br />
+<strong>Example 2</strong>: <code>KdlgNotify(&quot;This is a test&quot;, 0)</code></p>
+
+<h2 id="kdlgsorrrybox">KdlgSorrryBox()</h2>
+
+<p>The basic kdialog message box with an WARNING icon</p>
+
+<p>Usage: <code>KdlgSorrryBox(Title$, Text$)</code></p>
+
+<ul>
+<li>Title$ Will be printed in the widget&#8217;s tab. Can be an empty string.
+Text$ Will be printed in the body of the widget</li>
+</ul>
+
+<p>Returns nothing</p>
+
+<p><strong>Example</strong>: <code>KdlgSorrryBox(&quot;Test1&quot;, &quot;This is a test of the kdialog\nsorrry function in RenkuBASIC.&quot;)</code></p>
+
+<h2 id="kdlgtextbox">KdlgTextBox()</h2>
+
+<p>Display a text file in a widget</p>
+
+<p><strong>Usage</strong>: <code>KdlgTextBox (Title$, Textfile$)</code></p>
+
+<ul>
+<li><strong>Title$</strong> - Will be printed in the widget&#8217;s tab. Can be an empty string.</li>
+<li><strong>Textfile$</strong> - file that Will be printed in the widget</li>
+</ul>
+
+<p><strong>Example</strong>: <code>KdlgTextBox (&quot;Programming Inception&quot;, &quot;bsnj_kdialog.yab&quot;))</code></p>
+
+<figure>
+<img src="imgs/kdialog_textbox.png" alt="" />
+</figure>
+
+<h2 id="kdlgwarningyesno">KdlgWarningYesNo()</h2>
+
+<p>Display a widget with a question and Yes and No buttons. The same as KdlgYesNo(), but with a different icon</p>
+
+<p><strong>Usage:</strong> <code>KdlgWarningYesNo(text$, title$, yes$, no$)</code></p>
+
+<ul>
+<li><code>text$</code>: The actual question printed on the widget. Mandatory</li>
+<li><code>title$</code>: The text that will be printed in the title tab (default: Kdialog)</li>
+<li><code>yes$</code>: The text on the Yes Button (default: Yes)</li>
+<li><code>no$</code>: The text on the No Button (default: No)</li>
+</ul>
+
+<p><strong>Returns:</strong> 1 for yes, 0 for no</p>
+
+<h2 id="kdlgyesno">KdlgYesNo()</h2>
+
+<p>Display a widget with a question and Yes and No buttons</p>
+
+<p><strong>Usage:</strong> <code>KdlgYesNo(text$, title$, yes$, no$)</code></p>
+
+<ul>
+<li><code>text$</code>: The actual question printed on the widget. Mandatory</li>
+<li><code>title$</code>: The text that will be printed in the title tab (default: Kdialog)</li>
+<li><code>yes$</code>: The text on the Yes Button (default: Yes)</li>
+<li><code>no$</code>: The text on the No Button (default: No)</li>
+</ul>
+
+<p><strong>Returns:</strong> 1 for yes, 0 for no</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_kdialog: clear screen
+if KdlgYesNo(&quot;Do you speak English?&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;) then
+    Print &quot;All right!&quot;
+else
+    Print &quot;Oh well, let's try the next one on the list.&quot;
+endif
+</code></pre>
+
+<figure>
+<img src="imgs/kdialog_yesno.png" alt="" />
+</figure>
+
+<p>But how would someone who doesn&#8217;t speak English repond to that? Let&#8217;s make
+it a bit more user-friendly (and fun!):</p>
+
+<pre><code>import stdlib_core: import stdlib_kdialog: clear screen
+if KdlgYesNo(&quot;Do you speak English?&quot;, &quot;Language check&quot;, &quot;Of Course!!&quot;, &quot;?????&quot;) then
+    Print &quot;All right!&quot;
+else
+    Print &quot;Oh well, let's try the next one on the list.&quot;
+endif
+</code></pre>
+
+<figure>
+<img src="imgs/kdialog_yesno1.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

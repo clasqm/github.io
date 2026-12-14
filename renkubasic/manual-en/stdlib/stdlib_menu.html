@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="menu-relatedsubroutines">Menu-related subroutines</h1>
+
+<p><strong>Routines that create onscreen menus for your program.</strong></p>
+
+<p>These subroutines require various external utiities. Installation
+instructions are provided in each section.</p>
+
+<p>To use this library put the following command early in your code:<br />
+<code>import stdlib_menu</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#menu-relatedsubroutines">Menu-related subroutines</a>
+<ul>
+<li><a href="#lotusmenu">LotusMenu$()</a></li>
+<li><a href="#pmenu">Pmenu()</a></li>
+<li><a href="#pmenudir">PmenuDir()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="lotusmenu">LotusMenu$()</h2>
+
+<p>Create a Lotus 1&#8211;2&#8211;3 style menu</p>
+
+<p>For the young 'uns among us, Lotus 1&#8211;2&#8211;3 was a DOS-era spreadsheet that used
+a one-line horizontal menu at the bottom of the screen. This subroutine emulates
+that ability, but you can also place it at the top of the screen. Or anywhere, really.</p>
+
+<p>This subroutine requires the bundled utility <code>stdlib_smenu</code>, a program that creates menus.
+You can find the source code and licensing conditions <a href="https://github.com/p-gen/smenu">here</a>.</p>
+
+<p><strong>Usage</strong>: <code>a$ = LotusMenu$(Itemlist$)</code></p>
+
+<ul>
+<li><code>Itemlist$</code>:	A list of ONE-WORD menu options, separated by spaces</li>
+</ul>
+
+<p>Navigate the menu with the left and right arrow keys,
+Press ENTER to select. Mouse awareness has been deactivated
+(single-click worked, but double-click did not).</p>
+
+<p>Alternatively press / and then type the name of the item until the correct
+one is the only one highlighted, then Press Enter.</p>
+
+<p>If the options exceed the available horizontal space, the menu
+will scroll to compensate.</p>
+
+<p>LotusMenu always works with reverse video, so color is not something you need to worry about.</p>
+
+<figure>
+<img src="imgs/menu_lotusmenu2.png" alt="" />
+</figure>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_menu: import stdlib_cursor: clear screen
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorHome()
+	a$ = LotusMenu$(&quot;This is just a demo. Select Exit&quot;)
+wend
+a$ = &quot;&quot;
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorBottom()
+	a$ = LotusMenu$(&quot;This is the second demo. Select Exit&quot;)
+wend: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_lotusmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenu">Pmenu()</h2>
+
+<p>Create a simple drop-down menu</p>
+
+<p>This subroutine requires the bundled utility <code>stdlib_pmenu</code>, a python program that creates simple drop-down menus.
+You can get an the source code and licensing conditions <a href="https://github.com/sgtpep/pmenu">here</a>. Using this utility will add
+<code>python3</code> to your app&#8217;s dependencies.</p>
+
+<p><code>Pmenu</code> will clear the screen as it displays its menu, so be prepared to recreate your screen.</p>
+
+<p>Once created, the user can either navigate the menu with arrow keys or just type the options until only one is left.
+ENTER selects.ESC exits and produces an empty string.</p>
+
+<p><strong>Usage</strong>: <code>a$ = Pmenu$ (Title$, Item$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 	What will be printed above the menu. Can be multiple words.</li>
+<li><code>Item$:</code> 		A list of ONE-WORD menu items, separated by spaces.</li>
+</ul>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+for f = 1 to 2: LoremIpsum(): next f
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+a$ = Pmenu$( &quot;The Menu!&quot;, &quot;File Edit Search View Window Help&quot;)
+a$ = StripLF$(a$) //get rid of unwanted LF
+clear screen: print: print: 
+for f = 1 to 2: LoremIpsum(): next f   //recreate screen
+Print reverse at (0,0) &quot;   You selected &quot; + a$ + &quot;   &quot;
+inkey$: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_pmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenudir">PmenuDir()</h2>
+
+<p>Create a simple drop-down menu that chooses a directory</p>
+
+<p>This subroutine requires the bundled utility <code>stdlib_pmenu</code>, a python program that creates simple drop-down menus.
+You can get an the source code and licensing conditions <a href="https://github.com/sgtpep/pmenu">here</a>. Using this utility will add
+<code>python3</code> to your app&#8217;s dependencies.</p>
+
+<p><code>Pmenu</code> will clear the screen as it displays its menu, so be prepared to recreate your screen.</p>
+
+<p>Once created, the user can either navigate the menu with arrow keys or just type the options until only one is left.
+ENTER selects.ESC exits and produces an empty string.</p>
+
+<p><strong>Usage</strong>: <code>a$ = PmenuDir$ (Title$, InitialDir$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 		What will be printed above the menu. Can be multiple words.</li>
+<li><code>InitialDir$:</code> 	The optional directory to start from.</li>
+</ul>
+
+<p><strong>Returns</strong>: The chosen directory as a string</p>
+
+<p>Unfortunately, we can only use this to build up pathnames, since we don&#8217;t have a CHDIR command.</p>
+
+<p><strong>Example</strong>*</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+d$ = StripLF$(system$(&quot;pwd&quot;))
+a$ = PmenuDir$( &quot;Directories in &quot; + d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ : 
+print reverse &quot;Press ESC to access the menu again&quot;: inkey$
+d$ = &quot;/boot/home/Desktop&quot;
+a$ = PmenuDir$( &quot;Directories in &quot; + d$, d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ 
+inkey$: exit
+</code></pre>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

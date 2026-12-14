@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="7.consoleprintingandinput">7. Console printing and input</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#7.consoleprintingandinput">7. Console printing and input</a>
+<ul>
+<li><a href="#print">print</a></li>
+<li><a href="#printusing">print using</a></li>
+<li><a href="#input">input</a></li>
+<li><a href="#lineinput">line input</a></li>
+<li><a href="#thescreen:clearscreen">The screen: clear screen</a></li>
+<li><a href="#printat">print at</a></li>
+<li><a href="#printcolor">print color</a></li>
+<li><a href="#printreverse">print reverse</a></li>
+<li><a href="#inkey">inkey$</a></li>
+<li><a href="#getscreenandputscreen">getscreen$() and putscreen</a></li>
+<li><a href="#peekandtheterminal">peek and the terminal</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>Everything in this chapter happens in the Terminal window in which the program
+was started. The screen commands at the end of the chapter need a build with
+ncurses support, which the RenkuBASIC package has.</p>
+
+<h2 id="print">print</h2>
+
+<p><code>print</code> writes its arguments to the screen and then starts a new line. Items
+separated by commas are written with a tab between them; items may be numbers
+or strings.</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot;, name$, &quot; version &quot;, 1.8
+</code></pre>
+
+<p>A trailing semicolon suppresses the newline, so the next <code>print</code> continues on
+the same line:</p>
+
+<pre><code class="basic">print &quot;Hello &quot;;
+print &quot;world!&quot;
+</code></pre>
+
+<p>A trailing comma leaves the output at a tab stop instead:</p>
+
+<pre><code class="basic">print 1, 2,
+print 3
+</code></pre>
+
+<p><code>print</code> with no arguments writes an empty line. The same statement writes to a
+file when a <code>\#</code> file number follows it, as shown in
+<a href="06-File_handling.html">chapter 6</a>, which covers <code>print #</code>.</p>
+
+<h2 id="printusing">print using</h2>
+
+<p><code>print value using format$</code> prints a number in a format described in
+<a href="03-Strings.html#str">chapter 3</a>. <code>using</code> is exactly equivalent to formatting the
+number with <code>str$()</code>:</p>
+
+<pre><code class="basic">for i = 1 to 3
+    print sqrt(i) using &quot;##.###&quot;
+next i
+</code></pre>
+
+<p>A second argument replaces the decimal point and the thousands separator, for
+languages that write <code>3,141.59</code> as <code>3.141,59</code>:</p>
+
+<pre><code class="basic">print 3141.59 using(&quot;##,###.##&quot;, &quot;.,&quot;)
+</code></pre>
+
+<h2 id="input">input</h2>
+
+<p><code>input</code> asks the user for a value. Its first argument may be a prompt string;
+the value is stored in the variable that follows. Without a prompt, a <code>?</code> is
+printed.</p>
+
+<pre><code class="basic">input &quot;Your name: &quot;, name$
+print &quot;Hello, &quot;, name$
+</code></pre>
+
+<p><code>input</code> splits what is typed at whitespace, so reading two variables takes two
+words from one line:</p>
+
+<pre><code class="basic">input &quot;Two numbers: &quot;, a, b
+print a + b
+</code></pre>
+
+<p>Reading from a file works the same way with a file number after <code>\#</code>; see
+<a href="06-File_handling.html">chapter 6</a>, which covers <code>input #</code>.</p>
+
+<h2 id="lineinput">line input</h2>
+
+<p><code>line input</code> reads one whole line, spaces included, and strips the final
+newline. This is the right command for names, sentences and file lines.</p>
+
+<pre><code class="basic">line input &quot;Say something: &quot;, text$
+print len(text$), &quot; characters&quot;
+</code></pre>
+
+<h2 id="thescreen:clearscreen">The screen: clear screen</h2>
+
+<p>The advanced screen commands need a cleared screen first. <code>clear screen</code> erases
+the terminal and switches RenkuBASIC into full-screen mode, in which the cursor
+can be placed anywhere. Think of it as the equivalent of <code>tput init</code> in a bash
+script: both serve to activate <code>ncurses</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;The screen is now ours.&quot;
+</code></pre>
+
+<p>After a program that has cleared the screen, the interpreter prints
+<code>\---Program done, press RETURN---</code> and waits, so the output can be read (see <code>end</code> in <a href="04-Loops_and-conditions.html#ending-the-program">chapter 4</a>).</p>
+
+<h2 id="printat">print at</h2>
+
+<p><code>print at(x, y)</code> prints at a position in the cleared screen, counting from 0, 0
+in the top left corner. <code>@</code> may be written for <code>at</code>. Positions beyond the screen
+are truncated to its edge. <code>peek(&quot;screenwidth&quot;)</code> and <code>peek(&quot;screenheight&quot;)</code> give
+the size of the terminal.</p>
+
+<pre><code class="basic">clear screen
+w = peek(&quot;screenwidth&quot;) - 1
+h = peek(&quot;screenheight&quot;) - 1
+print at(w/2, h/2) &quot;middle&quot;
+</code></pre>
+
+<p>The position may be combined with colours; the order is <code>color</code> first, then <code>at</code>.</p>
+
+<h2 id="printcolor">print color</h2>
+
+<p><code>print color(fore$)</code> or <code>print color(fore$, back$)</code> changes the text colours for
+that print. The names are <code>black</code>, <code>white</code>, <code>red</code>, <code>blue</code>, <code>green</code>, <code>yellow</code>, <code>cyan</code> and <code>magenta</code>, and may be abbreviated to three letters. <code>colour</code> is an
+accepted spelling. Colours need <code>clear screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print color(&quot;red&quot;) &quot;red text&quot;
+print color(&quot;black&quot;, &quot;yellow&quot;) &quot;black on yellow&quot;
+</code></pre>
+
+<h2 id="printreverse">print reverse</h2>
+
+<p><code>print reverse</code> swaps foreground and background for that print, which makes text
+stand out. It needs <code>clear screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;normal, &quot;
+print reverse &quot;reversed&quot;
+</code></pre>
+
+<h2 id="inkey">inkey$</h2>
+
+<p><code>inkey$</code> waits for a key press and returns the key as a string. With an argument
+it waits at most that many seconds and returns <code>&quot;&quot;</code> if nothing was pressed. <code>inkey$</code> needs <code>clear screen</code>.</p>
+
+<p>Ordinary keys return themselves; function keys return <code>f1</code> to <code>f24</code>, and the
+special keys return <code>enter</code>, <code>backspace</code>, <code>del</code>, <code>esc</code>, <code>tab</code>, <code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>, <code>ins</code>, <code>scrnup</code> and <code>scrndown</code>. Mouse input in a
+graphical window is described in <a href="10-Windows.html#mouse">chapter 10</a>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;Press a key, or wait three seconds.&quot;
+k$ = inkey$(3)
+print &quot;You pressed: &quot;, k$
+</code></pre>
+
+<h2 id="getscreenandputscreen">getscreen$() and putscreen</h2>
+
+<p><code>getscreen$(x1, y1, x2, y2)</code> copies a rectangle of the screen into a string, and <code>putscreen s$, x, y</code> draws such a string back at a position. Both need <code>clear
+screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;Hello&quot;
+s$ = getscreen$(0, 0, 5, 1)
+putscreen s$, 10, 5
+</code></pre>
+
+<h2 id="peekandtheterminal">peek and the terminal</h2>
+
+<p><code>peek(&quot;screenwidth&quot;)</code> and <code>peek(&quot;screenheight&quot;)</code> return the size of the terminal
+in characters. Their counterpart <code>peek$()</code> and the other <code>peek</code> targets are
+described in <a href="08-System_interactions.html#peek">chapter 8</a>.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

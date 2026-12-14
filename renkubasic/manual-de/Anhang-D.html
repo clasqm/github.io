@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="anhangd.derstubrkb_launcher">Anhang D. Der Stub rkb_launcher</h1>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>RenkuBASIC selbst ist eine Hintergrundanwendung: Es hat kein eigenes Fenster und
+keinen Deskbar-Eintrag. Ein aus einem Terminal gestartetes Programm sieht daher
+wie ein anonymer Prozess aus. Der Launcher-Stub <code>rkb_launcher</code> hüllt ein Programm
+in eine kleine native Anwendung, damit es in der Deskbar und in den Zuletzt
+verwendeten Anwendungen erscheint und damit das Schließen der einen Seite die
+andere schließt.</p>
+
+<p>Der Stub liegt in <code>cppstub/</code> und wird mit einem einfachen Makefile gebaut,
+getrennt vom CMake-Build des Interpreters.</p>
+
+<h2 id="einenlauncherbauen">Einen Launcher bauen</h2>
+
+<p>Pro Programm wird ein Launcher gebaut. Nennen Sie das Programm, das eingehüllt
+werden soll, und führen Sie <code>make</code> mit diesem Namen aus:</p>
+
+<pre><code class="sh">cd cppstub
+make AllInOne.yab
+</code></pre>
+
+<p>Das schreibt <code>./AllInOne</code>, eine einfache ELF-Datei. Nichts ist darin fest
+verdrahtet außer der Art, wie sie den Interpreter findet: Der Launcher sucht das
+Programm, dessen Name der eigene Name der ausführbaren Datei plus <code>.yab</code> ist
+(<code>AllInOne</code> startet <code>AllInOne.yab</code>), zuerst neben dem Launcher selbst und dann im
+aktuellen Verzeichnis. <code>make clean</code> entfernt den Launcher und seine Objektdatei.</p>
+
+<p>Ein auf der Kommandozeile angegebener Programmpfad oder eine auf den Launcher
+gezogene Datei hat Vorrang vor der Namensregel. Ein Launcher startet ein
+Programm: Ein weiteres Ziehen wird ignoriert, solange ein Programm läuft.</p>
+
+<p>Der Stub trägt keine eigenen Ressourcen, er ist also eine einfache ELF-Datei: Das
+FileTypes-Tracker-Add-on kann ihm ein Symbol geben, aber seine
+Anwendungssignatur ist die in <code>rkb_launcher.cpp</code> kompilierte (siehe
+Einschränkungen unten). Er kann überall gebaut werden; er findet sein Programm
+neben sich oder im aktuellen Verzeichnis.</p>
+
+<figure>
+<img src="../manual-images/d.0.png" alt="filetypes addon" />
+<figcaption>filetypes addon</figcaption>
+</figure>
+
+<p>Die Datei AllInOne.zip im Verzeichnis Examples enthält einen Beispiel-Launcher
+mit bereits vorhandener Appsig und Symbol. Entpacken Sie sie in ein Verzeichnis
+zusammen mit AllInOne.yab und doppelklicken Sie sie. Beobachten Sie, dass es,
+anders als bei Yab-Anwendungen, keinen eigenen Deskbar-Eintrag für den
+Interpreter selbst gibt,</p>
+
+<figure>
+<img src="../manual-images/d.1.png" alt="deskbar current" />
+<figcaption>deskbar current</figcaption>
+</figure>
+
+<p>und dass es nach dem Schließen des Programms im Menü der Zuletzt verwendeten
+Anwendungen erscheint.</p>
+
+<figure>
+<img src="../manual-images/d.2.png" alt="recent apps" />
+<figcaption>recent apps</figcaption>
+</figure>
+
+<h2 id="einenlauncherverwenden">Einen Launcher verwenden</h2>
+
+<p>Legen Sie den Launcher und die <code>.yab</code>-Datei in dasselbe Verzeichnis und starten
+Sie den Launcher aus dem Tracker, aus der Deskbar oder aus einem Terminal:</p>
+
+<pre><code class="sh">./AllInOne
+</code></pre>
+
+<p>Deskbar und Zuletzt verwendete Anwendungen zeigen den eigenen Namen des Launchers
+(<code>AllInOne</code>). Weil der Launcher eine gewöhnliche Vordergrundanwendung ist, ist er
+der Deskbar-Eintrag für das Programm; der Interpreter läuft im Hintergrund
+dahinter weiter.</p>
+
+<h2 id="beenden">Beenden</h2>
+
+<p>Jede Seite beendet die andere. Wenn das Programm endet, beendet sich der
+Launcher; wenn der Launcher beendet wird, wird der Interpreter gebeten zu
+beenden und getötet, wenn er das nach 1,5 Sekunden nicht getan hat. Ein Programm
+mit ungespeicherten Daten sollte daher <code>_QuitRequested</code> selbst behandeln (siehe
+<a href="10-Fenster.html#nachrichten">Kapitel 10</a>), statt sich auf das Schließen zu
+verlassen.</p>
+
+<h2 id="deninterpreterfinden">Den Interpreter finden</h2>
+
+<p>Der Stub sucht <code>renkubasic</code> in dieser Reihenfolge: das Verzeichnis, das die
+Umgebungsvariable <code>RENKUBASIC_DIR</code> nennt, das eigene Verzeichnis des Launchers,
+die Verzeichnisse in <code>PATH</code> und schließlich die standardmäßigen
+Binärverzeichnisse. Ist der Interpreter an einer ungewöhnlichen Stelle
+installiert, setzen Sie <code>RENKUBASIC_DIR</code>.</p>
+
+<h2 id="einschränkungen">Einschränkungen</h2>
+
+<p>Alle Stubs werden aus derselben Quelle gebaut und verwenden dieselbe
+Anwendungssignatur, <code>application/x-vnd.renkubasic-launcher</code>, daher kann die
+Signatur allein zwei Launcher nicht unterscheiden; sie werden durch ihre Namen
+der ausführbaren Dateien unterschieden. Jedem Launcher eine eigene Signatur zu
+geben, würde bedeuten, <code>kApplicationSignature</code> in <code>rkb_launcher.cpp</code> zu ändern
+und neu zu bauen, was diese Version nicht tut.</p>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

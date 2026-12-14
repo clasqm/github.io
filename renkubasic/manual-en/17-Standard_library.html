@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="17.standardlibraries">17. Standard Libraries</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#17.standardlibraries">17. Standard Libraries</a>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#libraries:">Libraries:</a>
+<ul>
+<li><a href="#stdlib_colors.yab:color-relatedsubroutines">stdlib_colors.yab: Color-related subroutines</a></li>
+<li><a href="#stdlib_compat.yab:compatibility-relatedsubroutines">stdlib_compat.yab: Compatibility-related subroutines</a></li>
+<li><a href="#stdlib_core.yab:coresubroutines">stdlib_core.yab: Core subroutines</a></li>
+<li><a href="#stdlib_cursor.yab:cursor-relatedsubroutines">stdlib_cursor.yab: Cursor-related subroutines</a></li>
+<li><a href="#stdlib_dialog.yab:dialog-relatedsubroutines">stdlib_dialog.yab: Dialog-related subroutines</a></li>
+<li><a href="#stdlib_figlet.yab:figlet-relatedsubroutines">stdlib_figlet.yab: Figlet-related subroutines</a></li>
+<li><a href="#stdlib_files.yab:file-relatedsubroutines">stdlib_files.yab: File-related subroutines</a></li>
+<li><a href="#stdlib_foreign.yab:foreignsubroutines">stdlib_foreign.yab: Foreign subroutines</a></li>
+<li><a href="#stdlib_renkuos.yab:renkuos-relatedsubroutines">stdlib_renkuos.yab: RenkuOS-related subroutines</a></li>
+<li><a href="#stdlib_hdialog.yab:hdialog-relatedsubroutines">stdlib_hdialog.yab: Hdialog-related subroutines</a></li>
+<li><a href="#stdlib_kdialog.yab:dialog-relatedsubroutines">stdlib_kdialog.yab: Dialog-related subroutines</a></li>
+<li><a href="#stdlib_menu.yab:menu-relatedsubroutines">stdlib_menu.yab: Menu-related subroutines</a></li>
+<li><a href="#stdlib_native.yab:renkubasicnativesubroutines">stdlib_native.yab: RenkuBASIC native subroutines</a></li>
+<li><a href="#stdlib_repo.yab:renkuos-relatedsubroutines">stdlib_repo.yab: RenkuOS-related subroutines</a></li>
+<li><a href="#stdlib_shanty.yab:shanty-relatedsubroutines">stdlib_shanty.yab: Shanty-related subroutines</a></li>
+<li><a href="#stdlib_toilet.yab:toilet-relatedsubroutinesnojokesplease">stdlib_toilet.yab: Toilet-related subroutines (no jokes, please)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="introduction">Introduction</h2>
+
+<p>This is the documentation for the standard libraries of RenkuBASIC.
+These libraries were converted from an earlier set called Basenji
+for the CLI-only yabasic dialect. Traces of this origin may
+persist in the documentation.</p>
+
+<h2 id="libraries:">Libraries:</h2>
+
+<p>All of these libraries are works in progress! For example,
+you may see that only some functions of the <code>dialog</code> utility
+are available. Those routines will not disappear in later
+versions, but will be joined by new ones exploring other
+aspects of <code>dialog</code>.</p>
+
+<p>Many functionalities that you see here will later be
+incorporated into RenkuBASIC itself. There will be
+documentation regarding any transitional measures.</p>
+
+<h3 id="stdlib_colors.yab:color-relatedsubroutines">stdlib_colors.yab: Color-related subroutines</h3>
+
+<p>Subroutines that manipulate text and background colors of a Terminal beyond what RenkuBASIC can easily do.</p>
+
+<p>Click <a href="./stdlib/stdlib_colors.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_compat.yab:compatibility-relatedsubroutines">stdlib_compat.yab: Compatibility-related subroutines</h3>
+
+<p><strong>Experimental!!</strong> - Created to make the importing of BASIC programs from other dialects a little easier by creating aliases for existing <code>yabasic</code> commands.</p>
+
+<p>Click <a href="./stdlib/stdlib_compat.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_core.yab:coresubroutines">stdlib_core.yab: Core subroutines</h3>
+
+<p>Subroutines that may be called from other routines.</p>
+
+<p>Click <a href="./stdlib/stdlib_core.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_cursor.yab:cursor-relatedsubroutines">stdlib_cursor.yab: Cursor-related subroutines</h3>
+
+<p>Manipulate the cursor in a CLI program</p>
+
+<p>These subroutines require the utility <em>tput</em>. This is part of the package <code>ncurses</code> and should be already present in a default RenkuOS Installation.</p>
+
+<p>Click <a href="./stdlib/stdlib_cursor.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_dialog.yab:dialog-relatedsubroutines">stdlib_dialog.yab: Dialog-related subroutines</h3>
+
+<p>Display a variety of text-based widgets and obtain information from the user.</p>
+
+<p>These subroutines require the utility <code>dialog</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install dialog</code> or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_dialog.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_figlet.yab:figlet-relatedsubroutines">stdlib_figlet.yab: Figlet-related subroutines</h3>
+
+<p>Display text messages in fancy fonts</p>
+
+<p>These subroutines require the utility <code>figlet</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install figlet</code> or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_figlet.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_files.yab:file-relatedsubroutines">stdlib_files.yab: File-related subroutines</h3>
+
+<p>Subroutines that obtain information about, or manipulate files in some way.</p>
+
+<p>Click <a href="./stdlib/stdlib_files.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_foreign.yab:foreignsubroutines">stdlib_foreign.yab: Foreign subroutines</h3>
+
+<p>Use foreign progams within yabmm code</p>
+
+<p>These subroutiness utilise utiities that are not bundled with a default RenkuOS installation, and can not be installed from the
+RenkuOSDepot repository, but must be downloaded from a foreign website, or are bundled with <code>yabmm</code>.</p>
+
+<p>You will have to ensure that your user has them.</p>
+
+<p>Click <a href="./stdlib/stdlib_foreign.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_renkuos.yab:renkuos-relatedsubroutines">stdlib_renkuos.yab: RenkuOS-related subroutines</h3>
+
+<p>These subroutines utilise utilities that are bundled with a default RenkuOS installation</p>
+
+<p>Click <a href="./stdlib/stdlib_renkuos.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_hdialog.yab:hdialog-relatedsubroutines">stdlib_hdialog.yab: Hdialog-related subroutines</h3>
+
+<p>Display a variety of graphical widgets and obtain information from the user.</p>
+
+<p>These subroutines require the utility <code>hdialog</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install hdialog</code> or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_hdialog.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_kdialog.yab:dialog-relatedsubroutines">stdlib_kdialog.yab: Dialog-related subroutines</h3>
+
+<p>Display a variety of graphical widgets and obtain information from the user.</p>
+
+<p>These subroutines require the utility <code>kdialog</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install dialog</code> or <code>pkgman install dialog_kf6</code>, depending on how your KDEU apps are set up, or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_kdialog.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_menu.yab:menu-relatedsubroutines">stdlib_menu.yab: Menu-related subroutines</h3>
+
+<p>Routines that create onscreen menus for your program.</p>
+
+<p>These subroutines require various external utilities. Installation instructions are provided in each section.</p>
+
+<p>Click <a href="./stdlib/stdlib_menu.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_native.yab:renkubasicnativesubroutines">stdlib_native.yab: RenkuBASIC native subroutines</h3>
+
+<p>Use miscellaneous BASIC Routines</p>
+
+<p>These subroutines are written in BASIC and require no external utilities except <code>tput</code>, part of <code>ncurses</code>, which is installed by default on RenkuOS.</p>
+
+<p>Click <a href="./stdlib/stdlib_native.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_repo.yab:renkuos-relatedsubroutines">stdlib_repo.yab: RenkuOS-related subroutines</h3>
+
+<p>Use miscellaneous utilities from the Haiports repo</p>
+
+<p>These subroutines utilise utilities that are not bundled with a default RenkuOS installation, but can be installed from the RenkuOSPorts repository. You will have to ensure that your user has them, e.g. by setting it as a dependency in your app&#8217;s <code>.PackageInfo</code></p>
+
+<p>Click <a href="./stdlib/stdlib_repo.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_shanty.yab:shanty-relatedsubroutines">stdlib_shanty.yab: Shanty-related subroutines</h3>
+
+<p>Display a variety of graphical widgets and obtain information from the user.</p>
+
+<p>These subroutines require the utility <code>shanty</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install shanty</code> or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_shanty.html">here</a> for more details of the available routines.</p>
+
+<h3 id="stdlib_toilet.yab:toilet-relatedsubroutinesnojokesplease">stdlib_toilet.yab: Toilet-related subroutines (no jokes, please)</h3>
+
+<p>Display text messages in fancy fonts</p>
+
+<p>These subroutines require the utility <code>toilet</code>. This is not part of the default RenkuOS installation and must be installed with the command <code>pkgman install toilet</code>,or set as a dependency in your app&#8217;s <code>.PackageInfo.</code></p>
+
+<p>Click <a href="./stdlib/stdlib_toilet.html">here</a> for more details of the available routines.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

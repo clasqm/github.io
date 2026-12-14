@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="3.zeichenketten">3. Zeichenketten</h1>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#3.zeichenketten">3. Zeichenketten</a>
+<ul>
+<li><a href="#zeichenkettenverknüpfen">Zeichenketten verknüpfen</a></li>
+<li><a href="#zeichenkettenvergleichen">Zeichenketten vergleichen</a></li>
+<li><a href="#längeundumwandlung">Länge und Umwandlung</a>
+<ul>
+<li><a href="#len">len()</a></li>
+<li><a href="#str">str$()</a></li>
+<li><a href="#val">val()</a></li>
+<li><a href="#asc">asc()</a></li>
+<li><a href="#chr">chr$()</a></li>
+</ul>
+</li>
+<li><a href="#zeichenkettenzerlegen">Zeichenketten zerlegen</a>
+<ul>
+<li><a href="#left">left$()</a></li>
+<li><a href="#right">right$()</a></li>
+<li><a href="#mid">mid$()</a></li>
+<li><a href="#instr">instr()</a></li>
+<li><a href="#rinstr">rinstr()</a></li>
+<li><a href="#token">token()</a></li>
+<li><a href="#split">split()</a></li>
+</ul>
+</li>
+<li><a href="#schreibungundränderändern">Schreibung und Ränder ändern</a>
+<ul>
+<li><a href="#upperundlower">upper$() und lower$()</a></li>
+<li><a href="#ltrimrtrimundtrim">ltrim$(), rtrim$() und trim$()</a></li>
+<li><a href="#chomp">chomp$()</a></li>
+</ul>
+</li>
+<li><a href="#mitmusternsuchen">Mit Mustern suchen</a>
+<ul>
+<li><a href="#glob">glob()</a></li>
+</ul>
+</li>
+<li><a href="#textersetzen">Text ersetzen</a>
+<ul>
+<li><a href="#str_replace">str_replace$()</a></li>
+</ul>
+</li>
+<li><a href="#zeichenkettendiesichselbständern">Zeichenketten, die sich selbst ändern</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>Eine Zeichenkette ist ein Stück Text. Zeichenkettenvariablen enden auf <code>$</code>,
+Zeichenkettenliterale stehen in doppelten Anführungszeichen, und
+Zeichenkettenfunktionen enden auf <code>$</code>, wenn sie eine Zeichenkette zurückgeben.</p>
+
+<p>Eine Zeichenkette ist eine Folge von Bytes, ohne Längenbegrenzung unterhalb des
+verfügbaren Speichers. Es gibt keinen eigenen Zeichentyp: Ein Schlüsselwort wie
+<code>len()</code> zählt Bytes, und die Funktionen hier arbeiten mit Bytes, daher wird ein
+UTF-8-Text in Bytes statt in Zeichen gemessen. Wenn wir von Text sprechen, meinen
+wir 7-Bit-ASCII - die Buchstaben und Zahlen, die Sie auf einer US-englischen
+Tastatur sehen. Im Moment arbeitet RenkuBASIC nicht gut mit Unicode-Zeichen
+zusammen. Das wollen wir in zukünftigen Versionen beheben.</p>
+
+<h2 id="zeichenkettenverknüpfen">Zeichenketten verknüpfen</h2>
+
+<p>Der Operator <code>\+</code> verknüpft Zeichenketten:</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot; + name$ + &quot;!&quot;
+</code></pre>
+
+<p><code>\+</code> mischt nie eine Zahl und eine Zeichenkette: Die Umwandlung geschieht mit
+<code>str$()</code> und <code>val()</code>.</p>
+
+<h2 id="zeichenkettenvergleichen">Zeichenketten vergleichen</h2>
+
+<p>Zeichenketten werden Buchstabe für Buchstabe verglichen. <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>,
+<code>&lt;=</code> und <code>&gt;=</code> funktionieren alle und ergeben 1 oder 0:</p>
+
+<pre><code class="basic">if (&quot;apple&quot; &lt; &quot;banana&quot;) print &quot;apple comes first&quot;
+</code></pre>
+
+<p>Der Vergleich unterscheidet Groß- und Kleinschreibung, weil Großbuchstaben vor
+Kleinbuchstaben einsortiert werden; <code>lower$()</code> und <code>upper$()</code> helfen, wenn die
+Schreibung keine Rolle spielen soll.</p>
+
+<h2 id="längeundumwandlung">Länge und Umwandlung</h2>
+
+<h3 id="len">len()</h3>
+
+<p><code>n = len(s$)</code> gibt die Anzahl der Zeichen in <code>s$</code> zurück.</p>
+
+<pre><code class="basic">print len(&quot;RenkuBASIC&quot;), len(&quot;&quot;)
+</code></pre>
+
+<p>Gibt <code>10 0</code> aus.</p>
+
+<h3 id="str">str$()</h3>
+
+<p><code>s$ = str$(n)</code> wandelt eine Zahl in eine Zeichenkette um. Ein optionales zweites
+Argument ist ein Format, entweder im Stil von <code>printf</code> aus C oder als Bild der
+gewünschten Ausgabe mit <code>\#</code> für Ziffern.</p>
+
+<pre><code class="basic">print str$(42), str$(pi, &quot;%2.3f&quot;), str$(1000*pi, &quot;##,###.##&quot;)
+</code></pre>
+
+<p>Gibt <code>42 3.142 3,141.59</code> aus. In den Formen im C-Stil verhalten sich <code>%f</code> und
+<code>%g</code> mit Breite und Genauigkeit wie in C. In den Bildformen steht <code>\#</code> für eine
+Ziffer, der Dezimalpunkt ist ein wörtliches <code>.</code>, und Kommas gruppieren Ziffern.
+Ein drittes Argument ersetzt das Komma und den Punkt, z. B.
+<code>str$(x, &quot;##,###.##&quot;, &quot;.,&quot;)</code> für Sprachen, die <code>3.141,59</code> schreiben.</p>
+
+<p>Passt die Zahl nicht ins Bild — zu viele Ziffern vor dem Punkt —, wird die
+Formatzeichenkette selbst unverändert zurückgegeben, prüfen Sie also Ihre
+Formate.</p>
+
+<h3 id="val">val()</h3>
+
+<p><code>n = val(s$)</code> gibt die Zahl am Anfang von <code>s$</code> zurück. Führende Leerzeichen sind
+erlaubt; beginnt die Zeichenkette nicht mit einer Zahl, gibt <code>val()</code> 0 zurück.</p>
+
+<pre><code class="basic">print val(&quot;12.5&quot;), val(&quot; 7 apples&quot;), val(&quot;none&quot;)
+</code></pre>
+
+<p>Gibt <code>12.5 7 0</code> aus.</p>
+
+<h3 id="asc">asc()</h3>
+
+<p><code>n = asc(s$)</code> gibt den Zeichencode des ersten Zeichens von <code>s$</code> zurück.</p>
+
+<pre><code class="basic">print asc(&quot;A&quot;), asc(&quot;a&quot;)
+</code></pre>
+
+<h3 id="chr">chr$()</h3>
+
+<p><code>s$ = chr$(n)</code> gibt das Zeichen mit dem Code <code>n</code> zurück. Die Steuerzeichen
+können auch mit Escape-Sequenzen in einem Literal geschrieben werden (siehe
+<a href="16-Verschiedenes.md#escape-sequences">Kapitel 16</a>).</p>
+
+<p><strong>Tabelle der Zeichencodes:</strong></p>
+
+<pre><code>    0 NUL    16 DLE    32      48 0    64 @    80 P    96 `   112 p 
+    1 SOH    17 DC1    33 !    49 1    65 A    81 Q    97 a   113 q 
+    2 STX    18 DC2    34 &quot;    50 2    66 B    82 R    98 b   114 r 
+    3 ETX    19 DC3    35 #    51 3    67 C    83 S    99 c   115 s 
+    4 EOT    20 DC4    36 $    52 4    68 D    84 T   100 d   116 t 
+    5 ENQ    21 NAK    37 %    53 5    69 E    85 U   101 e   117 u 
+    6 ACK    22 SYN    38 &amp;    54 6    70 F    86 V   102 f   118 v 
+    7 BEL    23 ETB    39 '    55 7    71 G    87 W   103 g   119 w 
+    8 BS     24 CAN    40 (    56 8    72 H    88 X   104 h   120 x 
+    9 HT     25 EM     41 )    57 9    73 I    89 Y   105 i   121 y 
+   10 LF     26 SUB    42 *    58 :    74 J    90 Z   106 j   122 z 
+   11 VT     27 ESC    43 +    59 ;    75 K    91 [   107 k   123 { 
+   12 FF     28 FS     44 ,    60 &lt;    76 L    92 \   108 l   124 | 
+   13 CR     29 GS     45 -    61 =    77 M    93 ]   109 m   125 } 
+   14 SO     30 RS     46 .    62 &gt;    78 N    94 ^   110 n   126 ~ 
+   15 SI     31 US     47 /    63 ?    79 O    95 _   111 o   127 DEL 
+
+print &quot;a&quot;, chr$(10), &quot;b&quot;
+</code></pre>
+
+<p>Gibt <code>a</code> und <code>b</code> in getrennten Zeilen aus, weil Zeichen 10 LF ist, was Line Feed
+bedeutet. Von den ersten 32 Zeichen sind 10 und 27 die einzigen, die für
+RenkuBASIC-Programmierer wahrscheinlich interessant sind.</p>
+
+<h2 id="zeichenkettenzerlegen">Zeichenketten zerlegen</h2>
+
+<p>Zeichenpositionen zählen ab 1, nicht ab 0.</p>
+
+<h3 id="left">left$()</h3>
+
+<p><code>s$ = left$(text$, n)</code> gibt die ersten <code>n</code> Zeichen von <code>text$</code> zurück. Man kann
+ihm auch zuweisen, was diese Zeichen an Ort und Stelle überschreibt:</p>
+
+<pre><code class="basic">a$ = &quot;Heiho World!&quot;
+left$(a$, 5) = &quot;Hello&quot;
+print a$
+</code></pre>
+
+<p>Gibt <code>Hello World!</code> aus. Eine Zuweisung ändert nie die Länge der Zeichenkette.</p>
+
+<h3 id="right">right$()</h3>
+
+<p><code>s$ = right$(text$, n)</code> gibt die letzten <code>n</code> Zeichen zurück und kann auf dieselbe
+Weise wie <code>left$</code> zugewiesen werden.</p>
+
+<pre><code class="basic">print right$(&quot;RenkuBASIC&quot;, 5)
+</code></pre>
+
+<p>Gibt <code>BASIC</code> aus.</p>
+
+<h3 id="mid">mid$()</h3>
+
+<p><code>s$ = mid$(text$, start, n)</code> gibt <code>n</code> Zeichen ab Position <code>start</code> zurück. Ohne
+das dritte Argument gibt es alles bis zum Ende der Zeichenkette zurück. <code>mid$</code>
+kann ebenfalls zugewiesen werden.</p>
+
+<pre><code class="basic">a$ = &quot;Hello World!&quot;
+mid$(a$, 7, 5) = &quot;there&quot;
+print a$
+</code></pre>
+
+<p>Gibt <code>Hello there!</code> aus.</p>
+
+<h3 id="instr">instr()</h3>
+
+<p><code>p = instr(text$, find$)</code> gibt die Position des ersten Vorkommens von <code>find$</code> in
+<code>text$</code> zurück, oder 0, wenn es nicht da ist. Ein drittes Argument setzt die
+Position, an der die Suche beginnt.</p>
+
+<pre><code class="basic">print instr(&quot;abcabc&quot;, &quot;bc&quot;), instr(&quot;abcabc&quot;, &quot;bc&quot;, 3), instr(&quot;abc&quot;, &quot;z&quot;)
+</code></pre>
+
+<p>Gibt <code>2 5 0</code> aus.</p>
+
+<h3 id="rinstr">rinstr()</h3>
+
+<p><code>p = rinstr(text$, find$)</code> gibt die Position des letzten Vorkommens zurück. Ein
+drittes Argument setzt, wo die Suche beginnt.</p>
+
+<pre><code class="basic">print rinstr(&quot;foofoofoobar&quot;, &quot;foo&quot;), instr(&quot;foofoofoobar&quot;, &quot;foo&quot;)
+</code></pre>
+
+<p>Gibt <code>7 1</code> aus.</p>
+
+<h3 id="token">token()</h3>
+
+<p><code>n = token(text$, array$())</code> zerlegt <code>text$</code> in Wörter und speichert sie in einem
+Zeichenkettenfeld, das nach Bedarf angepasst wird (siehe
+<a href="05-Felder.md">Kapitel 5</a> zu Feldern). Ohne drittes Argument trennen Leerzeichen
+und Tabulatoren die Wörter; ein drittes Argument ist eine Menge von
+Trennzeichen. <code>token()</code> erzeugt nie leere Token und gibt deren Anzahl zurück.
+Element 0 des Feldes bleibt unbenutzt.</p>
+
+<pre><code class="basic">dim w$(8)
+n = token(&quot;one,two;three&quot;, w$(), &quot;,;&quot;)
+for i = 1 to n : print w$(i) : next i
+</code></pre>
+
+<h3 id="split">split()</h3>
+
+<p><code>n = split(text$, array$())</code> ist wie <code>token()</code>, behält aber leere Token: Jedes
+Trennzeichen erzeugt ein neues Token. Es gibt die Anzahl der Token zurück.</p>
+
+<pre><code class="basic">dim w$(8)
+n = split(&quot;a,,b&quot;, w$(), &quot;,&quot;)
+print n, &quot; tokens&quot;
+</code></pre>
+
+<p>Gibt <code>3 tokens</code> aus.</p>
+
+<h2 id="schreibungundränderändern">Schreibung und Ränder ändern</h2>
+
+<h3 id="upperundlower">upper$() und lower$()</h3>
+
+<p><code>upper$(s$)</code> gibt die Zeichenkette in Großbuchstaben zurück, <code>lower$(s$)</code> in
+Kleinbuchstaben. Nur ASCII-Buchstaben werden geändert.</p>
+
+<pre><code class="basic">print upper$(&quot;Renku&quot;), lower$(&quot;BASIC&quot;)
+</code></pre>
+
+<h3 id="ltrimrtrimundtrim">ltrim$(), rtrim$() und trim$()</h3>
+
+<p>Diese entfernen Leerraum (Leerzeichen und Tabulatoren) vom linken Ende, vom
+rechten Ende oder von beiden Enden einer Zeichenkette.</p>
+
+<pre><code class="basic">a$ = &quot;  Hello  &quot;
+print &quot;[&quot; + trim$(a$) + &quot;]&quot;, &quot;[&quot; + ltrim$(a$) + &quot;]&quot;, &quot;[&quot; + rtrim$(a$) + &quot;]&quot;
+</code></pre>
+
+<h3 id="chomp">chomp$()</h3>
+
+<p><code>chomp$(s$)</code> entfernt einen abschließenden Zeilenwechsel, wenn es einen gibt.
+Das ist nützlich für die Ausgabe von <code>system$()</code>, die mit einem Zeilenwechsel
+endet (siehe <a href="08-Systeminteraktionen.md">Kapitel 8</a>).</p>
+
+<pre><code class="basic">print &quot;Hello &quot; + chomp$(&quot;world\n&quot;) + &quot;!&quot;
+</code></pre>
+
+<h2 id="mitmusternsuchen">Mit Mustern suchen</h2>
+
+<h3 id="glob">glob()</h3>
+
+<p><code>glob(text$, pattern$)</code> gibt 1 zurück, wenn der ganze <code>text$</code> zu <code>pattern$</code>
+passt. In einem Muster passt <code>*</code> auf beliebig viele Zeichen (auch keines) und <code>?</code>
+auf genau eines. Der Vergleich unterscheidet Groß- und Kleinschreibung.</p>
+
+<pre><code class="basic">print glob(&quot;abc&quot;, &quot;a*&quot;), glob(&quot;abc&quot;, &quot;a?&quot;), glob(&quot;abc&quot;, &quot;A*&quot;)
+</code></pre>
+
+<p>Gibt <code>1 0 0</code> aus.</p>
+
+<h2 id="textersetzen">Text ersetzen</h2>
+
+<h3 id="str_replace">str_replace$()</h3>
+
+<p><code>str_replace$(text$, find$, replace$)</code> gibt <code>text$</code> zurück, wobei jedes Vorkommen
+von <code>find$</code> durch <code>replace$</code> ersetzt ist.</p>
+
+<pre><code class="basic">print str_replace$(&quot;one fish, two fish&quot;, &quot;fish&quot;, &quot;cat&quot;)
+</code></pre>
+
+<p>Gibt <code>one cat, two cat</code> aus. Die Funktion ändert ihre Argumente nicht; weisen Sie
+das Ergebnis einer Variablen zu, wenn Sie es behalten wollen.</p>
+
+<h2 id="zeichenkettendiesichselbständern">Zeichenketten, die sich selbst ändern</h2>
+
+<p><code>left$()</code>, <code>right$()</code> und <code>mid$()</code> sind die einzigen Funktionen, die links von
+einer Zuweisung stehen dürfen. Sie ändern nie die Länge der Zeichenkette: Der
+Ersatz wird über die vorhandenen Zeichen geschrieben, und ein Überschuss wird
+verworfen (oder die Zeichenkette wird mit Leerzeichen aufgefüllt, wenn der
+Ersatz kürzer ist; dann können Sie abschließende Leerzeichen sehen).</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+mid$(s$, 3, 4) = &quot;abcd&quot;
+print s$
+</code></pre>
+
+<p>Gibt <code>12abcd78</code> aus.</p>
+
+<p>Eine andere Möglichkeit wäre</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+print left$(s$, 2) + &quot;abcd&quot; + mid$(s$, 7)
+</code></pre>
+
+<p>Verwenden Sie die Form, die Ihnen angenehmer ist.</p>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

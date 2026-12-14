@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sous-programmespourrenkuos">Sous-programmes pour RenkuOS</h1>
+
+<p><strong>Utilisent divers utilitaires du dépôt Haiports.</strong></p>
+
+<p>Ces routines utilisent des utilitaires qui ne sont pas fournis avec une
+installation par défaut de RenkuOS, mais peuvent être installés depuis les
+dépôts. Vous devrez vous assurer que votre utilisateur
+les a, par exemple en les déclarant comme dépendance dans le <code>.PackageInfo</code> de
+votre application.</p>
+
+<p>Notez que cela varie entre les versions de RenkuOS et que les routines peuvent
+passer de <code>stdlib_renkuos</code> à <code>stdlib_repo</code> pour suivre ces changements.</p>
+
+<p>Ce seront plutôt des chevaux à un seul tour : un utilitaire aux usages plus
+larges finira très probablement avec sa propre bibliothèque.</p>
+
+<p>Pour utiliser cette bibliothèque, mettez ces commandes tôt dans votre code :</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_repo</code></p>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sous-programmespourrenkuos">Sous-programmes pour RenkuOS</a>
+<ul>
+<li><a href="#weather">Weather$()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="weather">Weather$()</h2>
+
+<p>Obtient la météo à n&#8217;importe quel endroit</p>
+
+<p>Weather utilise l&#8217;utilitaire <code>ansiweather</code>, qui peut être installé avec la
+commande <code>pkgman install ansiweather</code> ou déclaré comme dépendance dans le
+<code>.PackageInfo</code> de votre application.</p>
+
+<p>Le code source original est <a href="https://github.com/fcambus/ansiweather">ici</a>.</p>
+
+<p><strong>Usage</strong> : <code>a$ = Weather$(location$, measure)</code></p>
+
+<ul>
+<li><strong>location$</strong> : Ville et code pays, séparés par une virgule (par exemple &#8220;Pretoria,ZA&#8221;). La valeur par défaut est <code>Rzeszów, PL</code>.</li>
+<li><strong>measure</strong> : 0 pour le système métrique (par défaut), 1 pour le système impérial.</li>
+</ul>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_repo: clear screen
+print Weather$(&quot;London,UK&quot;, 1)
+print Weather$(&quot;Auckland,NZ&quot;, 0)
+print Weather$(&quot;Osaka, JP&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/repo_weather.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

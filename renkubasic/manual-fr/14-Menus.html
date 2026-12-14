@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="14.menus">14. Menus</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#14.menus">14. Menus</a>
+<ul>
+<li><a href="#menu">menu</a></li>
+<li><a href="#menuset">menu set</a></li>
+<li><a href="#submenu">submenu</a></li>
+<li><a href="#subsubmenu">subsubmenu</a></li>
+<li><a href="#raccourcisetlocalisation">Raccourcis et localisation</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Une fenêtre peut porter une barre de menus. Les menus se construisent entrée par
+entrée : le premier appel à <code>menu</code> crée la barre, les appels suivants ajoutent des
+entrées au même menu ou à un nouveau, et chaque entrée envoie un message quand on
+la choisit.</p>
+
+<h2 id="menu">menu</h2>
+
+<p><code>menu head$, item$, shortcut$, view$</code> ajoute <code>item$</code> au menu <code>head$</code> sur <code>view$</code>.
+Une entrée <code>&quot;--&quot;</code> est une ligne de séparation. Le raccourci est une lettre,
+précédée facultativement de <code>S</code> (Shift), <code>C</code> (Control) ou <code>O</code> (Option) ; la touche
+de commande (en général Alt) en fait toujours partie. <code>&quot;Q&quot;</code> est Alt-Q et <code>&quot;SQ&quot;</code>
+est Shift-Alt-Q. Les combinaisons <code>&quot;SO&quot;</code>, <code>&quot;SC&quot;</code> et <code>&quot;SCO&quot;</code> ne sont pas prises en
+charge.</p>
+
+<p>Une entrée choisie envoie <code>view$:head$:item$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;About...&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;--&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;Quit&quot;, &quot;Q&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Quit|&quot;) print &quot;quit chosen&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/14.0.png" alt="menu" />
+<figcaption>menu</figcaption>
+</figure>
+
+<p>Ce n&#8217;est vraiment, vraiment pas le lieu pour réinventer la roue. Utilisez les
+têtes de menu conventionnelles (<code>File</code>, <code>Edit</code>, <code>View</code>, <code>Help</code>) et les raccourcis
+habituels : Alt-N nouveau, Alt-O ouvrir, Alt-S enregistrer, Alt-W fermer, Alt-Q
+quitter, Alt-Z annuler, Alt-X couper, Alt-C copier, Alt-V coller, Alt-A tout
+sélectionner, Alt-F chercher, Alt-G chercher encore, Alt-H aide et Alt-P
+imprimer. Une entrée qui ouvre une boîte de dialogue finit par trois points ; une
+entrée qui agit tout de suite non. Le reste de votre programme peut être aussi
+novateur et avant-gardiste que vous voulez, mais laissez à l&#8217;utilisateur son
+système de menus conventionnel.</p>
+
+<h2 id="menuset">menu set</h2>
+
+<p><code>menu set head$, radio, view$</code> met tout un menu en mode radio, où une seule entrée
+reste marquée. <code>menu set head$, item$, option$, view$</code> change une entrée :
+<code>&quot;Disable&quot;</code>, <code>&quot;Enable&quot;</code>, <code>&quot;Mark&quot;</code> ou <code>&quot;Plain&quot;</code>.</p>
+
+<pre><code class="basic">menu &quot;Tools&quot;, &quot;Grid&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;Tools&quot;, &quot;Rulers&quot;, &quot;&quot;, &quot;Main&quot;
+menu set &quot;Tools&quot;, &quot;Grid&quot;, &quot;mark&quot;, &quot;Main&quot;
+menu set &quot;Tools&quot;, &quot;Rulers&quot;, &quot;disable&quot;, &quot;Main&quot;
+</code></pre>
+
+<p>En mode radio, vous devez marquer vous-même la première entrée ; ensuite les
+choix de l&#8217;utilisateur remplacent la marque.</p>
+
+<pre><code class="basic">menu set &quot;Tools&quot;, true, &quot;Main&quot;
+</code></pre>
+
+<h2 id="submenu">submenu</h2>
+
+<p><code>submenu head$, item$, subitem$, shortcut$, view$</code> ajoute <code>subitem$</code> sous <code>item$</code>
+dans le menu <code>head$</code>, en créant chaque niveau manquant. <code>&quot;--&quot;</code> crée un
+séparateur. Une sous-entrée choisie envoie <code>view$:head$:item$:subitem$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+submenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Info...&quot;, &quot;&quot;, &quot;Main&quot;
+submenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Warning...&quot;, &quot;&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Alerts:Info...|&quot;) print &quot;info chosen&quot;
+</code></pre>
+
+<p>submenu](../manual-images/14.1.png)</p>
+
+<p><strong>submenu set</strong></p>
+
+<p><code>submenu set head$, item$, radio, view$</code> fait du sous-menu un groupe radio ;
+<code>submenu set head$, item$, subitem$, option$, view$</code> désactive, active, marque ou
+démarque une entrée.</p>
+
+<pre><code class="basic">submenu set &quot;File&quot;, &quot;Alerts&quot;, true, &quot;Main&quot;
+submenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Warning...&quot;, &quot;disable&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="subsubmenu">subsubmenu</h2>
+
+<p><code>subsubmenu head$, item$, subitem$, subsubitem$, shortcut$, view$</code> ajoute un
+troisième niveau. Une entrée choisie envoie
+<code>view$:head$:item$:subitem$:subsubitem$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+subsubmenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, &quot;Info...&quot;, &quot;&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Alerts:Types:Info...|&quot;) print &quot;info chosen&quot;
+</code></pre>
+
+<p>subsubmenu](../manual-images/14.2.png)</p>
+
+<p>Subsubmenu est un membre assez récent de la famille. Vous voudrez peut-être
+l&#8217;utiliser avec parcimonie.</p>
+
+<p><strong>subsubmenu set</strong></p>
+
+<p><code>subsubmenu set head$, item$, subitem$, radio, view$</code> met le troisième niveau en
+mode radio ; la forme à six arguments change une entrée :</p>
+
+<pre><code class="basic">subsubmenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, true, &quot;Main&quot;
+subsubmenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, &quot;Info...&quot;, &quot;mark&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="raccourcisetlocalisation">Raccourcis et localisation</h2>
+
+<p>Les raccourcis affichés dans les menus sont ceux qu&#8217;on peut découvrir :
+l&#8217;utilisateur les voit et n&#8217;a pas à les retenir. <code>shortcut</code> (voir le
+<a href="10-Fenetres.html#shortcut">chapitre 10</a>) sert aux combinaisons de touches sans
+entrée de menu.</p>
+
+<p>Quand <code>localize</code> est actif (voir le
+<a href="08-Interactions_avec_le_systeme.html#localisation">chapitre 8</a>), les messages de
+menu arrivent traduits. Comparez-les avec <code>translate$()</code> pour que le programme
+fonctionne dans toutes les langues :</p>
+
+<pre><code class="basic">localize
+window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;Quit&quot;, &quot;Q&quot;, &quot;Main&quot;
+if (message$ = translate$(&quot;Main:File:Quit&quot;) + &quot;|&quot;) print &quot;quit&quot;
+</code></pre>
+
+<p>Les raccourcis qu&#8217;on ne peut pas découvrir peuvent être un cauchemar pour
+l&#8217;interface. Si vous devez en utiliser, prenez soin d&#8217;écrire une bonne
+documentation.</p>
+
+<p><strong>popupmenu</strong></p>
+
+<p><code>popupmenu x, y, items$, view$</code> ouvre un menu à une position et attend un choix.
+Les éléments sont séparés par <code>|</code>, et <code>\--</code> crée un séparateur. La fonction
+renvoie l&#8217;entrée choisie ou <code>&quot;&quot;</code> si l&#8217;utilisateur a cliqué ailleurs. Les
+sous-menus, le mode radio et les marques ne sont pas disponibles dans un menu
+contextuel.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+button 10, 10 to 100, 30, &quot;Popup&quot;, &quot;Popup&quot;, &quot;Main&quot;
+do
+    if (instr(message$, &quot;Popup&quot;)) chosen$ = popupmenu 10, 31, &quot;About...|--|Quit&quot;, &quot;Main&quot;
+    print chosen$
+loop
+</code></pre>
+
+<p>Donnez à l&#8217;utilisateur un indice qu&#8217;un menu contextuel existe, par exemple une
+petite flèche sur le bouton qui l&#8217;ouvre ou, comme dans cet exemple, un vrai
+bouton.</p>
+
+<figure>
+<img src="../manual-images/14.3.png" alt="popup" />
+<figcaption>popup</figcaption>
+</figure>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

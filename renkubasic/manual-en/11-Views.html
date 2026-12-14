@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="11.viewsanddrawing">11. Views and drawing</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#11.viewsanddrawing">11. Views and drawing</a>
+<ul>
+<li><a href="#view">view</a>
+<ul>
+<li><a href="#viewremove">view remove</a></li>
+<li><a href="#viewdropzone">view dropzone</a></li>
+<li><a href="#viewscale">view scale</a></li>
+</ul>
+</li>
+<li><a href="#boxview">boxview</a>
+<ul>
+<li><a href="#boxviewset">boxview set</a></li>
+</ul>
+</li>
+<li><a href="#canvas">canvas</a></li>
+<li><a href="#scrollbars">Scrollbars</a></li>
+<li><a href="#splitviews">Split views</a></li>
+<li><a href="#stackviews">Stack views</a></li>
+<li><a href="#tabviews">Tab views</a></li>
+<li><a href="#drawing">Drawing</a>
+<ul>
+<li><a href="#drawset">draw set</a></li>
+<li><a href="#drawdot">draw dot</a></li>
+<li><a href="#drawline">draw line</a></li>
+<li><a href="#drawrectanddrawroundrect">draw rect and draw roundrect</a></li>
+<li><a href="#drawcircleanddrawellipse">draw circle and draw ellipse</a></li>
+<li><a href="#drawarc"><strong>draw arc</strong></a></li>
+<li><a href="#drawcurve">draw curve</a></li>
+<li><a href="#drawtriangleanddrawpolygon">draw triangle and draw polygon</a></li>
+<li><a href="#drawtext">draw text</a></li>
+<li><a href="#drawgetanddrawget">draw get and draw get$</a></li>
+<li><a href="#drawflush">draw flush</a></li>
+<li><a href="#drawimage">draw image</a></li>
+<li><a href="#drawbitmap">draw bitmap</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>Views divide a window into areas. Each view has an id, its own coordinate
+system starting at 0,0 in its top left corner, and can hold drawings, widgets
+and further views. The window itself is a view, and many simple programs get
+away with drawing widgets directly on the window. but there are advantages to
+using views as an intermediary structure. You can destroy a view, with all its
+widgets, when you no longer need it.</p>
+
+<h2 id="view">view</h2>
+
+<p><code>view x1, y1 to x2, y2, id$, parent$</code> creates a plain view inside <code>parent$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+view 10, 10 to 190, 180, &quot;Area&quot;, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 220, 220, 255, &quot;Area&quot;
+</code></pre>
+
+<p>This is the most basic kind of view - it gives no visual indication that it
+exists.</p>
+
+<p><strong>view get</strong></p>
+
+<p><code>view get id$, option$</code> returns a property: <code>&quot;Position-X&quot;</code>, <code>&quot;Position-Y&quot;</code>, <code>&quot;Width&quot;</code>, <code>&quot;Height&quot;</code>, <code>&quot;Exists&quot;</code> or <code>&quot;Focused&quot;</code>. The last two return 1 or 0.</p>
+
+<pre><code class="basic">print view get &quot;Area&quot;, &quot;Width&quot;
+print view get &quot;Area&quot;, &quot;Focused&quot;
+</code></pre>
+
+<h3 id="viewremove">view remove</h3>
+
+<p><code>view remove id$</code> deletes a view and everything in it. The window itself cannot
+be removed this way; use <code>window close</code>. Removing views while menus or dropboxes
+exist elsewhere can clear their internal information, and a view that carries a
+menu shortcut must never be removed. Unlike a window id$, a view id$ can be re-used after
+removal.</p>
+
+<pre><code class="basic">view 10, 10 to 100, 100, &quot;Temp&quot;, &quot;Main&quot;
+view remove &quot;Temp&quot;
+</code></pre>
+
+<h3 id="viewdropzone">view dropzone</h3>
+
+<p><code>view dropzone id$</code> makes a view accept files dropped on it. The dropped paths
+arrive as a message, in reverse order when several files are dropped.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+view 10, 10 to 190, 190, &quot;Drop&quot;, &quot;Main&quot;
+view dropzone &quot;Drop&quot;
+if (instr(message$, &quot;Drop&quot;)) print &quot;a file was dropped on Drop&quot;
+</code></pre>
+
+<h3 id="viewscale">view scale</h3>
+
+<p><code>view scale id$, option$, factor</code> scales a view and everything drawn in it. The
+factor 1.0 is the normal size.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+view 10, 10 to 190, 180, &quot;Area&quot;, &quot;Main&quot;
+draw rect 0, 0 to 100, 100, &quot;Area&quot;
+view scale &quot;Area&quot;, &quot;Scale&quot;, 0.5
+</code></pre>
+
+<h2 id="boxview">boxview</h2>
+
+<p><code>boxview x1, y1 to x2, y2, id$, label$, lineType, parent$</code> creates a view with a
+labelled border. Line type 0 is no border, 1 a simple line and 2 a fancy line.
+If the label is empty, no label is shown. The usable area of the boxview starts
+a little inside its frame so that drawing cannot cover the border, and children
+use coordinates relative to that inner area.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+boxview 10, 10 to 190, 190, &quot;Box&quot;, &quot;Options&quot;, 0, &quot;Main&quot;
+</code></pre>
+
+<h3 id="boxviewset">boxview set</h3>
+
+<p><code>boxview set id$, option$, value$</code> changes the <code>&quot;Label&quot;</code> or the <code>&quot;Line&quot;</code> type.</p>
+
+<pre><code class="basic">boxview set &quot;Box&quot;, &quot;Label&quot;, &quot;Settings&quot;
+boxview set &quot;Box&quot;, &quot;Line&quot;, &quot;1&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.0.png" alt="boxview" />
+<figcaption>boxview</figcaption>
+</figure>
+
+<p>A boxview is removed with <code>view remove</code>.</p>
+
+<h2 id="canvas">canvas</h2>
+
+<p><code>canvas x1, y1 to x2, y2, id$, parent$</code> is a view that draws into a bitmap, so
+it never flickers and needs no <code>draw flush</code>. It has a fixed size, cannot be
+resized, and starts white, with black as the default drawing colour. <code>draw flush</code>
+cannot clear a canvas: the drawing goes straight into the bitmap, so there is
+no queue to clear.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+canvas 10, 10 to 190, 190, &quot;Pad&quot;, &quot;Main&quot;
+draw circle 90, 90, 60, &quot;Pad&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.14.png" alt="canvas" />
+<figcaption>canvas</figcaption>
+</figure>
+
+<p><strong>layout</strong></p>
+
+<p><code>layout layout$, view$</code> sets the resize behaviour of widgets created after this
+command on the view&#8217;s window; drawings are not affected.</p>
+
+<ul>
+<li><code>&quot;Standard&quot;</code>: widgets follow the bottom and right edges, except listboxes and
+text edits, which follow all sides;</li>
+<li><code>&quot;All&quot;</code>: follow all sides and resize;</li>
+<li><code>&quot;None&quot;</code>: follow the top and left edges;</li>
+<li>a combination of a horizontal and a vertical part, in that order: <code>&quot;Left&quot;</code>, <code>&quot;Right&quot;</code>, <code>&quot;Left, Right&quot;</code>, <code>&quot;H-Center&quot;</code>, and <code>&quot;Top&quot;</code>, <code>&quot;Bottom&quot;</code>, <code>&quot;Top,
+Bottom&quot;</code>, <code>&quot;V-Center&quot;</code>, e.g. <code>&quot;Right, Top&quot;</code>.</li>
+</ul>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+layout &quot;All&quot;, &quot;Main&quot;
+button 10, 10 to 100, 40, &quot;Ok&quot;, &quot;Ok&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="scrollbars">Scrollbars</h2>
+
+<p><code>scrollbar id$, type, view$</code> makes a view scrollable. <code>scrollbar get</code> returns
+the position, and <code>scrollbar set</code> changes border, position, range and step sizes.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;MainWindow&quot;, &quot;Main&quot;
+view 0,0 to 185,200, &quot;Main&quot;, &quot;MainWindow&quot;
+scrollbar &quot;Box&quot;, 1, &quot;Main&quot;
+print scrollbar get &quot;Box&quot;, &quot;Vertical&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.1.png" alt="A view with a scrollbar" />
+<figcaption>A view with a scrollbar</figcaption>
+</figure>
+
+<p>As you can see from the above example, your view needs to leave some space
+(about 15 pixels) for the scrollbar - it is stuck on the side (or bottom)
+rather than part of the view itself</p>
+
+<p><code>scrollbar set</code> accepts a border option (<code>&quot;no-border&quot;</code>, <code>&quot;plain-border&quot;</code>, <code>&quot;fancy-border&quot;</code>) or one of the options <code>&quot;Vertical Position&quot;</code>, <code>&quot;Horizontal
+Position&quot;</code>, <code>&quot;Vertical Range&quot;</code> with a minimum and maximum, <code>&quot;Horizontal Range&quot;</code>, <code>&quot;Vertical Steps&quot;</code> and <code>&quot;Horizontal Steps&quot;</code> with small and big steps. The
+defaults are position 0, range 1000 and steps 1 and 10.</p>
+
+<pre><code class="basic">scrollbar set &quot;Box&quot;, &quot;plain-border&quot;
+scrollbar set &quot;Box&quot;, &quot;Vertical Range&quot;, 0, 500
+scrollbar set &quot;Box&quot;, &quot;Vertical Steps&quot;, 5, 50
+</code></pre>
+
+<p>Even though a window is a kind of view, you cannot add a scrollbar directly to
+a window.</p>
+
+<p>Consider carefully if you really want to scroll your view. It is a tricky thing
+to get right and you may end up with a scrollbar in the middle of a window
+after the user resizes it. If your window is not big enough for all your
+widgets, perhaps you should split it into a tabbed view (see below). Many
+widgets also have scrollbars of their own.</p>
+
+<h2 id="splitviews">Split views</h2>
+
+<p><code>splitview x1, y1 to x2, y2, id$, vertical, normalStyle, parent$</code> creates two
+views, <code>id$1</code> and <code>id$2</code>, separated by a draggable divider. <code>vertical</code> chooses a
+vertical divider (side by side), <code>normalStyle</code> a thick divider.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+splitview 10, 10 to 390, 290, &quot;Split&quot;, true, true, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 220, 220, 255, &quot;Split1&quot;
+draw set &quot;bgcolor&quot;, 255, 240, 220, &quot;Split2&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.2.png" alt="splitview" />
+<figcaption>splitview</figcaption>
+</figure>
+
+<p><code>splitview get id$, &quot;Divider&quot;</code> returns the divider position; <code>splitview set
+id``$, &quot;Divider&quot;, position</code> moves it, and <code>splitview set id$``,
+&quot;MinimumSizes&quot;, a, b</code> limits how far it can move.</p>
+
+<pre><code class="basic">splitview set &quot;Split&quot;, &quot;Divider&quot;, 100
+print splitview get &quot;Split&quot;, &quot;Divider&quot;
+</code></pre>
+
+<h2 id="stackviews">Stack views</h2>
+
+<p><code>stackview x1, y1 to x2, y2, id$, count, parent$</code> creates <code>count</code> views on top
+of each other, named <code>id$1</code>, <code>id$2</code> and so on. Only one is visible.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+stackview 10, 10 to 390, 290, &quot;Stack&quot;, 3, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 255, 200, 200, &quot;Stack1&quot;
+draw text 20, 40, &quot;first&quot;, &quot;Stack1&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.3.png" alt="stackview" />
+<figcaption>stackview</figcaption>
+</figure>
+
+<p><code>stackview set id$, n</code> shows view <code>n</code>; <code>stackview get id$</code> returns the number of
+the visible view, counting from 1.</p>
+
+<pre><code class="basic">stackview set &quot;Stack&quot;, 2
+print stackview get &quot;Stack&quot;
+</code></pre>
+
+<h2 id="tabviews">Tab views</h2>
+
+<p><code>tabview x1, y1 to x2, y2, id$, position$, parent$</code> creates a tabbed view; the
+tabs may be at <code>&quot;top&quot;</code>, <code>&quot;bottom&quot;</code>, <code>&quot;left&quot;</code> or <code>&quot;right&quot;</code>. Add tabs with <code>tabview add id</code><span class="math">\(, tabName\)</span>`````, which also creates a view````id$1<code>,</code>id$2`,
+&#8230; for the contents of each tab.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+tabview 10, 10 to 390, 290, &quot;Tabs&quot;, &quot;top&quot;, &quot;Main&quot;
+tabview add &quot;Tabs&quot;, &quot;First&quot;
+tabview add &quot;Tabs&quot;, &quot;Second&quot;
+draw text 20, 40, &quot;content&quot;, &quot;Tabs1&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.4.png" alt="tabview" />
+<figcaption>tabview</figcaption>
+</figure>
+
+<p><code>tabview set id$, n</code> selects a tab, <code>tabview get id$</code> returns the current one.</p>
+
+<pre><code class="basic">tabview set &quot;Tabs&quot;, 2
+print tabview get &quot;Tabs&quot;
+</code></pre>
+
+<h2 id="drawing">Drawing</h2>
+
+<p>All draw commands take a target at the end: a view, a canvas or a bitmap. The
+coordinates are relative to the target.</p>
+
+<h3 id="drawset">draw set</h3>
+
+<p><code>draw set</code> changes colours, transparency, the fill style and the font.</p>
+
+<p>Colours are <code>&quot;bgcolor&quot;</code>, <code>&quot;lowcolor&quot;</code> and <code>&quot;highcolor&quot;</code>, each followed by red,
+green and blue values from 0 to 255:</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 0, 0, 100, &quot;Main&quot;
+draw set &quot;highcolor&quot;, 255, 255, 0, &quot;Main&quot;
+draw text 20, 80, &quot;yellow on blue&quot;, &quot;Main&quot;
+</code></pre>
+
+<p><code>draw set alpha, n</code> (0 transparent to 255 opaque) affects the drawing
+primitives, not images; transparent drawing does not print correctly.</p>
+
+<p><code>draw set stroke, pattern$, target$</code> chooses outline (<code>true</code>) or fill (<code>false</code>)
+and one of the patterns <code>&quot;HighSolidFill&quot;</code>, <code>&quot;LowSolidFill&quot;</code>, <code>&quot;CheckeredFill&quot;</code>,
+or a custom 8×8 pattern of eight ASCII characters.</p>
+
+<p><code>draw set font$, target$</code> sets the drawing font, either <code>&quot;Family, Style, Size,
+Option, Rotation, Shear&quot;</code> (option one of <code>bold</code>, <code>italic</code>, <code>outlined</code>, <code>underscore</code>, <code>strikeout</code>, <code>regular</code>; rotation in degrees; shear 45 to 135) or <code>&quot;system-plain&quot;</code>, <code>&quot;system-bold&quot;</code>, <code>&quot;system-fixed&quot;</code>.</p>
+
+<pre><code class="basic">draw set &quot;bgcolor&quot;, 0, 0, 100, &quot;Main&quot;
+draw set &quot;lowcolor&quot;, 0, 0, 100, &quot;Main&quot;
+draw set &quot;highcolor&quot;, 255, 255, 0, &quot;Main&quot;
+draw set &quot;Zurich, Roman, 25&quot;, &quot;Main&quot;
+draw text 20, 80, &quot;RenkuBASIC&quot;, &quot;Main&quot;
+</code></pre>
+
+<h3 id="drawdot">draw dot</h3>
+
+<p><code>draw dot x, y, target$</code> draws one pixel.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+for i = 0 to 280
+    draw dot i, 100 + 50 * sin(i / 20), &quot;Main&quot;
+next i
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.5.png" alt="draw dot" />
+<figcaption>draw dot</figcaption>
+</figure>
+
+<h3 id="drawline">draw line</h3>
+
+<p><code>draw line x1, y1 to x2, y2, target$</code> draws a straight line.</p>
+
+<pre><code>window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw line 10, 10 to 280, 180, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.6.png" alt="draw line" />
+<figcaption>draw line</figcaption>
+</figure>
+
+<h3 id="drawrectanddrawroundrect">draw rect and draw roundrect</h3>
+
+<p><code>draw rect x1, y1 to x2, y2, target$</code> draws a rectangle. <code>draw roundrect x1, y1
+to x2, y2, rx, ry, target$</code> rounds its corners.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw rect 10, 10 to 100, 60, &quot;Main&quot;
+draw roundrect 120, 10 to 220, 60, 10, 10, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.7.png" alt="draw rect" />
+<figcaption>draw rect</figcaption>
+</figure>
+
+<h3 id="drawcircleanddrawellipse">draw circle and draw ellipse</h3>
+
+<p><code>draw circle x, y, radius, target$</code> draws a circle around <code>(x, y)</code>. <code>draw
+ellipse x, y, radiusX, radiusY, target$</code> draws an ellipse.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw circle 80, 100, 50, &quot;Main&quot;
+draw ellipse 200, 100, 60, 30, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.8.png" alt="draw circle" />
+<figcaption>draw circle</figcaption>
+</figure>
+
+<h3 id="drawarc"><strong>draw arc</strong></h3>
+
+<p><code>draw arc x, y, rx, ry, startAngle, span, target$</code> draws part of an ellipse.
+Angles are in degrees, counterclockwise, with 0 at the right.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw arc 140, 100, 80, 80, 270, 90, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.9.png" alt="draw arc" />
+<figcaption>draw arc</figcaption>
+</figure>
+
+<h3 id="drawcurve">draw curve</h3>
+
+<p><code>draw curve x1, y1, x2, y2, x3, y3, x4, y4, target$</code> draws a Bézier curve
+through four control points.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw curve 10, 150, 75, 60, 150, 20, 250, 140, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.10.png" alt="draw curve" />
+<figcaption>draw curve</figcaption>
+</figure>
+
+<h3 id="drawtriangleanddrawpolygon">draw triangle and draw polygon</h3>
+
+<p><code>draw triangle x1, y1, x2, y2, x3, y3, target$</code> draws a triangle. <code>draw polygon
+x1, y1, x2, y2, x3, y3, x4, y4, target$</code> draws a polygon of up to four points
+(unused points are given as 0, 0).</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw triangle 40, 60, 80, 20, 120, 60, &quot;Main&quot;
+draw polygon 150, 60, 190, 20, 230, 60, 190, 100, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.11.png" alt="draw triangle" />
+<figcaption>draw triangle</figcaption>
+</figure>
+
+<h3 id="drawtext">draw text</h3>
+
+<p><code>draw text x, y, text$, target$</code> draws text with its left baseline at <code>(x, y)</code>.
+Text is anti-aliased with the lowcolor, so set the lowcolor to the background
+colour for crisp text.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 255, 200, 200, &quot;Main&quot;
+draw set &quot;lowcolor&quot;, 255, 200, 200, &quot;Main&quot;
+draw set &quot;highcolor&quot;, 0, 0, 0, &quot;Main&quot;
+draw text 20, 50, &quot;Drawn text&quot;, &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.12.png" alt="draw text" />
+<figcaption>draw text</figcaption>
+</figure>
+
+<h3 id="drawgetanddrawget">draw get and draw get$</h3>
+
+<p><code>draw get &quot;Text-Width&quot;, text$, target$</code> returns the width of a string in the
+current font; <code>draw get &quot;Max-Text-Height&quot;, target$</code> the maximum height of the
+font, including the part below the baseline.</p>
+
+<p><code>draw get$ &quot;FontFamily&quot;</code> returns all font families, separated by <code>|</code>; `draw get$</p>
+
+<p>family$` returns the styles available for a family.</p>
+
+<pre><code class="basic">w = draw get &quot;Text-Width&quot;, &quot;Hello&quot;, &quot;Main&quot;
+h = draw get &quot;Max-Text-Height&quot;, &quot;Main&quot;
+print w, &quot;x&quot;, h
+</code></pre>
+
+<h3 id="drawflush">draw flush</h3>
+
+<p><code>draw flush target$</code> clears everything drawn in a view. It does not work on
+canvases or bitmaps, and does not affect widgets.</p>
+
+<pre><code class="basic">draw line 0, 0 to 100, 100, &quot;Main&quot;
+draw flush &quot;Main&quot;
+</code></pre>
+
+<h3 id="drawimage">draw image</h3>
+
+<p><code>draw image x, y, file$, target$</code> loads an image file and draws it at its own
+size; with <code>to x2, y2</code> it is scaled to fit that rectangle. A coordinate of -1
+keeps the aspect ratio, and -1 for both coordinates means no scaling at all.</p>
+
+<p>The function returns 0 on success, 1 if the file was not found, 2 if the system
+has no translator for the format, 3 if translation failed, and 4 if the bitmap
+could not be detached.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+err = draw image 10, 10 to 290,190, &quot;engl_003.jpg&quot;, &quot;Main&quot;
+if (err) print &quot;could not load the picture: &quot;, err
+</code></pre>
+
+<figure>
+<img src="../manual-images/11.13.png" alt="draw image" />
+<figcaption>draw image</figcaption>
+</figure>
+
+<h3 id="drawbitmap">draw bitmap</h3>
+
+<p><code>draw bitmap x, y, bitmap$, mode$, target$</code> draws a bitmap. <code>mode$</code> is <code>&quot;Copy&quot;</code>,
+which ignores transparency, or <code>&quot;Alpha&quot;</code>, which respects it. The form with <code>to
+x2, y2</code> scales the bitmap, with the same -1 rules as <code>draw image</code>.</p>
+
+<pre><code class="basic">draw bitmap 10, 10, &quot;Picture&quot;, &quot;Alpha&quot;, &quot;Main&quot;
+</code></pre>
+
+<p>Bitmaps themselves are made and filled in
+<a href="15-Media_handling.html#bitmaps">chapter 15</a>.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

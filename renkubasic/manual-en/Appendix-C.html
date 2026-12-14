@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="appendixc.commandsremovedfromrenkubasic">Appendix C. Commands removed from RenkuBASIC</h1>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>These yab commands and options no longer exist in RenkuBASIC. A program that
+uses one of them must be changed: <code>bind</code> stops with a syntax error and <code>-bind</code>
+is an unknown option. <code>peek(&quot;isbound&quot;)</code> is the one exception - it is still
+accepted so that old programs run unchanged, and always returns 0.</p>
+
+<h2 id="bind">bind</h2>
+
+<p><code>bind interpreter$</code> made a yab program into a stand-alone executable that
+carried its own copy of the interpreter. RenkuBASIC does not do this. To give a
+program an icon and a Deskbar entry, build a launcher stub around it instead;
+see <a href="Appendix-D.html">Appendix D</a>.</p>
+
+<pre><code class="basic">rem this is a syntax error in RenkuBASIC
+rem bind &quot;/boot/system/bin/renkubasic&quot;
+</code></pre>
+
+<h2 id="peekisbound">peek(&#8220;isbound&#8221;)</h2>
+
+<p><code>peek(&quot;isbound&quot;)</code> reported whether the program was running from a bound
+executable. The call is still accepted so that old programs run without change,
+but it always returns 0.</p>
+
+<pre><code class="basic">print peek(&quot;isbound&quot;)
+</code></pre>
+
+<h2 id="the-bindcommandlineoption">The -bind command line option</h2>
+
+<p>The interpreter no longer has a <code>-bind</code> option, and it no longer looks for an
+embedded program inside the executable it was started from. Nothing replaces
+it: run the <code>.yab</code> file directly, or through a launcher stub.</p>
+
+<h2 id="relatedremovalswithoutakeyword">Related removals without a keyword</h2>
+
+<ul>
+<li>The interpreter has no signature resource of its own, so a program without a
+<code>#mimetype</code> line is registered as <code>application/x-vnd.renkubasic-app</code> instead
+of yab&#8217;s <code>application/x-vnd.yab-app</code>. Programs that name their own signature
+are unaffected. A program dropped on the interpreter is simply run.</li>
+<li>The <code>YabSendString</code> scripting property and the <code>Yab*</code> class names of the
+shared library are kept, so existing RenkuOS scripts that drive a running
+RenkuBASIC program keep working.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

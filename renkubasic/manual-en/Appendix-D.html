@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="appendixd.therkb_launcherstub">Appendix D. The rkb_launcher stub</h1>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>RenkuBASIC itself is a background application: it has no window of its own and
+no Deskbar entry. A program started from a Terminal therefore looks like an
+anonymous process. The launcher stub, <code>rkb_launcher</code>, wraps a program in a small
+native application so that it appears in the Deskbar and in Recent
+Applications, and so that closing either side closes the other.</p>
+
+<p>The stub lives in <code>cppstub/</code> and is built with a plain Makefile, separately from
+the CMake build of the interpreter.</p>
+
+<h2 id="buildingalauncher">Building a launcher</h2>
+
+<p>One launcher is built per program. Name the program you want wrapped, then run
+<code>make</code> with that name:</p>
+
+<pre><code class="sh">cd cppstub
+make AllInOne.yab
+</code></pre>
+
+<p>This writes <code>./AllInOne</code>, a plain ELF executable. Nothing is hard-coded into it
+except the way it finds the interpreter: the launcher looks for the program
+whose name is its own executable name plus <code>.yab</code> (<code>AllInOne</code> starts <code>AllInOne.yab</code>), first next to the launcher itself and then in the current
+directory. <code>make clean</code> removes the launcher and its object file.</p>
+
+<p>A program path given on the command line, or a file dropped on the launcher,
+takes precedence over the name rule. One launcher runs one program: a further
+drop is ignored while a program is running.</p>
+
+<p>The stub carries no resources of its own, so it is a plain ELF executable: the
+FileTypes Tracker Add-on can give it an icon, but its application signature is
+the one compiled into <code>rkb_launcher.cpp</code> (see Limitations below). It can be
+built anywhere; it finds its program next to itself or in the current
+directory.</p>
+
+<figure>
+<img src="../manual-images/d.0.png" alt="filetypes addon" />
+<figcaption>filetypes addon</figcaption>
+</figure>
+
+<p>The file AllInOne.zip in the Examples directory contains a sample launcher with
+appsig and icon already in place. Unzip it to a directory along with
+AllInOne.yab and double-click it. Observe how, unlike Yab applications, there
+is no separate deskbar entry for the interpreter itself,</p>
+
+<figure>
+<img src="../manual-images/d.1.png" alt="deskbar current" />
+<figcaption>deskbar current</figcaption>
+</figure>
+
+<p>and how after you close the program it, appears in the Recent Applications menu.</p>
+
+<figure>
+<img src="../manual-images/d.2.png" alt="recent apps" />
+<figcaption>recent apps</figcaption>
+</figure>
+
+<h2 id="usingalauncher">Using a launcher</h2>
+
+<p>Put the launcher and the <code>.yab</code> file in the same directory, then start the
+launcher from Tracker, from the Deskbar, or from a Terminal:</p>
+
+<pre><code class="sh">./AllInOne
+</code></pre>
+
+<p>The Deskbar and Recent Applications show the launcher&#8217;s own name (<code>AllInOne</code>).
+Because the launcher is an ordinary foreground application, it is the Deskbar
+entry for the program; the interpreter keeps running in the background behind
+it.</p>
+
+<h2 id="shuttingdown">Shutting down</h2>
+
+<p>Either side takes the other down. When the program ends, the launcher quits;
+when the launcher is quit, the interpreter is asked to quit and is killed if it
+has not done so after 1.5 seconds. A program that holds unsaved data should
+therefore handle <code>_QuitRequested</code> itself (see
+<a href="10-Windows.html#messages">chapter 10</a>) rather than rely on being closed.</p>
+
+<h2 id="findingtheinterpreter">Finding the interpreter</h2>
+
+<p>The stub looks for <code>renkubasic</code> in this order: the directory named by the <code>RENKUBASIC_DIR</code> environment variable, the launcher&#8217;s own directory, the
+directories in <code>PATH</code>, and finally the standard binary directories. If the
+interpreter is installed somewhere unusual, set <code>RENKUBASIC_DIR</code>.</p>
+
+<h2 id="limitations">Limitations</h2>
+
+<p>All stubs are built from the same source and use the same application signature,
+<code>application/x-vnd.renkubasic-launcher</code>, so the signature alone cannot tell two
+launchers apart; they are distinguished by their executable names. Giving each
+launcher its own signature would mean editing <code>kApplicationSignature</code> in
+<code>rkb_launcher.cpp</code> and rebuilding, which this version does not do.</p>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

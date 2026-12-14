@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="13.widgetsdeliste">13. Widgets de liste</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#13.widgetsdeliste">13. Widgets de liste</a>
+<ul>
+<li><a href="#listes">Listes</a>
+<ul>
+<li><a href="#listbox">listbox</a></li>
+<li><a href="#listboxgetetlistboxget">listbox get et listbox get$</a></li>
+<li><a href="#listboxcountremoveclearetsort">listbox count, remove, clear et sort</a></li>
+<li><a href="#listboxselect">listbox select</a></li>
+</ul>
+</li>
+<li><a href="#listesdéroulantes">Listes déroulantes</a>
+<ul>
+<li><a href="#dropbox">dropbox</a></li>
+<li><a href="#dropboxgetetget">dropbox get et get$</a></li>
+<li><a href="#dropboxselect">dropbox select</a></li>
+</ul>
+</li>
+<li><a href="#tableauxàcolonnes">Tableaux à colonnes</a>
+<ul>
+<li><a href="#columnbox">columnbox</a></li>
+<li><a href="#columnboxadd">columnbox add</a></li>
+<li><a href="#columnboxgetetget">columnbox get et get$</a></li>
+<li><a href="#columnboxcountetcountcolumn">columnbox count et count column</a></li>
+<li><a href="#columnboxremoveetremovecolumn">columnbox remove et remove column</a></li>
+<li><a href="#columnboxclearetselect">columnbox clear et select</a></li>
+<li><a href="#columnboxcolor">columnbox color</a></li>
+</ul>
+</li>
+<li><a href="#arborescences">Arborescences</a>
+<ul>
+<li><a href="#treebox">treebox</a></li>
+<li><a href="#treeboxremove">treebox remove</a></li>
+<li><a href="#treeboxgetcountselectetsort">treebox get$, count, select et sort</a></li>
+<li><a href="#treeboxexpandetcollapse">treebox expand et collapse</a></li>
+<li><a href="#treeboxclear">treebox clear</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Quatre widgets montrent beaucoup d&#8217;entrées : la listbox (texte simple), la
+dropbox (un champ de choix), la columnbox (un tableau avec icônes facultatives)
+et la treebox (entrées imbriquées).</p>
+
+<h2 id="listes">Listes</h2>
+
+<h3 id="listbox">listbox</h3>
+
+<p><code>listbox x1, y1 to x2, y2, id$, scrollbarType, view$</code> crée une liste. Le type de
+barre de défilement 0 est aucune, 1 verticale, 2 horizontale, 3 les deux. Les
+positions comptent à partir de 1.</p>
+
+<p>La liste envoie <code>id$:_Select:n</code> quand une entrée est choisie et <code>id$:_Invoke:n</code>
+quand on double-clique dessus ou qu&#8217;on confirme avec Entrée.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+listbox 10, 10 to 290, 200, &quot;List&quot;, 1, &quot;Main&quot;
+listbox add &quot;List&quot;, &quot;Apple&quot;
+listbox add &quot;List&quot;, &quot;Banana&quot;
+if (instr(message$, &quot;_Select&quot;)) print listbox get$ &quot;List&quot;, listbox get &quot;List&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.0.png" alt="listbox" />
+<figcaption>listbox</figcaption>
+</figure>
+
+<p><strong>listbox add</strong></p>
+
+<p><code>listbox add id$, item$</code> ajoute un élément à la fin ; <code>listbox add id$, position,
+item$</code> l&#8217;insère à une position.</p>
+
+<pre><code class="basic">listbox add &quot;List&quot;, &quot;Cherry&quot;
+listbox add &quot;List&quot;, 1, &quot;Apricot&quot;
+</code></pre>
+
+<h3 id="listboxgetetlistboxget">listbox get et listbox get$</h3>
+
+<p><code>listbox get id$</code> renvoie le numéro de l&#8217;élément choisi, ou 0.
+<code>listbox get$ id$, position</code> renvoie le texte d&#8217;un élément.</p>
+
+<pre><code class="basic">listbox select &quot;List&quot;, 2
+print listbox get$ &quot;List&quot;, 2
+</code></pre>
+
+<h3 id="listboxcountremoveclearetsort">listbox count, remove, clear et sort</h3>
+
+<p><code>listbox count id$</code> renvoie le nombre d&#8217;éléments. <code>listbox remove id$, position</code>
+en supprime un, <code>listbox clear id$</code> les supprime tous, et <code>listbox sort id$</code> les
+trie par ordre alphabétique (donc <code>&quot;10&quot;</code> vient avant <code>&quot;2&quot;</code>). Le tri retire la
+sélection.</p>
+
+<pre><code class="basic">listbox sort &quot;List&quot;
+print listbox count &quot;List&quot;
+</code></pre>
+
+<h3 id="listboxselect">listbox select</h3>
+
+<p><code>listbox select id$, position</code> choisit un élément ; 0 retire la sélection. Cela
+envoie aussi le message de sélection.</p>
+
+<pre><code class="basic">listbox select &quot;List&quot;, 1
+</code></pre>
+
+<h2 id="listesdéroulantes">Listes déroulantes</h2>
+
+<h3 id="dropbox">dropbox</h3>
+
+<p><code>dropbox x1, y1 to x2, y2, id$, label$, view$</code> crée un champ de menu : une
+étiquette et un bouton qui ouvre une liste de choix. Choisir une entrée envoie le
+texte de l&#8217;entrée comme message.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 200, &quot;Main&quot;, &quot;Main&quot;
+dropbox 10, 10 to 190, 30, &quot;Category&quot;, &quot;Category:&quot;, &quot;Main&quot;
+dropbox add &quot;Category&quot;, &quot;Audio&quot;
+dropbox add &quot;Category&quot;, &quot;Video&quot;
+if (instr(message$, &quot;Category&quot;)) print dropbox get$ &quot;Category&quot;, dropbox get &quot;Category&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.1.png" alt="dropbox" />
+<figcaption>dropbox</figcaption>
+</figure>
+
+<p><strong>dropbox add, remove, clear et count</strong></p>
+
+<p><code>dropbox add id$, item$</code> ajoute une entrée à la fin ; <code>item$</code> égal à <code>&quot;--&quot;</code>
+ajoute un séparateur. <code>dropbox remove id$, position</code> supprime une entrée,
+<code>dropbox clear id$</code> les supprime toutes et <code>dropbox count id$</code> en renvoie le
+nombre. Les positions comptent à partir de <strong>0</strong>.</p>
+
+<pre><code class="basic">dropbox add &quot;Category&quot;, &quot;--&quot;
+dropbox add &quot;Category&quot;, &quot;Graphics&quot;
+print dropbox count &quot;Category&quot;
+</code></pre>
+
+<h3 id="dropboxgetetget">dropbox get et get$</h3>
+
+<p><code>dropbox get id$</code> renvoie la position de l&#8217;entrée choisie, <code>dropbox get$ id$,
+position</code> son texte. Une entrée choisie est signalée dans les messages par son
+texte, pas par son numéro.</p>
+
+<pre><code class="basic">print dropbox get$ &quot;Category&quot;, 0
+</code></pre>
+
+<h3 id="dropboxselect">dropbox select</h3>
+
+<p><code>dropbox select id$, position</code> choisit une entrée. Les positions comptent à
+partir de 0.</p>
+
+<pre><code class="basic">dropbox select &quot;Category&quot;, 1
+</code></pre>
+
+<p>Notez que retirer l&#8217;entrée choisie sélectionne sa voisine, et aucun message n&#8217;est
+envoyé pour ce changement.</p>
+
+<h2 id="tableauxàcolonnes">Tableaux à colonnes</h2>
+
+<p>Une columnbox est un tableau : des lignes et des colonnes numérotées, avec du
+texte, des images ou des icônes dans les cellules. Le programme ne peut pas trier
+les lignes et les colonnes ; l&#8217;utilisateur peut trier en cliquant sur le titre
+d&#8217;une colonne, sauf si <code>&quot;no-sorting&quot;</code> a été donné.</p>
+
+<h3 id="columnbox">columnbox</h3>
+
+<p><code>columnbox x1, y1 to x2, y2, id$, hasHScrollbar, options$, view$</code> crée le
+tableau. Une columnbox a toujours une barre de défilement verticale. Les options,
+qui peuvent se combiner avec des virgules, sont <code>&quot;movable&quot;</code>, <code>&quot;resizable&quot;</code>,
+<code>&quot;popup&quot;</code>, <code>&quot;removable&quot;</code>, <code>&quot;no-sorting&quot;</code> et <code>&quot;no-border&quot;</code>. Si les colonnes
+peuvent être retirées, permettez <code>&quot;popup&quot;</code> pour qu&#8217;elles puissent revenir.</p>
+
+<p>Les messages sont <code>id$:_Select:row</code> et <code>id$:_Invoke:row</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 400, &quot;Main&quot;, &quot;Main&quot;
+columnbox 10, 10 to 290, 290, &quot;Table&quot;, true, &quot;movable, resizable&quot;, &quot;Main&quot;
+columnbox column &quot;Table&quot;, &quot;Name&quot;, 1, 140, 60, 120, &quot;align-left&quot;
+columnbox column &quot;Table&quot;, &quot;Age&quot;, 2, 100, 40, 80, &quot;align-right&quot;
+columnbox add &quot;Table&quot;, 1, 1, 16, &quot;Ada&quot;
+columnbox add &quot;Table&quot;, 2, 1, 16, &quot;36&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.2.png" alt="columnbox" />
+<figcaption>columnbox</figcaption>
+</figure>
+
+<p><strong>columnbox column</strong></p>
+
+<p><code>columnbox column id$, name$, number, maxWidth, minWidth, width, alignment$</code>
+ajoute une colonne. L&#8217;alignement est <code>&quot;align-left&quot;</code>, <code>&quot;align-center&quot;</code> ou
+<code>&quot;align-right&quot;</code>. Les colonnes doivent exister avant qu&#8217;on ajoute des éléments.</p>
+
+<pre><code class="basic">columnbox column &quot;Table&quot;, &quot;City&quot;, 3, 160, 60, 140, &quot;align-left&quot;
+</code></pre>
+
+<h3 id="columnboxadd">columnbox add</h3>
+
+<p><code>columnbox add id$, column, row, height, item$</code> met un élément dans une cellule,
+en créant la ligne si besoin ; <code>height</code> est la hauteur de ligne en pixels (14 ou
+16 pour du texte, 18 pour de petites icônes). Un élément existant est écrasé.</p>
+
+<p>Un élément peut aussi être une icône :</p>
+
+<ul>
+<li><code>&quot;__Icon__=file$&quot;</code> montre un fichier image ;</li>
+<li><code>&quot;__Path__=file$&quot;</code> montre la grande icône du Tracker d&#8217;un fichier ;</li>
+<li><code>&quot;__Mime__=signature$&quot;</code> montre la petite icône d&#8217;un type MIME.</li>
+</ul>
+
+<p>Ces identificateurs distinguent les majuscules des minuscules.</p>
+
+<pre><code class="basic">columnbox add &quot;Table&quot;, 1, 2, 16, &quot;Grace&quot;
+columnbox add &quot;Table&quot;, 1, 3, 18, &quot;__Mime__=application/x-person&quot;
+</code></pre>
+
+<h3 id="columnboxgetetget">columnbox get et get$</h3>
+
+<p><code>columnbox get id$</code> renvoie le numéro de la ligne choisie ou 0.
+<code>columnbox get$ id$, column, row</code> renvoie le texte d&#8217;une cellule (l&#8217;identificateur
+et le fichier pour les icônes).</p>
+
+<pre><code class="basic">row = columnbox get &quot;Table&quot;
+print columnbox get$ &quot;Table&quot;, 1, row
+</code></pre>
+
+<h3 id="columnboxcountetcountcolumn">columnbox count et count column</h3>
+
+<p><code>columnbox count id$</code> renvoie le nombre de lignes ; <code>columnbox count column id$</code>
+le nombre de colonnes.</p>
+
+<pre><code class="basic">print columnbox count &quot;Table&quot;, columnbox count column &quot;Table&quot;
+</code></pre>
+
+<h3 id="columnboxremoveetremovecolumn">columnbox remove et remove column</h3>
+
+<p><code>columnbox remove id$, row</code> supprime une ligne ; <code>columnbox remove column id$,
+number</code> supprime une colonne.</p>
+
+<pre><code class="basic">columnbox remove &quot;Table&quot;, 2
+</code></pre>
+
+<h3 id="columnboxclearetselect">columnbox clear et select</h3>
+
+<p><code>columnbox clear id$</code> retire toutes les lignes. <code>columnbox select id$, row</code>
+choisit une ligne ; 0 retire la sélection.</p>
+
+<pre><code class="basic">columnbox select &quot;Table&quot;, 1
+</code></pre>
+
+<h3 id="columnboxcolor">columnbox color</h3>
+
+<p><code>columnbox color id$, part$, r, g, b</code> colore une partie : <code>&quot;text&quot;</code>,
+<code>&quot;selection&quot;</code>, <code>&quot;selection-text&quot;</code>, <code>&quot;non-focus-selection&quot;</code>, <code>&quot;row-divider&quot;</code> ou
+<code>&quot;background&quot;</code>.</p>
+
+<pre><code class="basic">columnbox color &quot;Table&quot;, &quot;selection&quot;, 200, 200, 255
+</code></pre>
+
+<h2 id="arborescences">Arborescences</h2>
+
+<h3 id="treebox">treebox</h3>
+
+<p><code>treebox x1, y1 to x2, y2, id$, scrollbarType, view$</code> crée une liste qui peut
+montrer des éléments imbriqués.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 400, &quot;Main&quot;, &quot;Main&quot;
+treebox 10, 10 to 290, 290, &quot;Tree&quot;, 1, &quot;Main&quot;
+treebox add &quot;Tree&quot;, &quot;Fruit&quot;
+treebox add &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Apple&quot;, true
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.3.png" alt="treebox" />
+<figcaption>treebox</figcaption>
+</figure>
+
+<p><strong>treebox add</strong></p>
+
+<p><code>treebox add id$, item$</code> ajoute un élément de premier niveau ;
+<code>treebox add id$, head$, item$, expanded</code> ajoute un élément sous <code>head$</code>, ouvert
+ou fermé.</p>
+
+<pre><code class="basic">treebox add &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Banana&quot;, false
+</code></pre>
+
+<h3 id="treeboxremove">treebox remove</h3>
+
+<p><code>treebox remove id$, position</code> retire une entrée de premier niveau ;
+<code>treebox remove id$, head$, item$</code> en retire une imbriquée.</p>
+
+<pre><code class="basic">treebox remove &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Banana&quot;
+</code></pre>
+
+<h3 id="treeboxgetcountselectetsort">treebox get$, count, select et sort</h3>
+
+<p><code>treebox get$ id$, position</code> renvoie une entrée ; <code>treebox count id$</code> le nombre
+d&#8217;entrées ; <code>treebox select id$, position</code> en choisit une ; <code>treebox sort id$</code>
+les trie par ordre alphabétique.</p>
+
+<pre><code class="basic">treebox sort &quot;Tree&quot;
+print treebox get$ &quot;Tree&quot;, 1
+</code></pre>
+
+<h3 id="treeboxexpandetcollapse">treebox expand et collapse</h3>
+
+<p><code>treebox expand id$, head$</code> ouvre une branche, <code>treebox collapse id$, head$</code> la
+ferme.</p>
+
+<pre><code class="basic">treebox collapse &quot;Tree&quot;, &quot;Fruit&quot;
+treebox expand &quot;Tree&quot;, &quot;Fruit&quot;
+</code></pre>
+
+<h3 id="treeboxclear">treebox clear</h3>
+
+<p><code>treebox clear id$</code> retire tout l&#8217;arbre.</p>
+
+<pre><code class="basic">treebox clear &quot;Tree&quot;
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="dialog-unterprogramme">Dialog-Unterprogramme</h1>
+
+<p><strong>Zeigen verschiedene textbasierte Widgets und holen Informationen vom Benutzer.</strong></p>
+
+<p>Diese Unterprogramme brauchen das Dienstprogramm <em>dialog</em>. Es ist nicht Teil der
+Standardinstallation von RenkuOS und muss mit dem Befehl
+<code>pkgman install dialog</code> installiert oder als Abhängigkeit im <code>.PackageInfo.</code>
+Ihrer Anwendung angegeben werden.
+Die Unterprogramme prüfen NICHT, ob <code>dialog</code> verfügbar ist.</p>
+
+<p>Leider hat die RenkuOS-Version von dialog einen Fehler, der eine schwarze Linie
+kurz nach dem Zeichnen des Widgets erzeugt, und manchmal auch eine zusätzliche
+weiße Linie. Der einzige Ausweg ist, das ganze Widget bildschirmfüllend zu
+machen, was nicht bei allen funktioniert. Wenn Sie damit leben können, ist
+<code>dialog</code> der schnellste Satz von Widgets (außer denen in <code>bsnji_native</code>, kleiner
+Hinweis, Augenzwinkern).</p>
+
+<p>Wenn Sie die Farben der <code>dialog</code>-Widgets ändern wollen, müssen Sie eine eigene
+<code>dialogrc</code>-Datei schreiben.</p>
+
+<p>Dialog-Widgets kennen die Maus!</p>
+
+<p>Unterprogramme in <code>RenkuBASIC</code> unterscheiden Groß- und Kleinschreibung, aber diese
+Bibliothek akzeptiert NAMEOFSUBROUTINE, nameofsubroutine oder NameOfSubroutine.
+Die letzte Form, bekannt als CamelCase, ist die ursprüngliche und wird die
+schnellste sein, die anderen beiden verweisen meist nur darauf. Diese Lage dauert
+nur in dieser Einführungsphase - wenn wir <code>RenkuBASIC</code> 1.0 erreichen, wird die
+Optimierung der Bibliotheken Vorrang haben und nur die CamelCase-Form überleben.</p>
+
+<p>Für diese Bibliothek setzen Sie diese Befehle früh in Ihren Code:<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_dialog</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#dialog-unterprogramme">Dialog-Unterprogramme</a>
+<ul>
+<li><a href="#dialogclear">DialogClear()</a></li>
+<li><a href="#dialogeditbox">DialogEditBox$()</a></li>
+<li><a href="#dialoginfobox">DialogInfoBox()</a></li>
+<li><a href="#dialoginputbox">DialogInputBox$()</a></li>
+<li><a href="#dialogmsgbox">DialogMsgBox()</a></li>
+<li><a href="#dialogpasswordbox">DialogPasswordBox$()</a></li>
+<li><a href="#dialogtailbox">DialogTailBox()</a></li>
+<li><a href="#dialogtextbox">DialogTextBox()</a></li>
+<li><a href="#dialogyesno">DialogYesNo()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="dialogclear">DialogClear()</h2>
+
+<p>Leert den Bildschirm auf die Standardfarben von <code>dialog</code>.</p>
+
+<p>In vielen dieser Routinen schon enthalten, aber zweimal schadet nicht.</p>
+
+<h2 id="dialogeditbox">DialogEditBox$()</h2>
+
+<p>Öffnet eine bildschirmfüllende Oberfläche zum Ansehen und Bearbeiten von Text</p>
+
+<p>Gibt eine Zeichenkette mit dem bearbeiteten Text zurück (Benutzer drückte OK)
+oder eine leere Zeichenkette (Benutzer brach ab).</p>
+
+<p><em>Verwendung</em>: <code>a$ = DialogEditBox$(FileToEdit$, Title$, editable)</code></p>
+
+<ul>
+<li><code>FileToEdit$</code> muss schon existieren, sonst gibt es einen Fehler.</li>
+<li><code>Title$</code> darf eine leere Zeichenkette sein</li>
+<li>editable : 1 für ja, 0 für nein</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_dialog: clear screen
+a$ =  DialogEditBox$(&quot;testdialog.bas&quot;, &quot;testing 1 2 3&quot;, 0)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_editbox.png" alt="" />
+</figure>
+
+<h2 id="dialoginfobox">DialogInfoBox()</h2>
+
+<p>Zeigt eine Meldung und beendet sofort.</p>
+
+<p><strong>Verwendung</strong>: <code>DialogInfoBox(text$)</code></p>
+
+<p><strong>Ergebnis</strong>: nichts</p>
+
+<h2 id="dialoginputbox">DialogInputBox$()</h2>
+
+<p>Zeigt eine Box mit einer Meldung und einem einzeiligen Bereich für eine Antwort.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = DialogInputBox$(text$, ok$, cancel$)</code></p>
+
+<ul>
+<li><code>text$</code>: Text, der im Widget stehen soll</li>
+<li><code>ok$</code>: Text für die OK-Schaltfläche (Standard OK)</li>
+<li><code>cancel$</code>: Text für die Cancel-Schaltfläche (Standard Cancel</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_dialog: clear screen
+print DialogInputBox$(&quot;Write a line of text here.&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_inputbox.png" alt="" />
+</figure>
+
+<h2 id="dialogmsgbox">DialogMsgBox()</h2>
+
+<p>Zeigt eine Meldungsbox</p>
+
+<p><strong>Verwendung</strong>: <code>DialogMsgBox(text$, ok$)</code></p>
+
+<ul>
+<li><code>text$</code>: Die Frage</li>
+<li><code>ok$</code>: Beschriftung der OK-Schaltfläche (Standard &#8220;Yes&#8221;)</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_dialog: clear screen
+DialogMsgBox(&quot;Help, I am being kept prisoner in a dialog factory!&quot;, &quot;So what?&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_msgbox.png" alt="" />
+</figure>
+
+<h2 id="dialogpasswordbox">DialogPasswordBox$()</h2>
+
+<p>Zeigt eine Box mit einer Meldung und einem einzeiligen Bereich für eine
+verschleierte Antwort.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = DialogPasswordBox$(text$, ok$, cancel$)</code></p>
+
+<ul>
+<li><code>text$</code>: Text, der im Widget stehen soll</li>
+<li><code>ok$</code>: Text für die OK-Schaltfläche (Standard OK)</li>
+<li><code>cancel$</code>: Text für die Cancel-Schaltfläche (Standard Cancel</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_dialog: clear screen
+print DialogPasswordBox$(&quot;Type your password (will not be displayed):&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_passwordbox.png" alt="" />
+</figure>
+
+<h2 id="dialogtailbox">DialogTailBox()</h2>
+
+<p>Zeigt die letzten zehn Zeilen einer Datei und verfolgt Änderungen an dieser Datei</p>
+
+<p>Diese Routine zeigt die letzten zehn Zeilen einer Textdatei in einer Box, und
+wenn Zeilen ans ENDE dieser Datei angehängt werden, zeigt sie die Änderungen.
+Im Wesentlichen die <code>dialog</code>-Entsprechung des Befehls <code>tail -s</code>.</p>
+
+<p>Kann nützlich sein, wenn Ihr Programm eine Protokolldatei führt oder andere
+interne Fortschrittsinformationen erzeugt.</p>
+
+<p>RenkuBASIC hat keine Entsprechung für <code>dialog --tailboxbg</code>, aber eine aus diesem
+Code zu bauen sollte nicht zu schwer sein.</p>
+
+<p><strong>Verwendung</strong>: <code>DialogTailBox(filename$)</code></p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_dialog: clear screen
+DialogTailBox(&quot;/boot/home/Desktop/readme.md&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_tailbox.png" alt="" />
+</figure>
+
+<h2 id="dialogtextbox">DialogTextBox()</h2>
+
+<p>Zeigt eine Box mit dem Inhalt einer Textdatei</p>
+
+<p><strong>Verwendung</strong>: <code>DialogTextBox(filename$)</code></p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_dialog: clear screen
+DialogTextBox(&quot;/boot/home/Nextcloud/RenkuBASIC/data/RenkuBASIC/libs/stdlib_native.yab&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_textbox.png" alt="" />
+</figure>
+
+<h2 id="dialogyesno">DialogYesNo()</h2>
+
+<p>Zeigt einen Dialog mit Text (meist einer Frage) und den Möglichkeiten, mit Ja
+oder Nein zu antworten.</p>
+
+<p><strong>Verwendung</strong>: <code>a = DialogYesNo(text$, yes$, no$)</code></p>
+
+<ul>
+<li><code>text$</code>: Die Frage</li>
+<li><code>yes$</code>: Beschriftung der Yes-Schaltfläche (Standard &#8220;Yes&#8221;)</li>
+<li><code>no$</code>: Beschriftung der No-Schaltfläche (Standard &#8220;No&#8221;)</li>
+</ul>
+
+<p>Der erste GROSSBUCHSTABE der Variablen yes$ und no$ wird die Tastenkürzel dieser
+Schaltflächen, stellen Sie also sicher, dass sie verschieden sind.</p>
+
+<p><strong>Ergebnis</strong>: 1 für Ja, 0 für Nein</p>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_dialog: clear screen
+print DialogYesNo(&quot;Will you help me escape from captivity in the dialog factory?&quot;, &quot;Don't think so&quot;, &quot;Yeah, OK&quot;)
+
+</code></pre>
+
+<figure>
+<img src="imgs/dialog_yesno.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="4.schleifenbedingungenundunterprogramme">4. Schleifen, Bedingungen und Unterprogramme</h1>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#4.schleifenbedingungenundunterprogramme">4. Schleifen, Bedingungen und Unterprogramme</a>
+<ul>
+<li><a href="#bedingungen">Bedingungen</a></li>
+<li><a href="#if">if</a>
+<ul>
+<li><a href="#if...thenineinerzeile">if &#8230; then in einer Zeile</a></li>
+</ul>
+</li>
+<li><a href="#switch">switch</a></li>
+<li><a href="#schleifen">Schleifen</a>
+<ul>
+<li><a href="#for...next">for &#8230; next</a></li>
+<li><a href="#while...wend">while &#8230; wend</a></li>
+<li><a href="#repeat...until">repeat &#8230; until</a></li>
+<li><a href="#do...loop">do &#8230; loop</a></li>
+<li><a href="#breakundcontinue">break und continue</a></li>
+</ul>
+</li>
+<li><a href="#sprünge">Sprünge</a></li>
+<li><a href="#unterprogramme">Unterprogramme</a></li>
+<li><a href="#bibliothekenundimport">Bibliotheken und import</a></li>
+<li><a href="#programm-beenden">Das Programm beenden</a></li>
+<li><a href="#unterbrechungen">Unterbrechungen</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>Dieses Kapitel behandelt die Anweisungen, die entscheiden, was als Nächstes
+läuft: Verzweigungen, Schleifen, Sprünge und Unterprogramme.</p>
+
+<h2 id="bedingungen">Bedingungen</h2>
+
+<p>Eine Bedingung ist ein gewöhnlicher Ausdruck. <code>true</code> ist 1 und <code>false</code> ist 0, und
+beide Wörter dürfen statt der Zahlen verwendet werden:</p>
+
+<pre><code class="basic">ok = true
+if (not ok) print &quot;never&quot;
+</code></pre>
+
+<p><code>and</code>, <code>or</code> und <code>not</code> verbinden Bedingungen. <code>!</code> darf für <code>not</code> geschrieben
+werden, und Klammern machen die Gruppierung deutlich. Sowohl <code>and</code> als auch <code>or</code>
+hören mit der Auswertung auf, sobald das Ergebnis bekannt ist (siehe
+<a href="01-Einleitung.html#ausdruecke-und-bedingungen">Kapitel 1</a>).</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Schlüsselwort</th>
+	<th>Bedeutung</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>true</code> </td>
+	<td>1  </td>
+</tr>
+<tr>
+	<td><code>false</code></td>
+	<td>0  </td>
+</tr>
+<tr>
+	<td><code>not</code>, <code>!</code></td>
+	<td>negieren </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">a = 5
+if (a &gt; 0 and a &lt; 10) print &quot;single digit&quot;
+if (not (a &gt; 10)) print &quot;smaller than eleven&quot;
+</code></pre>
+
+<h2 id="if">if</h2>
+
+<p>Es gibt zwei Formen. Die kurze Form hat kein <code>then</code> und endet am Zeilenende,
+daher kann nur eine einzelne Zeile bedingt sein:</p>
+
+<pre><code class="basic">if (2 &lt; 3) print &quot;the short form&quot;
+</code></pre>
+
+<p>Die lange Form verwendet <code>then</code> und muss mit <code>endif</code> (oder <code>fi</code>, oder <code>end if</code>)
+geschlossen werden:</p>
+
+<pre><code class="basic">a = 2
+if (a = 1) then
+    print &quot;one&quot;
+elsif (a = 2)
+    print &quot;two&quot;
+else
+    print &quot;something else&quot;
+endif
+</code></pre>
+
+<p><code>elsif</code> darf auch als <code>elseif</code> geschrieben werden, und jedes <code>elsif</code> darf ein
+optionales <code>then</code> tragen. Der <code>else</code>-Zweig ist optional. Nach einem <code>else</code> darf
+keine Bedingung stehen; verwenden Sie dafür <code>elsif</code>.</p>
+
+<h3 id="if...thenineinerzeile">if &#8230; then in einer Zeile</h3>
+
+<p>Nach <code>then</code> dürfen Anweisungen in derselben Zeile folgen; in diesem Fall ist
+<code>endif</code> trotzdem nötig, wenn das Konstrukt über Zeilen gehen soll. Halten Sie die
+beiden Formen auseinander, dann ist die Regel einfach: <code>then</code> plus Zeilenwechsel
+braucht <code>endif</code>; kein <code>then</code> bedeutet nur diese Zeile.</p>
+
+<h2 id="switch">switch</h2>
+
+<p><code>switch</code> vergleicht einen Ausdruck mit einer Reihe von Werten. Jeder Zweig
+beginnt mit <code>case</code>, und die ganze Anweisung endet mit <code>end switch</code>. Anders als
+in manchen BASIC-Dialekten endet ein Zweig <strong>nicht</strong> von selbst: Verwenden Sie
+<code>break</code>, sonst läuft auch der nächste Fall.</p>
+
+<pre><code class="basic">n = 3
+switch n
+    case 1 : print &quot;one&quot; : break
+    case 2 : print &quot;two&quot; : break
+    default : print &quot;many&quot;
+end switch
+</code></pre>
+
+<p>Mehrere <code>case</code>-Marken dürfen einen Zweig teilen. Ein <code>default</code>-Zweig ist optional
+und fängt alles ab, was zu keinem <code>case</code> passt.</p>
+
+<pre><code class="basic">switch n
+    case 2 : case 3 : print &quot;two or three&quot; : break
+    case 4 : print &quot;four&quot; : break
+end switch
+</code></pre>
+
+<p><code>case</code> vergleicht Zahlen mit Zahlen und Zeichenketten mit Zeichenketten; der
+Ausdruck des <code>switch</code> entscheidet, was gilt.</p>
+
+<h2 id="schleifen">Schleifen</h2>
+
+<h3 id="for...next">for &#8230; next</h3>
+
+<p><code>for</code> zählt eine Variable durch einen Bereich. <code>step</code> setzt die Schrittweite,
+die negativ sein darf; der Standard ist 1. <code>next</code> darf die Variable nennen oder
+nicht.</p>
+
+<pre><code class="basic">for a = 1 to 5
+    print a
+next a
+</code></pre>
+
+<p>Die Grenzen und die Schrittweite werden bei jedem Durchlauf neu ausgewertet,
+daher dürfen sie von der Schleifenvariablen abhängen.</p>
+
+<pre><code class="basic">for a = 10 to 1 step -3
+    print a
+next
+</code></pre>
+
+<h3 id="while...wend">while &#8230; wend</h3>
+
+<p><code>while</code> prüft seine Bedingung vor jedem Durchlauf, daher kann der Rumpf auch null
+Mal laufen. <code>wend</code> darf als <code>end while</code> geschrieben werden.</p>
+
+<pre><code class="basic">a = 1
+while (a &lt;= 3)
+    print a
+    a = a + 1
+wend
+</code></pre>
+
+<h3 id="repeat...until">repeat &#8230; until</h3>
+
+<p><code>repeat</code> prüft seine Bedingung nach jedem Durchlauf, daher läuft der Rumpf
+mindestens einmal, und wiederholt <strong>bis</strong> die Bedingung wahr wird.</p>
+
+<pre><code class="basic">a = 1
+repeat
+    print a
+    a = a + 1
+until (a &gt; 3)
+</code></pre>
+
+<h3 id="do...loop">do &#8230; loop</h3>
+
+<p><code>do</code> und <code>loop</code> bilden eine Endlosschleife; verlassen Sie sie mit <code>break</code> oder
+<code>goto</code>.</p>
+
+<pre><code class="basic">a = 1
+do
+    print a
+    a = a + 1
+    if (a &gt; 3) break
+loop
+</code></pre>
+
+<h3 id="breakundcontinue">break und continue</h3>
+
+<p><code>break</code> verlässt die innerste Schleife oder den <code>switch</code>. <code>continue</code> beginnt
+sofort den nächsten Durchlauf einer <code>for</code>-, <code>while</code>-, <code>repeat</code>- oder
+<code>do</code>-Schleife; bei <code>for</code> und <code>while</code> wird die Bedingung erneut geprüft, bei
+<code>repeat</code> und <code>do</code> nicht.</p>
+
+<pre><code class="basic">for a = 1 to 6
+    if (mod(a, 2) = 0) continue
+    print a
+next a
+</code></pre>
+
+<p>Gibt die ungeraden Zahlen <code>1 3 5</code> aus.</p>
+
+<h2 id="sprünge">Sprünge</h2>
+
+<p><code>goto</code> setzt an einer Marke oder Zeilennummer fort; <code>gosub</code> merkt sich auch, wo
+es herkam, und <code>return</code> geht dorthin zurück.</p>
+
+<pre><code class="basic">goto skip
+print &quot;never&quot;
+label skip
+print &quot;here&quot;
+print &quot;before&quot;
+gosub hello
+print &quot;after&quot;
+end
+label hello
+print &quot;inside&quot;
+return
+</code></pre>
+
+<p>Marken sind lokal für das Programm oder die Bibliothek, in der sie stehen, daher
+dürfen zwei Bibliotheken dieselbe Marke verwenden. <code>goto</code> darf eine Schleife
+verlassen, darf aber nicht verwendet werden, um ein Unterprogramm zu verlassen.</p>
+
+<p><code>on goto</code> und <code>on gosub</code> wählen ein Ziel nach Nummer aus einer Liste. Eine Zahl
+von 1 oder kleiner wählt das erste Ziel; eine Zahl über dem Ende wählt das
+letzte, daher sind der erste und der letzte Eintrag bequeme Auffangwerte.</p>
+
+<pre><code class="basic">choice = 2
+on choice goto first, second, first
+label first
+print &quot;first&quot;
+end
+label second
+print &quot;second&quot;
+</code></pre>
+
+<h2 id="unterprogramme">Unterprogramme</h2>
+
+<p><code>sub</code> definiert ein Unterprogramm mit einem Namen, einer optionalen
+Parameterliste, einem Rumpf und <code>end sub</code>. Ein Name, der auf <code>$</code> endet, gibt eine
+Zeichenkette zurück; jeder andere Name gibt eine Zahl zurück.</p>
+
+<pre><code class="basic">print twice(21)
+
+sub twice(n)
+    return n * 2
+end sub
+</code></pre>
+
+<p>Ein Unterprogramm darf aufgerufen werden, bevor seine Definition erscheint, darf
+<code>return</code> überall verwenden, und <code>return</code> ohne Wert ergibt 0 oder die leere
+Zeichenkette. Fehlende Argumente sind 0 oder <code>&quot;&quot;</code>.</p>
+
+<pre><code class="basic">print greet$(&quot;Renku&quot;)
+
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>Parameter sind immer lokal. Andere Variablen sind global, sofern nicht anders
+deklariert:</p>
+
+<ul>
+<li><code>local</code> macht eine Variable lokal für diesen Aufruf und setzt sie bei jedem
+Aufruf auf 0 oder <code>&quot;&quot;</code>;</li>
+<li><code>static</code> macht eine Variable lokal für das Unterprogramm, behält aber ihren
+Wert zwischen den Aufrufen;</li>
+<li>Felder dürfen ohne <code>dim</code> als local oder static deklariert werden.</li>
+</ul>
+
+<pre><code class="basic">count()
+count()
+
+
+sub count()
+    static calls
+    calls = calls + 1
+    print calls
+end sub
+</code></pre>
+
+<p><code>numparams</code> (auch <code>numparam</code> geschrieben) enthält die Anzahl der tatsächlich
+übergebenen Argumente, was einem Unterprogramm mehrere Aufrufformen erlaubt:</p>
+
+<pre><code class="basic">print part$(&quot;123456789&quot;, 4)
+print part$(&quot;123456789&quot;, 3, 7)
+
+sub part$(a$, startpos, endpos)
+    if (numparams = 2) return mid$(a$, startpos)
+    return mid$(a$, startpos, endpos - startpos + 1)
+end sub
+</code></pre>
+
+<p><code>from</code> und <code>to</code> sind reservierte Wörter (siehe
+<a href="16-Verschiedenes.html#reserved-words">Kapitel 16</a>), deshalb heißen die
+Parameter oben <code>startpos</code> und <code>endpos</code>.</p>
+
+<p>Ein Unterprogramm und ein Feld dürfen keinen Namen teilen, weil <code>name(...)</code>
+zwischen einem Aufruf und einem Element mehrdeutig ist.</p>
+
+<h2 id="bibliothekenundimport">Bibliotheken und import</h2>
+
+<p>Eine Bibliothek ist eine <code>.yab</code>-Datei, die Unterprogramme und Variablen
+definiert. <code>import</code> lädt sie; der Dateiname wird ohne <code>.yab</code> angegeben.</p>
+
+<pre><code class="basic">import mylib
+
+print mylib.square(5)
+</code></pre>
+
+<p>Mit <code>export</code> gekennzeichnete Unterprogramme sind auch ohne Bibliothekspräfix
+verfügbar, ungekennzeichnete nur mit Präfix:</p>
+
+<pre><code class="basic">export sub square(n)
+    return n * n
+end sub
+</code></pre>
+
+<p><code>import</code> sucht im aktuellen Verzeichnis, dann in <code>libs</code> und <code>subs</code> darunter, dann
+im Einstellungsverzeichnis von RenkuBASIC
+(<code>/boot/home/config/settings/renkubasic</code>) oder im Verzeichnis, das mit
+<code>\-librarypath</code> angegeben wurde (siehe
+<a href="01-Einleitung.html#kommandozeilenoptionen">Kapitel 1</a>).</p>
+
+<h2 id="programm-beenden">Das Programm beenden</h2>
+
+<p><code>end</code> hält das Programm an. Wenn ein Fenster geöffnet oder der Bildschirm
+geleert wurde, gibt der Interpreter <code>\---Program done, press RETURN---</code> aus und
+wartet, damit die Ausgabe gelesen werden kann. <code>exit</code> hält sofort an und darf
+einen Exit-Code tragen (siehe <a href="08-Systeminteraktionen.html#exit">Kapitel 8</a>).</p>
+
+<h2 id="unterbrechungen">Unterbrechungen</h2>
+
+<p>Strg-C hält das Programm normalerweise mit einem Fehler an. <code>on interrupt
+continue</code> ignoriert Strg-C bis zum Programmende, und <code>on interrupt break</code>
+stellt den Standard wieder her. Das um eine Dateiaktualisierung zu legen, ist
+eine vernünftige Vorsichtsmaßnahme.</p>
+
+<pre><code class="basic">on interrupt continue
+print &quot;critical work&quot;
+on interrupt break
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

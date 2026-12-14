@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="8.systeminteractions">8. System interactions</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#8.systeminteractions">8. System interactions</a>
+<ul>
+<li><a href="#runningotherprograms">Running other programs</a>
+<ul>
+<li><a href="#system">system()</a></li>
+<li><a href="#system">system$()</a></li>
+</ul>
+</li>
+<li><a href="#dateandtime">Date and time</a>
+<ul>
+<li><a href="#date">date$</a></li>
+<li><a href="#time">time$</a></li>
+<li><a href="#sleeppauseandwait">sleep, pause and wait</a></li>
+</ul>
+</li>
+<li><a href="#endingandfailing">Ending and failing</a>
+<ul>
+<li><a href="#exit">exit</a></li>
+<li><a href="#error">error</a></li>
+<li><a href="#iscomputeron">iscomputeron</a></li>
+</ul>
+</li>
+<li><a href="#peekpeekandpoke">peek, peek$ and poke</a>
+<ul>
+<li><a href="#peek">peek</a></li>
+<li><a href="#peek">peek$()</a></li>
+<li><a href="#poke">poke</a></li>
+<li><a href="#peekandpokewithfiles">peek and poke with files</a></li>
+<li><a href="#openandseekerrors">Open and seek errors</a></li>
+</ul>
+</li>
+<li><a href="#theclipboard">The clipboard</a>
+<ul>
+<li><a href="#clipboardcopyandclipboardpaste">clipboard copy and clipboard paste$</a></li>
+</ul>
+</li>
+<li><a href="#filesanddirectories">Files and directories</a>
+<ul>
+<li><a href="#bfile_size">BFILE_SIZE$()</a></li>
+<li><a href="#bdir_size">BDIR_SIZE$()</a></li>
+<li><a href="#bfile_copy">BFILE_COPY$()</a></li>
+<li><a href="#bfile_link">BFILE_LINK$()</a></li>
+<li><a href="#bfile_dir_exists">BFILE_DIR_EXISTS$()</a></li>
+<li><a href="#bfile_delete">BFILE_DELETE$()</a></li>
+</ul>
+</li>
+<li><a href="#fileattributes">File attributes</a>
+<ul>
+<li><a href="#attributeset">attribute set</a></li>
+<li><a href="#attributeget">attribute get$</a></li>
+<li><a href="#attributeget">attribute get</a></li>
+<li><a href="#attributeclear">attribute clear</a></li>
+</ul>
+</li>
+<li><a href="#threads">Threads</a>
+<ul>
+<li><a href="#threadget">thread get</a></li>
+<li><a href="#threadremove">thread remove</a></li>
+</ul>
+</li>
+<li><a href="#localization">Localization</a>
+<ul>
+<li><a href="#localize">localize</a></li>
+<li><a href="#localizestop">localize stop</a></li>
+<li><a href="#translate">translate$()</a></li>
+<li><a href="#language_available">LANGUAGE_AVAILABLE$()</a></li>
+<li><a href="#timezones_availableanddefaulttimezone">TIMEZONES_AVAILABLE$ and DEFAULTTIMEZONE</a></li>
+</ul>
+</li>
+<li><a href="#embeddeddocumentation">Embedded documentation</a>
+<ul>
+<li><a href="#doc">doc</a></li>
+<li><a href="#docu">docu$()</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="runningotherprograms">Running other programs</h2>
+
+<h3 id="system">system()</h3>
+
+<p><code>system(command$)</code> hands a command to the shell and returns its exit code. The
+command&#8217;s output is not shown; use <code>system$()</code> if you want it.</p>
+
+<pre><code class="basic">if (system(&quot;mkdir &quot; + dir$) &lt;&gt; 0) error &quot;could not create the directory&quot;
+</code></pre>
+
+<h3 id="system">system$()</h3>
+
+<p><code>system$()</code> runs a command and returns its entire output as one string,
+including the final newline. <code>chomp$()</code> removes that newline (see
+<a href="03-Strings.html#chomp">chapter 3</a>).</p>
+
+<pre><code class="basic">print &quot;Today is &quot;, chomp$(system$(&quot;date&quot;))
+</code></pre>
+
+<p>some Posix commands have switches of their own that inhibit the newline.</p>
+
+<p><strong>launch</strong></p>
+
+<p><code>launch file$</code> opens a file with the application RenkuOS associates with its
+type. A URL or an e-mail address works too.</p>
+
+<pre><code class="basic">launch &quot;https://wayofrenkuos.miraheze.org&quot;
+</code></pre>
+
+<h2 id="dateandtime">Date and time</h2>
+
+<h3 id="date">date$</h3>
+
+<p><code>date$</code> (without parentheses) returns a fixed-width string of six fields
+separated by hyphens: weekday number (0 = Sunday), month number, day of the
+month, four-digit year, abbreviated weekday name and abbreviated month name.</p>
+
+<pre><code class="basic">dim f$(6)
+n = split(date$, f$(), &quot;-&quot;)
+print f$(4), &quot;-&quot;, f$(2), &quot;-&quot;, f$(3)
+</code></pre>
+
+<h3 id="time">time$</h3>
+
+<p><code>time$</code> (or <code>time$()</code>) returns four hyphen-separated fields: hours, minutes,
+seconds and the number of seconds since the program started. The first three
+are zero-padded to two digits.</p>
+
+<pre><code class="basic">print &quot;The time is &quot;, left$(time$, 8)
+</code></pre>
+
+<h3 id="sleeppauseandwait">sleep, pause and wait</h3>
+
+<p><code>sleep n</code>, <code>pause n</code> and <code>wait n</code> are three names for the same command: wait <code>n</code>
+seconds, where <code>n</code> may be fractional. A sleep cannot be interrupted, but <code>inkey$(n)</code> waits for a key for at most <code>n</code> seconds (see
+<a href="07-Console_printing.html#inkey">chapter 7</a>).</p>
+
+<pre><code class="basic">print &quot;Please wait ...&quot;
+sleep 1.5
+print &quot;done&quot;
+</code></pre>
+
+<h2 id="endingandfailing">Ending and failing</h2>
+
+<h3 id="exit">exit</h3>
+
+<p><code>exit</code> stops the program immediately. <code>exit n</code> also returns the exit code <code>n</code> to
+the shell.</p>
+
+<pre><code class="basic">print &quot;leaving now&quot;
+exit 1
+</code></pre>
+
+<h3 id="error">error</h3>
+
+<p><code>error message$</code> prints a RenkuBASIC error with the current line number and
+stops the program. Use it to reject input or impossible states.</p>
+
+<pre><code class="basic">a = 12
+if (a &gt; 10) error &quot;value out of range: &quot; + str$(a)
+</code></pre>
+
+<h3 id="iscomputeron">iscomputeron</h3>
+
+<p><code>iscomputeron</code> is 1 while the computer is on. It exists for endless loops that
+should look odd; in practice, use <code>while (1)</code> instead.</p>
+
+<pre><code class="basic">while (iscomputeron)
+    sleep 1
+wend
+</code></pre>
+
+<h2 id="peekpeekandpoke">peek, peek$ and poke</h2>
+
+<h3 id="peek">peek</h3>
+
+<p><code>peek</code> reads numbers from the interpreter and the system. Its argument selects
+what to read:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Argument      </th>
+	<th>Returns           </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>peek(n)</code>      </td>
+	<td>the next byte of open file <code>n</code>      </td>
+</tr>
+<tr>
+	<td><code>&quot;screenwidth&quot;</code>, <code>&quot;screenheight&quot;</code></td>
+	<td>terminal size in characters, after <code>clear screen</code> </td>
+</tr>
+<tr>
+	<td><code>&quot;desktopwidth&quot;</code>, <code>&quot;desktopheight&quot;</code></td>
+	<td>desktop size in pixels        </td>
+</tr>
+<tr>
+	<td><code>&quot;menuheight&quot;</code>     </td>
+	<td>menu bar height in pixels       </td>
+</tr>
+<tr>
+	<td><code>&quot;scrollbarwidth&quot;</code>    </td>
+	<td>width of a vertical scrollbar in pixels   </td>
+</tr>
+<tr>
+	<td><code>&quot;tabheight&quot;</code>     </td>
+	<td>height of a tab in a tab view in pixels   </td>
+</tr>
+<tr>
+	<td><code>&quot;argument&quot;</code>     </td>
+	<td>number of arguments left for the program   </td>
+</tr>
+<tr>
+	<td><code>&quot;isbound&quot;</code>     </td>
+	<td>always 0 in RenkuBASIC, which has no bound programs</td>
+</tr>
+<tr>
+	<td><code>&quot;version&quot;</code>     </td>
+	<td>the major version number       </td>
+</tr>
+<tr>
+	<td><code>&quot;loudness&quot;</code>     </td>
+	<td>the current system volume       </td>
+</tr>
+<tr>
+	<td><code>&quot;error&quot;</code>      </td>
+	<td>the number of the last <code>open</code>/<code>seek</code> error (see below)</td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print &quot;Desktop: &quot;, peek(&quot;desktopwidth&quot;), &quot;x&quot;, peek(&quot;desktopheight&quot;)
+</code></pre>
+
+<h3 id="peek">peek$()</h3>
+
+<p><code>peek$</code> reads strings:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Argument    </th>
+	<th>Returns         </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>peek$(&quot;os&quot;)</code>  </td>
+	<td>the name of the operating system, <code>RenkuOS</code></td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;version&quot;)</code> </td>
+	<td>the full version string     </td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;infolevel&quot;)</code> </td>
+	<td><code>debug</code>, <code>note</code>, <code>warning</code>, <code>error</code> or <code>fatal</code></td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;error&quot;)</code>  </td>
+	<td>a description of the last <code>open</code>/<code>seek</code> error</td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;library&quot;)</code> </td>
+	<td>the library this statement is in   </td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;env&quot;, name$)</code></td>
+	<td>the value of an environment variable  </td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;argument&quot;)</code> </td>
+	<td>the next argument given to the program </td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;refsreceived&quot;)</code></td>
+	<td>the file a data file was opened with  </td>
+</tr>
+<tr>
+	<td><code>peek$(&quot;loudness&quot;)</code> </td>
+	<td>the volume as a string     </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">while (peek(&quot;argument&quot;))
+    print peek(&quot;argument&quot;), &quot;: &quot;, peek$(&quot;argument&quot;)
+wend
+</code></pre>
+
+<p>Arguments are those given after the program file: in <code>renkubasic app.yab one two</code>
+, <code>peek$(&quot;argument&quot;)</code> returns <code>one</code> and then <code>two</code>, and <code>peek(&quot;argument&quot;)</code>
+counts down from 2. Use this for command-line options:</p>
+
+<pre><code class="basic">print &quot;Hello, &quot;, peek$(&quot;argument&quot;)
+</code></pre>
+
+<h3 id="poke">poke</h3>
+
+<p><code>poke</code> changes things <code>peek</code> can read:</p>
+
+<ul>
+<li><code>poke &quot;infolevel&quot;, &quot;debug&quot;</code> changes how much the interpreter reports;</li>
+<li><code>poke #n, byte</code> writes one byte to open file <code>n</code>.</li>
+</ul>
+
+<pre><code class="basic">poke &quot;infolevel&quot;, &quot;note&quot;
+print &quot;notes are now shown&quot;
+poke &quot;infolevel&quot;, &quot;warning&quot;
+</code></pre>
+
+<h3 id="peekandpokewithfiles">peek and poke with files</h3>
+
+<p><code>peek(n)</code> returns the next byte of file <code>n</code> and moves the position on; <code>eof(n)</code>
+tells you when there is nothing left. <code>poke #n, value</code> writes one byte. This is
+how to copy a file byte by byte, and how to handle binary files opened with a <code>b</code>
+mode (see <a href="06-File_handling.html">chapter 6</a>).</p>
+
+<pre><code class="basic">open &quot;a.txt&quot; for reading as 1
+open &quot;b.txt&quot; for writing as 2
+while (not eof(1))
+    poke #2, peek(1)
+wend
+close -2
+</code></pre>
+
+<h3 id="openandseekerrors">Open and seek errors</h3>
+
+<p>When <code>open</code> or <code>seek</code> is used as a condition, a failure does not stop the
+program, and <code>peek(&quot;error&quot;)</code> (a number) or <code>peek$(&quot;error&quot;)</code> (a message) explain
+it.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Code</th>
+	<th>Meaning       </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td>2 </td>
+	<td>that file number is already in use </td>
+</tr>
+<tr>
+	<td>3 </td>
+	<td>not a valid file mode    </td>
+</tr>
+<tr>
+	<td>4 </td>
+	<td>could not open the file   </td>
+</tr>
+<tr>
+	<td>5 </td>
+	<td>too many open files    </td>
+</tr>
+<tr>
+	<td>9 </td>
+	<td>invalid stream number    </td>
+</tr>
+<tr>
+	<td>10 </td>
+	<td>seek could not position the file </td>
+</tr>
+<tr>
+	<td>11 </td>
+	<td>seek on a file that is not open </td>
+</tr>
+<tr>
+	<td>12 </td>
+	<td>seek mode is not <code>begin</code>, <code>end</code> or <code>here</code></td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">if (open(1, &quot;missing.txt&quot;) = 0) print peek$(&quot;error&quot;)
+</code></pre>
+
+<h2 id="theclipboard">The clipboard</h2>
+
+<h3 id="clipboardcopyandclipboardpaste">clipboard copy and clipboard paste$</h3>
+
+<p><code>clipboard copy text$</code> puts a string on the system clipboard, replacing what was
+there. <code>clipboard paste$</code> returns the clipboard&#8217;s contents as a string.</p>
+
+<pre><code class="basic">clipboard copy &quot;written by RenkuBASIC&quot;
+print clipboard paste$
+</code></pre>
+
+<h2 id="filesanddirectories">Files and directories</h2>
+
+<p>These functions work on files by name instead of through numbered streams, and
+they complement the commands in <a href="06-File_handling.html">chapter 6</a>. All of them
+return strings.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Function       </th>
+	<th>Returns              </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>BFILE_SIZE$(file$)</code>    </td>
+	<td>the size of a file, e.g. <code>12.5 KB</code>       </td>
+</tr>
+<tr>
+	<td><code>BDIR_SIZE$(path$)</code>    </td>
+	<td>the total size of a directory        </td>
+</tr>
+<tr>
+	<td><code>BFILE_COPY$(source$, destination$)</code></td>
+	<td><code>3:File copied</code> on success, otherwise an error code and message</td>
+</tr>
+<tr>
+	<td><code>BFILE_LINK$(target$, link$)</code>  </td>
+	<td><code>3:Symlink created: ...</code>, otherwise an error code and message</td>
+</tr>
+<tr>
+	<td><code>BFILE_DIR_EXISTS$(path$)</code>  </td>
+	<td><code>1</code> if the file or directory exists, <code>0</code> if not    </td>
+</tr>
+<tr>
+	<td><code>BFILE_DELETE$(path$)</code>   </td>
+	<td><code>1</code> if the file or empty directory was deleted, <code>0</code> if not </td>
+</tr>
+</tbody>
+</table>
+
+<h3 id="bfile_size">BFILE_SIZE$()</h3>
+
+<pre><code class="basic">print &quot;size: &quot;, BFILE_SIZE$(&quot;/boot/system/bin/renkubasic&quot;)
+</code></pre>
+
+<h3 id="bdir_size">BDIR_SIZE$()</h3>
+
+<pre><code class="basic">print &quot;home directory: &quot;, BDIR_SIZE$(&quot;/boot/home&quot;)
+</code></pre>
+
+<h3 id="bfile_copy">BFILE_COPY$()</h3>
+
+<pre><code class="basic">print BFILE_COPY$(&quot;a.txt&quot;, &quot;b.txt&quot;)
+</code></pre>
+
+<h3 id="bfile_link">BFILE_LINK$()</h3>
+
+<pre><code class="basic">print BFILE_LINK$(&quot;/boot/home/a.txt&quot;, &quot;/boot/home/b.txt&quot;)
+</code></pre>
+
+<h3 id="bfile_dir_exists">BFILE_DIR_EXISTS$()</h3>
+
+<pre><code class="basic">if (BFILE_DIR_EXISTS$(&quot;/boot/home&quot;) = &quot;1&quot;) print &quot;home exists&quot;
+</code></pre>
+
+<h3 id="bfile_delete">BFILE_DELETE$()</h3>
+
+<pre><code class="basic">print BFILE_DELETE$(&quot;/boot/home/old.txt&quot;)
+</code></pre>
+
+<h2 id="fileattributes">File attributes</h2>
+
+<p>RenkuOS stores attributes next to a file&#8217;s contents. The <code>attribute</code> commands
+read and write them; the attribute name may contain a namespace such as <code>Media:Width</code>.</p>
+
+<h3 id="attributeset">attribute set</h3>
+
+<p><code>attribute set type$, name$, value$, file$</code> sets an attribute, replacing it if
+it exists. The type is one of <code>String</code>, <code>Int</code>, <code>i8</code>, <code>u8</code>, <code>i16</code>, <code>u16</code>, <code>i32</code>, <code>u32</code>, <code>i64</code>, <code>u64</code>, <code>Double</code>, <code>Float</code>, <code>Mime</code>, <code>Bool</code> or <code>Time</code>.</p>
+
+<pre><code class="basic">attribute set &quot;String&quot;, &quot;MyApp:Comment&quot;, &quot;written by RenkuBASIC&quot;, &quot;notes.txt&quot;
+</code></pre>
+
+<h3 id="attributeget">attribute get$</h3>
+
+<p><code>value$ = attribute get$ name$, file$</code> returns an attribute as a string. An
+empty name returns a list of all attributes and their types; empty name and
+empty file name return the program&#8217;s directory.</p>
+
+<pre><code class="basic">print attribute get$ &quot;&quot;, &quot;notes.txt&quot;
+</code></pre>
+
+<h3 id="attributeget">attribute get</h3>
+
+<p><code>value = attribute get name$, file$</code> returns the numeric value of an attribute,
+which is 1 or 0 for <code>Bool</code> attributes.</p>
+
+<pre><code class="basic">if (attribute get &quot;BEOS:PREF_APP&quot;, &quot;notes.txt&quot;) print &quot;has a preferred app&quot;
+</code></pre>
+
+<h3 id="attributeclear">attribute clear</h3>
+
+<p><code>attribute clear name$, file$</code> deletes an attribute.</p>
+
+<pre><code class="basic">attribute clear &quot;MyApp:Comment&quot;, &quot;notes.txt&quot;
+</code></pre>
+
+<h2 id="threads">Threads</h2>
+
+<h3 id="threadget">thread get</h3>
+
+<p><code>id = thread get option$, program$</code> finds a running program. With <code>&quot;teamid&quot;</code> the
+program is a full command line; with <code>&quot;threadid&quot;</code> it is a program name. The
+function returns -1 if nothing matches.</p>
+
+<pre><code class="basic">print thread get &quot;teamid&quot;, &quot;/boot/system/bin/renkubasic&quot;
+</code></pre>
+
+<h3 id="threadremove">thread remove</h3>
+
+<p><code>thread remove option$, id</code> kills a team or a thread and returns 1 on success.
+This can crash your system: use it only when you know what you are doing.</p>
+
+<pre><code class="basic">id = thread get &quot;teamid&quot;, &quot;/boot/home/kamikaze.yab&quot;
+print thread remove &quot;teamid&quot;, id
+</code></pre>
+
+<h2 id="localization">Localization</h2>
+
+<p>These commands translate the strings of your program into the user&#8217;s language
+using catalog files.</p>
+
+<h3 id="localize">localize</h3>
+
+<p><code>localize</code> turns automatic translation on for the strings of windows, widgets
+and menus; <code>localize catalog$</code> names the catalog to use, for example <code>x-vnd.myprogram</code>.</p>
+
+<pre><code class="basic">localize &quot;x-vnd.myprogram&quot;
+window open 100,100 to 300,200, &quot;Win&quot;, &quot;Win&quot;
+window close &quot;Win&quot;
+</code></pre>
+
+<p>Catalogs live in <code>/boot/system/data/locale/catalogs</code> (installed) or <code>/boot/home/config/non-packaged/data/locale/catalogs</code> (during development), in a
+directory named after the catalog, with one file per language such as <code>en.catalog</code>
+and <code>de.catalog</code>. Each line of a catalog has the original string and its
+translation, both in quotes:</p>
+
+<pre><code># English        German
+&quot;File&quot;           &quot;Datei&quot;
+&quot;Quit&quot;           &quot;Beenden&quot;
+</code></pre>
+
+<h3 id="localizestop">localize stop</h3>
+
+<p><code>localize stop</code> turns automatic translation off again. Widgets may not work
+correctly until localization is turned back on, so use this only for a good
+reason.</p>
+
+<pre><code class="basic">localize stop
+print &quot;untranslated from here on&quot;
+</code></pre>
+
+<h3 id="translate">translate$()</h3>
+
+<p><code>translate$(text$)</code> translates one string using the active catalog. Use it for
+messages that come back to you already translated, such as menu messages.</p>
+
+<pre><code class="basic">print translate$(&quot;File&quot;)
+</code></pre>
+
+<h3 id="language_available">LANGUAGE_AVAILABLE$()</h3>
+
+<p><code>LANGUAGE_AVAILABLE$(option$)</code> lists the installed languages. <code>&quot;code&quot;</code> gives
+codes such as <code>en-EN</code>, <code>&quot;realname&quot;</code> gives names such as <code>English (Europe)</code>, and <code>&quot;CD_with_index&quot;</code> or <code>&quot;RN_with_index&quot;</code> prefix each entry with a number.</p>
+
+<pre><code class="basic">print LANGUAGE_AVAILABLE$(&quot;code&quot;)
+</code></pre>
+
+<h3 id="timezones_availableanddefaulttimezone">TIMEZONES_AVAILABLE$ and DEFAULTTIMEZONE</h3>
+
+<p><code>TIMEZONES_AVAILABLE$</code> lists the time zones known to the system. <code>DEFAULTTIMEZONE</code>
+returns the current time zone as a number.</p>
+
+<pre><code class="basic">print DEFAULTTIMEZONE
+</code></pre>
+
+<h2 id="embeddeddocumentation">Embedded documentation</h2>
+
+<h3 id="doc">doc</h3>
+
+<p><code>doc</code> starts a comment that is collected instead of ignored: the text ends up in
+the <code>docu$()</code> array, and <code>renkubasic -doc program.yab</code> prints it. <code>docu</code> and <code>documentation</code> are accepted as well.</p>
+
+<pre><code class="basic">doc  This program adds two numbers.
+doc  It is an example of embedded documentation.
+input &quot;First: &quot;, a
+input &quot;Second: &quot;, b
+print a + b
+</code></pre>
+
+<h3 id="docu">docu$()</h3>
+
+<p><code>docu$()</code> holds the collected documentation, one line per entry, starting at
+index 1. <code>arraysize(docu$(), 1)</code> gives the number of lines.</p>
+
+<pre><code class="basic">for i = 1 to arraysize(docu$(), 1)
+    print docu$(i)
+next i
+
+docu  A line of documentation.
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

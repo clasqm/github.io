@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="4.loopsconditionsandsubroutines">4. Loops, conditions and subroutines</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#4.loopsconditionsandsubroutines">4. Loops, conditions and subroutines</a>
+<ul>
+<li><a href="#conditions">Conditions</a></li>
+<li><a href="#if">if</a>
+<ul>
+<li><a href="#if...thenononeline">if &#8230; then on one line</a></li>
+</ul>
+</li>
+<li><a href="#switch">switch</a></li>
+<li><a href="#loops">Loops</a>
+<ul>
+<li><a href="#for...next">for &#8230; next</a></li>
+<li><a href="#while...wend">while &#8230; wend</a></li>
+<li><a href="#repeat...until">repeat &#8230; until</a></li>
+<li><a href="#do...loop">do &#8230; loop</a></li>
+<li><a href="#breakandcontinue">break and continue</a></li>
+</ul>
+</li>
+<li><a href="#jumps">Jumps</a></li>
+<li><a href="#subroutines">Subroutines</a></li>
+<li><a href="#librariesandimport">Libraries and import</a></li>
+<li><a href="#endingtheprogram">Ending the program</a></li>
+<li><a href="#interrupts">Interrupts</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>This chapter covers the statements that decide what runs next: branches, loops,
+jumps, and subroutines.</p>
+
+<h2 id="conditions">Conditions</h2>
+
+<p>A condition is an ordinary expression. <code>true</code> is 1 and <code>false</code> is 0, and both
+words can be used instead of the numbers:</p>
+
+<pre><code class="basic">ok = true
+if (not ok) print &quot;never&quot;
+</code></pre>
+
+<p><code>and</code>, <code>or</code> and <code>not</code> combine conditions. <code>!</code> may be written for <code>not</code>, and
+parentheses make the grouping clear. Both <code>and</code> and <code>or</code> stop evaluating as soon
+as the result is known (see
+<a href="01-Introduction.html#expressions-and-conditions">chapter 1</a>).</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Keyword</th>
+	<th>Meaning</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>true</code> </td>
+	<td>1  </td>
+</tr>
+<tr>
+	<td><code>false</code></td>
+	<td>0  </td>
+</tr>
+<tr>
+	<td><code>not</code>, <code>!</code></td>
+	<td>negate </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">a = 5
+if (a &gt; 0 and a &lt; 10) print &quot;single digit&quot;
+if (not (a &gt; 10)) print &quot;smaller than eleven&quot;
+</code></pre>
+
+<h2 id="if">if</h2>
+
+<p>There are two forms. The short form has no <code>then</code> and ends at the end of the
+line, so only a single line can be conditional:</p>
+
+<pre><code class="basic">if (2 &lt; 3) print &quot;the short form&quot;
+</code></pre>
+
+<p>The long form uses <code>then</code> and must be closed with <code>endif</code> (or <code>fi</code>, or <code>end if</code>):</p>
+
+<pre><code class="basic">a = 2
+if (a = 1) then
+    print &quot;one&quot;
+elsif (a = 2)
+    print &quot;two&quot;
+else
+    print &quot;something else&quot;
+endif
+</code></pre>
+
+<p><code>elsif</code> may also be written <code>elseif</code>, and each <code>elsif</code> may carry an optional <code>then</code>. The <code>else</code> branch is optional. An <code>else</code> may not be followed by a
+condition; use <code>elsif</code> for that.</p>
+
+<h3 id="if...thenononeline">if &#8230; then on one line</h3>
+
+<p><code>then</code> may be followed by statements on the same line, in which case <code>endif</code> is
+still required if the construct is meant to span lines. Keep the two forms
+apart and the rule is simple: <code>then</code> plus newline needs <code>endif</code>; no <code>then</code> means
+the line only.</p>
+
+<h2 id="switch">switch</h2>
+
+<p><code>switch</code> compares one expression with a series of values. Each branch starts
+with <code>case</code>, and the whole statement ends with <code>end switch</code>. Unlike some BASIC
+dialects, a branch does <strong>not</strong> end by itself: use <code>break</code> or the next case will
+also run.</p>
+
+<pre><code class="basic">n = 3
+switch n
+    case 1 : print &quot;one&quot; : break
+    case 2 : print &quot;two&quot; : break
+    default : print &quot;many&quot;
+end switch
+</code></pre>
+
+<p>Several <code>case</code> labels may share one branch. A <code>default</code> branch is optional and
+catches everything that did not match a <code>case</code>.</p>
+
+<pre><code class="basic">switch n
+    case 2 : case 3 : print &quot;two or three&quot; : break
+    case 4 : print &quot;four&quot; : break
+end switch
+</code></pre>
+
+<p><code>case</code> compares numbers with numbers and strings with strings; the expression of
+the <code>switch</code> decides which.</p>
+
+<h2 id="loops">Loops</h2>
+
+<h3 id="for...next">for &#8230; next</h3>
+
+<p><code>for</code> counts a variable through a range. <code>step</code> sets the increment, which may be
+negative; the default is 1. <code>next</code> may name the variable or not.</p>
+
+<pre><code class="basic">for a = 1 to 5
+    print a
+next a
+</code></pre>
+
+<p>The bounds and the step are evaluated again on every pass, so they may depend
+on the loop variable.</p>
+
+<pre><code class="basic">for a = 10 to 1 step -3
+    print a
+next
+</code></pre>
+
+<h3 id="while...wend">while &#8230; wend</h3>
+
+<p><code>while</code> tests its condition before every pass, so the body may run zero times. <code>wend</code> may be written <code>end while</code>.</p>
+
+<pre><code class="basic">a = 1
+while (a &lt;= 3)
+    print a
+    a = a + 1
+wend
+</code></pre>
+
+<h3 id="repeat...until">repeat &#8230; until</h3>
+
+<p><code>repeat</code> tests its condition after every pass, so the body runs at least once,
+and keeps looping <strong>until</strong> the condition becomes true.</p>
+
+<pre><code class="basic">a = 1
+repeat
+    print a
+    a = a + 1
+until (a &gt; 3)
+</code></pre>
+
+<h3 id="do...loop">do &#8230; loop</h3>
+
+<p><code>do</code> and <code>loop</code> make an endless loop; leave it with <code>break</code> or <code>goto</code>.</p>
+
+<pre><code class="basic">a = 1
+do
+    print a
+    a = a + 1
+    if (a &gt; 3) break
+loop
+</code></pre>
+
+<h3 id="breakandcontinue">break and continue</h3>
+
+<p><code>break</code> leaves the innermost loop or <code>switch</code>. <code>continue</code> starts the next pass
+of a <code>for</code>, <code>while</code>, <code>repeat</code> or <code>do</code> loop immediately; the loop condition is
+checked again for <code>for</code> and <code>while</code>, but not for <code>repeat</code> and <code>do</code>.</p>
+
+<pre><code class="basic">for a = 1 to 6
+    if (mod(a, 2) = 0) continue
+    print a
+next a
+</code></pre>
+
+<p>Prints the odd numbers <code>1 3 5</code>.</p>
+
+<h2 id="jumps">Jumps</h2>
+
+<p><code>goto</code> continues at a label or line number; <code>gosub</code> also remembers where it came
+from, and <code>return</code> goes back there.</p>
+
+<pre><code class="basic">goto skip
+print &quot;never&quot;
+label skip
+print &quot;here&quot;
+print &quot;before&quot;
+gosub hello
+print &quot;after&quot;
+end
+label hello
+print &quot;inside&quot;
+return
+</code></pre>
+
+<p>Labels are local to the program or library they appear in, so two libraries may
+use the same label name. <code>goto</code> may leave a loop but must not be used to leave a
+subroutine.</p>
+
+<p><code>on goto</code> and <code>on gosub</code> choose a target from a list by number. A number of 1 or
+less selects the first target; a number beyond the end selects the last one, so
+the first and last entries make convenient fallbacks.</p>
+
+<pre><code class="basic">choice = 2
+on choice goto first, second, first
+label first
+print &quot;first&quot;
+end
+label second
+print &quot;second&quot;
+</code></pre>
+
+<h2 id="subroutines">Subroutines</h2>
+
+<p><code>sub</code> defines a subroutine with a name, an optional parameter list, a body and <code>end sub</code>. A name ending in <code>$</code> returns a string; every other name returns a
+number.</p>
+
+<pre><code class="basic">print twice(21)
+
+sub twice(n)
+    return n * 2
+end sub
+</code></pre>
+
+<p>A subroutine may be called before its definition appears, may use <code>return</code>
+anywhere, and <code>return</code> without a value gives 0 or the empty string. Missing
+arguments are 0 or <code>&quot;&quot;</code>.</p>
+
+<pre><code class="basic">print greet$(&quot;Renku&quot;)
+
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>Parameters are always local. Other variables are global unless declared
+otherwise:</p>
+
+<ul>
+<li><code>local</code> makes a variable local to this call, starting at 0 or <code>&quot;&quot;</code> every time;</li>
+<li><code>static</code> makes a variable local to the subroutine but keeps its value between
+calls;</li>
+<li>arrays may be declared local or static without <code>dim</code>.</li>
+</ul>
+
+<pre><code class="basic">count()
+count()
+
+
+sub count()
+    static calls
+    calls = calls + 1
+    print calls
+end sub
+</code></pre>
+
+<p><code>numparams</code> (also written <code>numparam</code>) holds the number of arguments actually
+passed, which lets one subroutine serve several call forms:</p>
+
+<pre><code class="basic">print part$(&quot;123456789&quot;, 4)
+print part$(&quot;123456789&quot;, 3, 7)
+
+sub part$(a$, startpos, endpos)
+    if (numparams = 2) return mid$(a$, startpos)
+    return mid$(a$, startpos, endpos - startpos + 1)
+end sub
+</code></pre>
+
+<p><code>from</code> and <code>to</code> are reserved words (see
+<a href="16-Miscellaneous.html#reserved-words">chapter 16</a>), which is why the parameters
+above are called <code>startpos</code> and <code>endpos</code>.</p>
+
+<p>A subroutine and an array may not share a name, because <code>name(...)</code> is ambiguous
+between a call and an element.</p>
+
+<h2 id="librariesandimport">Libraries and import</h2>
+
+<p>A library is a <code>.yab</code> file that defines subroutines and variables. <code>import</code>
+loads it; the file name is given without <code>.yab</code>.</p>
+
+<pre><code class="basic">import mylib
+
+print mylib.square(5)
+</code></pre>
+
+<p>Subroutines marked with <code>export</code> are also available without the library prefix,
+unnamed ones only with it:</p>
+
+<pre><code class="basic">export sub square(n)
+    return n * n
+end sub
+</code></pre>
+
+<p><code>import</code> looks in the current directory, then in <code>libs</code> and <code>subs</code> below it,
+then in the RenkuBASIC settings directory (<code>/boot/home/config/settings/renkubasic</code>
+) or in the directory given with <code>\-librarypath</code> (see
+<a href="01-Introduction.html#command-line-options">chapter 1</a>).</p>
+
+<h2 id="endingtheprogram">Ending the program</h2>
+
+<p><code>end</code> stops the program. If a window was opened or the screen was cleared, the
+interpreter prints <code>\---Program done, press RETURN---</code> and waits, so the output
+can be read. <code>exit</code> stops immediately and may carry an exit code (see
+<a href="08-System_interactions.html#exit">chapter 8</a>).</p>
+
+<h2 id="interrupts">Interrupts</h2>
+
+<p>Ctrl-C normally stops the program with an error. <code>on interrupt continue</code> ignores
+Ctrl-C until the program ends or <code>on interrupt break</code> restores the default.
+Using this around a file update is a sensible precaution.</p>
+
+<pre><code class="basic">on interrupt continue
+print &quot;critical work&quot;
+on interrupt break
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

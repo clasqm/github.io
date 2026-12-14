@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="renkubasicnativesubroutines">RenkuBASIC native subroutines</h1>
+
+<p><strong>Use miscellaneous BASIC Routines</strong></p>
+
+<p>These subroutines are written in BASIC and require
+no external utilities except, in a few cases, <code>tput</code>, part of <code>ncurses</code>,
+which is installed by default on RenkuOS, and a few other common GNU utilities.</p>
+
+<p>To use this library put the following commands early in your code:<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_native</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#renkubasicnativesubroutines">RenkuBASIC native subroutines</a>
+<ul>
+<li><a href="#arraysort">ArraySort()</a></li>
+<li><a href="#arraysort">ArraySort$()</a></li>
+<li><a href="#boxhatkolumnrowlabel">BoxHat (Kolumn, Row, Label$)</a></li>
+<li><a href="#capitalize">Capitalize$()</a></li>
+<li><a href="#colorselector">ColorSelector()</a></li>
+<li><a href="#countin">CountIn()</a></li>
+<li><a href="#dissolve">Dissolve()</a></li>
+<li><a href="#hollowbox">HollowBox ()</a></li>
+<li><a href="#infobox">InfoBox()</a></li>
+<li><a href="#invertstring">InvertString$()</a></li>
+<li><a href="#printatincolor">PrintAtInColor()</a></li>
+<li><a href="#printcentered">PrintCentered()</a></li>
+<li><a href="#printincolor">PrintInColor()</a></li>
+<li><a href="#printright">PrintRight()</a></li>
+<li><a href="#reverse">Reverse$()</a></li>
+<li><a href="#rotateleft">RotateLeft$()</a></li>
+<li><a href="#rotateright">RotateRight()</a></li>
+<li><a href="#solidbox">SolidBox()</a></li>
+<li><a href="#shadowbox">ShadowBox()</a></li>
+<li><a href="#slidel2rbottom">SlideL2RBottom()</a></li>
+<li><a href="#slidel2rtop">SlideL2RTop()</a></li>
+<li><a href="#teletype">TeleType()</a></li>
+<li><a href="#teletypeplus">TeleTypePlus()</a></li>
+<li><a href="#textbox">TextBox()</a></li>
+<li><a href="#textinputbottom">TextInputBottom$()</a></li>
+<li><a href="#textinputtop">TextInputTop$()</a></li>
+<li><a href="#todaysdate">TodaysDate$()</a></li>
+<li><a href="#triggerstrip">TriggerStrip()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="arraysort">ArraySort()</h2>
+
+<p>Sorts a ONE-dimensional numeric array</p>
+
+<p><strong>Usage</strong>: <code>ArraySort(a())</code></p>
+
+<p>Do not try a() = ArraySort(a()), it won&#8217;t work.<br />
+Your array should be global - I have had inconsistent results with local arrays.</p>
+
+<h2 id="arraysort">ArraySort$()</h2>
+
+<p>Sorts a ONE-dimensional string array (case-independent)</p>
+
+<p><strong>Usage</strong>: <code>ArraySort$(a$())</code></p>
+
+<p>Do not try a$() = ArraySort$(a$()), it won&#8217;t work.<br />
+Your array should be global - I have had inconsistent results with local arrays.</p>
+
+<h2 id="boxhatkolumnrowlabel">BoxHat (Kolumn, Row, Label$)</h2>
+
+<p>Draw a &#8220;hat&#8221; (normally) above a <code>box</code> that resembles a RenkuOS title tab - will always
+be black on yellow, to harmonize with RenkuOS&#8217;s own tabs.</p>
+
+<p>This routine is already incorporated in the native &#8220;box&#8221; commands in this library,
+but it is available for your own constructions.</p>
+
+<p><strong>Usage</strong>: <code>BoxHat (Kolumn, Row, Label$)</code></p>
+
+<ul>
+<li><em>Row</em>: Where to start the boxhat from the top, starting from 1</li>
+<li><em>Kolumn</em>: Where to start the boxhat from the left, starting from 1</li>
+<li><em>Label$</em>: Text to be printed</li>
+</ul>
+
+<h2 id="capitalize">Capitalize$()</h2>
+
+<p>Capitalizes the first letter of each word in a string after first
+converting the whole thing to lower case</p>
+
+<p>Adapted/adopted from a QBASIC routine by Matthew R. Usner</p>
+
+<p><strong>Usage:</strong> Capitalize$(Orig$)</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_native
+print Capitalize$(&quot;this is a CLEAR case of capitalization&quot;)
+</code></pre>
+
+<p>Will also accept <code>Capitalise$()</code> but only in CamelCase.</p>
+
+<h2 id="colorselector">ColorSelector()</h2>
+
+<p>Put up a native color selection box.</p>
+
+<p>Unlike the color selectors in Kdialog, Shanty etc. this native color
+selector only deals with colors that <code>RenkuBASIC</code> can handle. Nonsensical
+combinations like black text on a black background are NOT accepted.</p>
+
+<p>The routine outputs a code which you can then feed into <code>PrintInColor()</code>
+or <code>PrintAtInColor()</code>.</p>
+
+<p><strong>Usage:</strong> <code>a = ColorSelector()</code></p>
+
+<p><strong>Returns:</strong> a numeric variable that can be parsed by other routines</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_native
+clear screen
+a = ColorSelector()
+b$ = LoremIpsum$()
+clear screen
+PrintInColor(a, b$) 
+PrintAtInColor(0,10, 32, b$) 
+inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_color_selector.png" alt="" />
+</figure>
+
+<p>If you already know the code, or your user has selected it,
+you can pass it to the routine and skip the selector:</p>
+
+<p><code>a = ColorSelector(32)</code></p>
+
+<p>In that case, passing 0 will trigger the selector again</p>
+
+<p>You can also use <code>ColourSelector()</code>, but only in CamelCase.</p>
+
+<h2 id="countin">CountIn()</h2>
+
+<p>Return the number of times that a substring <code>LookFor$</code> is found within the string <code>String$</code>.</p>
+
+<p><strong>Usage:</strong> CountIn(Search$, LookFor$, ignorecase)</p>
+
+<p><code>ignorecase</code>: 1 for case-insensitive search, 0 (or omitted) for case-sensitive.</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_native
+print CountIn(&quot;AbracadabraABRACADABRA&quot;, &quot;ra&quot;) // case-sensitive
+print CountIn(&quot;AbracadabraABRACADABRA&quot;, &quot;ra&quot;,1) // case-insensitive
+</code></pre>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<h2 id="dissolve">Dissolve()</h2>
+
+<p>An alternative screen cleaner</p>
+
+<p><strong>Usage:</strong> Dissolve(waitfor)</p>
+
+<ul>
+<li><code>waitfor</code>: a slowdown factor, in ten-thousandths of a second. Minimum value 1, default 5.</li>
+</ul>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_native: clear screen
+for f = 1 to 5: LoremIpsum(): next f: wait 2
+Dissolve(4): inkey$: exit
+</code></pre>
+
+<p>Inspired by a QuickBASIC routine by Matthew R. Usner, not that there&#8217;s much of his code left in here.</p>
+
+<h2 id="hollowbox">HollowBox ()</h2>
+
+<p>Draw a hollow RenkuOS-style box on the screen.</p>
+
+<p><strong>Usage</strong>: <code>HollowBox (Kolumn, Row, Width, Height, BoxColor$, Bordercolor$, Label$)</code></p>
+
+<ul>
+<li><em>Row</em>: 			Where to start the box from the top, starting from 1 - leave space for the yellow tab!</li>
+<li><em>Kolumn</em>:		Where to start the box from the left, starting from 1</li>
+<li><em>Width</em>:		Width of the box - use TerminalWidth to ensure you
+are not writing past the right edge of the terminal</li>
+<li><em>Height</em>:		Height of the box - use TerminalHeigh to ensure you
+are not writing past the bottom edge of the terminal</li>
+<li><em>BoxColor$</em>:		The color of the box</li>
+<li><em>BorderColor$</em>:	The color of the border - The following colours are available: &#8220;black&#8221;, &#8220;blue&#8221;, &#8220;green&#8221;, &#8220;cyan&#8221;, &#8220;red&#8221;, &#8220;magenta&#8221;, &#8220;white&#8221; and &#8220;reverse&#8221;.</li>
+<li><em>Label$</em>: 		The label of the yellow tab. Set to an empty string if you don&#8217;t want a tab.</li>
+</ul>
+
+<p>Example:</p>
+
+<pre><code>#!  renkubasic
+clear screen:import stdlib_native
+SolidBox (5,5,50,8,&quot;whi&quot;, &quot;An example&quot;): inkey$
+HollowBox (25, 12, 40,10,&quot;blue&quot;, &quot;red&quot;, &quot;Another example&quot;) : inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_hollowbox.png" alt="" />
+</figure>
+
+<h2 id="infobox">InfoBox()</h2>
+
+<p>Put up a box with informational text</p>
+
+<p>Text will always be wordwrapped to 45 colums and centred on the Terminal.
+The widget will resize vertically according to the content but your user&#8217;s Terminal might only be at 80x25.
+You have about 900 characters to play with - don&#8217;t put War and Peace in there!</p>
+
+<p><strong>Usage</strong>: <code>InfoBox(text$, label$)</code></p>
+
+<ul>
+<li><code>texts$</code>: The text to be formatted</li>
+<li><code>label$</code>: The label in the widget&#8217;s title tab. Set to an empty string if you don&#8217;t want a tab.</li>
+</ul>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>import stdlib_native: clear screen
+a$ = &quot;Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.&quot;
+InfoBox(a$, &quot;Lorem Ipsummmmm...&quot;)
+inkey$ : exit
+</code></pre>
+
+<figure>
+<img src="imgs/native_infobox.png" alt="" />
+</figure>
+
+<h2 id="invertstring">InvertString$()</h2>
+
+<p>&#8220;12345&#8221; returns &#8220;54321&#8221;</p>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<p><strong>Usage</strong>: <code>a$ = InvertString$(StringToInvert$)</code></p>
+
+<p><strong>Example</strong>: <code>clear screen: print InvertString$ (&quot;abcdefghijklmnopqrstuvwxyz&quot;)</code></p>
+
+<h2 id="printatincolor">PrintAtInColor()</h2>
+
+<p>Print a string in specified colors at a apecific location</p>
+
+<p>This routine uses the color code obtained from <code>ColorSelector()</code>
+or you can feed the code in manually at this point</p>
+
+<p><strong>Usage:</strong> PrintAtInColor(x,y, code, text$)</p>
+
+<p>**Example: ** see <code>ColorSelector()</code></p>
+
+<p>You can also use <code>PrintAtInColour()</code>, but only in CamelCase.</p>
+
+<h2 id="printcentered">PrintCentered()</h2>
+
+<p>Print a string horizontally centered on the screen at the cursor&#8217;s current vertical position.</p>
+
+<p>This assumes that your cursor is currently on the left margin.</p>
+
+<p>Note that the entire line will be overwritten.</p>
+
+<p><strong>Usage:</strong> <code>PrintCentered(astring$, revprint)</code></p>
+
+<ul>
+<li><code>revprint</code>: 0 (or omitted) for regular printing, 1 for reverse print</li>
+</ul>
+
+<p>Any other code for <code>revprint</code> will be interpreted as a color code obtained from <code>ColorSelector()</code>.</p>
+
+<p>Will also accept <code>PrintCentred()</code> but only in CamelCase.</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>clear screen: import stdlib_native
+PrintCentered(&quot;Abracadabra ABRACADABRA&quot;,0)
+PrintCentered(&quot;Abracadabra ABRACADABRA&quot;,1)
+PrintCentred(&quot;Abracadabra ABRACADABRA&quot;,32)
+
+</code></pre>
+
+<figure>
+<img src="imgs/native_printcentered.png" alt="" />
+</figure>
+
+<h2 id="printincolor">PrintInColor()</h2>
+
+<p>Print a string in specified colors at the current cursor location</p>
+
+<p>This routine uses the color code obtained from <code>ColorSelector()</code>
+or you can feed the code in manually at this point</p>
+
+<p><strong>Usage:</strong> PrintInColor(code, text$)</p>
+
+<p>**Example: ** see <code>ColorSelector()</code></p>
+
+<p>You can also use <code>PrintInColour()</code>, but only in CamelCase.</p>
+
+<h2 id="printright">PrintRight()</h2>
+
+<p>Print a string right-justified on the screen at the cursor&#8217;s current vertical position.</p>
+
+<p>This assumes that your cursor is currently on the left margin.</p>
+
+<p>Note that the entire line will be overwritten.</p>
+
+<p><strong>Usage:</strong> <code>PrintRight(thestring$, revprint)</code></p>
+
+<ul>
+<li><code>revprint</code>: 0 (or omitted) for regular printing, 1 for reverse print</li>
+</ul>
+
+<p>Any other code for <code>revprint</code> will be interpreted as a color code obtained from <code>ColorSelector()</code>.</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>clear screen: import stdlib_native
+PrintRight(&quot;Abracadabra ABRACADABRA&quot;,0)
+PrintRight(&quot;Abracadabra ABRACADABRA&quot;,1)
+PrintRight(&quot;Abracadabra ABRACADABRA&quot;,32)
+
+</code></pre>
+
+<figure>
+<img src="imgs/native_printright.png" alt="" />
+</figure>
+
+<h2 id="reverse">Reverse$()</h2>
+
+<p>Reverse a string</p>
+
+<p>ABCDE returns EDCBA</p>
+
+<p><strong>Usage:</strong> a$ = Reverse$(Text$)</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_native
+print Reverse$(&quot;this is a CLEAR case of reversion&quot;)
+</code></pre>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<h2 id="rotateleft">RotateLeft$()</h2>
+
+<p>&#8220;1234567890&#8221; returns &#8220;2345678901&#8221;</p>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<p><strong>Usage</strong>: a$ = RotateLeft$(text$)</p>
+
+<h2 id="rotateright">RotateRight()</h2>
+
+<p>&#8220;1234567890&#8221; returns &#8220;0123456789&#8221;</p>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<p><strong>Usage</strong>: a$ = RotateRight$(text$)</p>
+
+<h2 id="solidbox">SolidBox()</h2>
+
+<p>Draw a RenkuOS-style solid box on the screen</p>
+
+<p><strong>Usage</strong>: <code>SolidBox (Kolumn, Row, Width, Height, BoxColor$, Label$)</code></p>
+
+<ul>
+<li><em>Row</em>: 			Where to start the box from the top, starting from 1 - leave space for the yellow tab!</li>
+<li><em>Kolumn</em>:	Where to start the box from the left, starting from 1</li>
+<li><em>Width</em>:	Width of the box - use TerminalWidth to ensure you
+are not writing past the right edge of the terminal</li>
+<li><em>Height</em>:	Height of the box - use TerminalHeight to ensure you</li>
+<li><em>BorderColor$</em>:	The color of the border - The following colours are available: &#8220;black&#8221;, &#8220;blue&#8221;, &#8220;green&#8221;, &#8220;cyan&#8221;, &#8220;red&#8221;, &#8220;magenta&#8221;, &#8220;white&#8221; and &#8220;reverse&#8221;.</li>
+<li><em>Label$</em>: 		The label of the yellow tab. Set to an empty string if you don&#8217;t want a tab.</li>
+</ul>
+
+<p>Will FAIL if terminal is smaller than 80x25. Sorry, but I have to assume sane dimensions here.
+You may want to throw up an alert telling user to resize their terminal.</p>
+
+<p>Example:</p>
+
+<pre><code>#!  renkubasic
+clear screen:import stdlib_native
+SolidBox (5,5,50,8,&quot;whi&quot;, &quot;An example&quot;): inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_solidbox.png" alt="" />
+</figure>
+
+<h2 id="shadowbox">ShadowBox()</h2>
+
+<p>A box without a hat in REVERSE colour, used to create a &#8220;shadow&#8221;.</p>
+
+<p>I like mine one cell down and two to the right from the regular box that
+will be drawn over it, but experiment, see what works for you.</p>
+
+<p>Looks best on light backgounds</p>
+
+<p><strong>Usage</strong>: <code>ShadowBox(Kolumn, Row, Width, Height)</code></p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_native: clear screen
+ShadowBox (7,6,50,8)
+SolidBox (5,5,50,8,&quot;cyan&quot;, &quot;An example&quot;): inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_shadowbox.png" alt="" />
+</figure>
+
+<h2 id="slidel2rbottom">SlideL2RBottom()</h2>
+
+<p>Slide text from left to right starting from bottom left</p>
+
+<p><strong>Usage:</strong> <code>SlideL2RBottom(text$, inverse, delay)</code></p>
+
+<p><code>text$</code>: test to slide
+<code>inverse</code>: 0 for regular text, 1 for reversed colors
+<code>delay</code>: delay between letters. defult: 0.1 seconds</p>
+
+<p><strong>NOTE</strong>: This routine will not slide to the very bottom right cell,
+to avoid the line of text scrolling up</p>
+
+<h2 id="slidel2rtop">SlideL2RTop()</h2>
+
+<p>Slide text from left to right starting from top left</p>
+
+<h2 id="teletype">TeleType()</h2>
+
+<p>Type text slowly</p>
+
+<p>Prints text one character at a time beginning at the current cursor
+location. Delay between each character being printed is measured in
+milliseconds (1/1000ths second (delay of 1000 = 1 second). If a value of zero or less*
+is specified, the delay defaults to 50/1000ths of a second. If a key is
+pressed during the SUB, the remainder of string is printed with no delay.</p>
+
+<p><strong>Usage:</strong> TeleType(Text$, Delay)</p>
+
+<ul>
+<li><code>Text$</code>: text to type</li>
+<li><code>Delay</code>: delay in milliseconds (default 50)</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_native: clear screen
+a$ = LoremIpsum$()
+TeleType(a$, 200)
+TeleTypePlus(a$, 200)
+inkey$
+</code></pre>
+
+<p>Adapted/adopted from a QuickBASIC routine by Matthew R. Usner</p>
+
+<h2 id="teletypeplus">TeleTypePlus()</h2>
+
+<p>Type text slowly</p>
+
+<p>Same as TeleType, above, but increases the illusion that a human is typing on the other
+end by adding extra wait states for spaces and punctuation. it&#8217;s a subtle thing.</p>
+
+<h2 id="textbox">TextBox()</h2>
+
+<p>Display a text file</p>
+
+<p>This command displays a text file using
+<code>less</code>, with <code>more</code> as a fallback.</p>
+
+<p>Requires the library <code>stdlib_files</code> to be loaded</p>
+
+<p><strong>Usage:</strong> <code>TextBox(filename$)</code></p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_native: import stdlib_files: clear screen
+TextBox(&quot;/boot/home/Nextcloud/RenkuBASIC/data/RenkuBASIC/libs/stdlib_native.yab&quot;)
+</code></pre>
+
+<h2 id="textinputbottom">TextInputBottom$()</h2>
+
+<p>Create a widget at the bottom of the terminal into which the user can type a response</p>
+
+<p><strong>Usage:</strong> a$ = TextInputBottom$(text$, label$)</p>
+
+<ul>
+<li><code>text$</code>: The text or question to be printed in the widget</li>
+<li><code>label$</code>: The label of the yellow tab. Set to an empty string if you don&#8217;t want a tab.</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_native: clear screen
+b$ = &quot;The routines in this library try to provide homegrown equivalents to the shanty or hdialog ones. &quot;
+b$ = b$ + &quot;You just suply the prompt and the dialog is created for you. &quot;
+b$ = b$ + &quot;How does this way of getting a line of text stack up to Shanty or hdialog?&quot;
+a$ = TextInputBottom$(b$, &quot;The question is ...&quot;)
+print at (0,0) a$
+inkey$:exit
+</code></pre>
+
+<figure>
+<img src="imgs/native_textinputbottom.png" alt="" />
+</figure>
+
+<h2 id="textinputtop">TextInputTop$()</h2>
+
+<p>Create a widget at the top of the terminal into which the user can type a response.</p>
+
+<p><strong>Usage:</strong> a$ = TextInputTop$(text$)</p>
+
+<ul>
+<li><code>text$</code>: The text or question to be printed in the widget</li>
+</ul>
+
+<p>This widget never gets a yellow label.I tried it, but it looked silly.</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_native: clear screen
+b$ = &quot;The routines in this library try to provide homegrown equivalents to the shanty or hdialog ones. &quot;
+b$ = b$ + &quot;You just suply the prompt and the dialog is created for you. &quot;
+b$ = b$ + &quot;How does this way of getting a line of text stack up to Shanty or hdialog?&quot;
+a$ = TextInputTop$(b$)
+print at (0,20) a$;
+inkey$:exit
+
+</code></pre>
+
+<figure>
+<img src="imgs/native_textinputtop.png" alt="" />
+</figure>
+
+<h2 id="todaysdate">TodaysDate$()</h2>
+
+<p>Present the current date in a more human friendly format.</p>
+
+<p>Sorry, this works in Eglish only, but if you want to send me
+translations, please do.</p>
+
+<p><strong>Usage</strong>: <code>TodaysDate$(form)</code></p>
+
+<p>If <code>form</code> is set to zero (or is omitted) then the result will
+be given in a mixed alphanumeric format. There is probably
+a name for it.</p>
+
+<pre><code>print TodaysDate$(0)
+
+Sunday, the 3rd of August, 2025
+</code></pre>
+
+<p>If any other value is given for <code>form</code> the date is fully
+translated into words. This might be a bit slower.</p>
+
+<pre><code>Print TodaysDate$(1)
+
+Sunday, the third of August, 2025
+</code></pre>
+
+<h2 id="triggerstrip">TriggerStrip()</h2>
+
+<p>Put a one-line strip at the bottom of the Terminal,with up to four &#8216;buttons&#8217;</p>
+
+<p>It can also have an optional second strip above it with instructions.</p>
+
+<p><strong>Usage:</strong> <code>TriggerStrip(instructions$, trigger1$, trigger2$, trigger3$, trigger4$)</code></p>
+
+<ul>
+<li><code>instructions$</code>: If present, will be used to create a second script above the buttons with succinct instructions.</li>
+<li><code>trigger1$</code> to <code>trigger4$</code>: The text of the <code>buttons</code>if you don&#8217;t need all four, for example if you have just a single OK button, you can leave the others as empty strings, starting from the back!</li>
+</ul>
+
+<p><strong>Examples</strong></p>
+
+<p><code>TriggerStrip()</code> can be used on its own</p>
+
+<pre><code>import stdlib_native: clear screen
+TriggerStrip(&quot;How likely are you to use this widget?&quot;, &quot;Certain&quot;, &quot;Probably&quot;, &quot;Possibly&quot;, &quot;&quot;)
+inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_triggerstrip.png" alt="" />
+</figure>
+
+<p>or it can be used in conjunction with `InfoBox'</p>
+
+<pre><code>import stdlib_native: clear screen
+abouttstrip$ = &quot;The TriggerStrip routine puts a one-line strip at the bottom of the Terminal, &quot;
+abouttstrip$ = abouttstrip$ + &quot;with up to four 'buttons'. It can also have &quot;
+abouttstrip$ = abouttstrip$ + &quot;an optional second strip above it with instructions. &quot;
+abouttstrip$ = abouttstrip$ + &quot;How likely are you to use this widget?&quot;
+InfoBox(abouttstrip$, &quot;About TriggerStrip$&quot;)
+TriggerStrip(&quot;&quot;, &quot;Certain&quot;, &quot;Probably&quot;, &quot;Possibly&quot;, &quot;Unlikely&quot;)
+inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/native_triggerstripinfobox.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

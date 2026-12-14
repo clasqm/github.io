@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="15.mediahandling">15. Media handling</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#15.mediahandling">15. Media handling</a>
+<ul>
+<li><a href="#bitmaps">Bitmaps</a>
+<ul>
+<li><a href="#bitmap">bitmap</a></li>
+<li><a href="#bitmapcolor">bitmap color</a></li>
+<li><a href="#bitmapget">bitmap get</a></li>
+<li><a href="#bitmapimage">bitmap image</a></li>
+<li><a href="#bitmapsave">bitmap save</a></li>
+<li><a href="#bitmapremove">bitmap remove</a></li>
+<li><a href="#screenshot">screenshot</a></li>
+</ul>
+</li>
+<li><a href="#sound">Sound</a>
+<ul>
+<li><a href="#soundplaysoundstopandsoundwait">sound play, sound stop and sound wait</a></li>
+<li><a href="#mediasoundplayandmediasoundstop">mediasound play and mediasound stop</a></li>
+<li><a href="#beepandbell">beep and bell</a></li>
+<li><a href="#loudnessset">loudness set</a></li>
+<li><a href="#sounddesign">Sound design</a></li>
+</ul>
+</li>
+<li><a href="#printing">Printing</a>
+<ul>
+<li><a href="#printer">printer</a></li>
+<li><a href="#printersetup">printer setup</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="bitmaps">Bitmaps</h2>
+
+<p>A bitmap is a picture in memory. You can draw on it with the <code>draw</code> commands and
+show it in a view with <code>draw bitmap</code>.</p>
+
+<h3 id="bitmap">bitmap</h3>
+
+<p><code>bitmap width, height, id$</code> creates a bitmap of that size, filled with
+transparent white.</p>
+
+<pre><code class="basic">bitmap 100, 100, &quot;Tile&quot;
+draw set true, &quot;HighSolidFill&quot;, &quot;Tile&quot;
+draw circle 50, 50, 40, &quot;Tile&quot;
+</code></pre>
+
+<h3 id="bitmapcolor">bitmap color</h3>
+
+<p><code>bitmap color x, y, id$, part$</code> returns the red, green or blue value of a pixel.</p>
+
+<pre><code class="basic">print bitmap color 50, 50, &quot;Tile&quot;, &quot;red&quot;
+</code></pre>
+
+<h3 id="bitmapget">bitmap get</h3>
+
+<p><code>bitmap get x1, y1 to x2, y2, target$, source$</code> copies a rectangle from a bitmap
+or canvas into a new bitmap.</p>
+
+<p><code>bitmap get size, bitmap$, file$</code> copies the Tracker icon of a file at the given
+square size, e.g. 40 for 40×40 pixels.</p>
+
+<p><code>bitmap get bitmap$, option$, path$</code> copies an icon: with <code>&quot;Path&quot;</code> the large
+icon of a file (32×32), with <code>&quot;Mime&quot;</code> or <code>&quot;Mime16&quot;</code> the 16×16 icon of a MIME
+type and with <code>&quot;Mime32&quot;</code> the 32×32 icon.</p>
+
+<p><code>bitmap get bitmap$, &quot;Width&quot;</code> and <code>&quot;Height&quot;</code> return the dimensions.</p>
+
+<pre><code class="basic">bitmap get &quot;Icon&quot;, &quot;mime32&quot;, &quot;application/x-vnd.Be-MAIL&quot;
+print bitmap get &quot;Icon&quot;, &quot;width&quot;
+</code></pre>
+
+<h3 id="bitmapimage">bitmap image</h3>
+
+<p><code>bitmap image file$, bitmap$</code> loads an image file into a new bitmap and returns
+0, or non-zero if the file could not be loaded.</p>
+
+<pre><code class="basic">err = bitmap image &quot;/boot/home/picture.png&quot;, &quot;Photo&quot;
+</code></pre>
+
+<h3 id="bitmapsave">bitmap save</h3>
+
+<p><code>bitmap save bitmap$, file$, format$</code> writes a bitmap to disk, replacing an
+existing file. The format is <code>&quot;png&quot;</code>, <code>&quot;tiff&quot;</code>, <code>&quot;ppm&quot;</code>, <code>&quot;bmp&quot;</code>, <code>&quot;jpeg&quot;</code> or <code>&quot;tga&quot;</code>. It returns 0 on success.</p>
+
+<pre><code class="basic">bitmap 20, 20, &quot;Sq&quot;
+draw rect 0, 0 to 19, 19, &quot;Sq&quot;
+print bitmap save &quot;Sq&quot;, &quot;/boot/home/square.png&quot;, &quot;png&quot;
+</code></pre>
+
+<h3 id="bitmapremove">bitmap remove</h3>
+
+<p><code>bitmap remove bitmap$</code> frees a bitmap.</p>
+
+<pre><code class="basic">bitmap remove &quot;Sq&quot;
+</code></pre>
+
+<h3 id="screenshot">screenshot</h3>
+
+<p><code>screenshot x1, y1 to x2, y2, bitmap$</code> copies part of the desktop into a new
+bitmap.</p>
+
+<pre><code class="basic">screenshot 0, 0 to 200, 100, &quot;Shot&quot;
+bitmap save &quot;Shot&quot;, &quot;/boot/home/shot.png&quot;, &quot;png&quot;
+</code></pre>
+
+<h2 id="sound">Sound</h2>
+
+<h3 id="soundplaysoundstopandsoundwait">sound play, sound stop and sound wait</h3>
+
+<p><code>sound play file$, loop</code> starts a sound file and returns an id; <code>loop</code> of 1
+repeats it. <code>sound stop id</code> stops it, <code>sound wait id</code> blocks until it has
+finished. The formats the system supports, such as WAV and MP3, all work.</p>
+
+<pre><code class="basic">id = sound play &quot;/boot/home/ding.wav&quot;, 0
+sound wait id
+</code></pre>
+
+<h3 id="mediasoundplayandmediasoundstop">mediasound play and mediasound stop</h3>
+
+<p><code>mediasound play file$</code> plays a stream and returns an id, and <code>mediasound stop id</code>
+stops it. Give the system a moment before stopping a stream:</p>
+
+<pre><code class="basic">id = mediasound play &quot;/boot/home/tune.mp3&quot;
+sleep 3
+mediasound stop id
+</code></pre>
+
+<h3 id="beepandbell">beep and bell</h3>
+
+<p><code>beep</code> and <code>bell</code> ring the system bell once. They are synonyms.</p>
+
+<pre><code class="basic">beep
+print &quot;that was the bell&quot;
+</code></pre>
+
+<p>Note: most computers these days no longer react to this instruction, which is
+ASCII chr$(7), by the way. At most, you may recognize it as the sound your
+computer makes when it boots up, although even that seems to be disappearing.
+It remains in RenkuBASIC for backwards compatibility.</p>
+
+<h3 id="loudnessset">loudness set</h3>
+
+<p><code>loudness set n</code> sets the system volume. <code>peek(&quot;loudness&quot;)</code> reads it back.</p>
+
+<pre><code class="basic">loudness set -20
+print peek(&quot;loudness&quot;)
+</code></pre>
+
+<h3 id="sounddesign">Sound design</h3>
+
+<p>Sound should support the interface, not decorate it: not everything can hear it
+(it may be muted, or the user may be deaf), so never put essential information
+in sound alone, and do not ring the bell on every click.</p>
+
+<h2 id="printing">Printing</h2>
+
+<h3 id="printer">printer</h3>
+
+<p><code>printer job$, setup$, view$</code> sends a view to the printer queue under the name <code>job$</code>. An empty <code>setup$</code> asks for the printer setup first; otherwise the file
+saved by <code>printer setup</code> is used. Use short job names without slashes.</p>
+
+<p>It returns 0 for success, 1 if the page setup failed, 2 for a failed setup
+load, 3 if the view was not found, 4 if the job has no pages and 5 if printing
+was cancelled or failed.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+view 10, 10 to 190, 160, &quot;Page&quot;, &quot;Main&quot;
+draw set &quot;bgcolor&quot;, 255, 255, 255, &quot;Page&quot;
+draw text 20, 40, &quot;Printed page&quot;, &quot;Page&quot;
+print printer &quot;My job&quot;, &quot;&quot;, &quot;Page&quot;
+</code></pre>
+
+<p>A white view prints best, and transparent drawings (<code>draw set alpha</code>) do not
+print correctly. The images of <code>button image</code> and <code>checkbox image</code> may also fail
+to print; use <code>draw image</code> instead.</p>
+
+<h3 id="printersetup">printer setup</h3>
+
+<p><code>printer setup file$</code> opens the printer configuration and saves it in <code>file$</code>;
+nothing is written if the user cancels. At least one window must be open.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+printer setup &quot;/boot/home/printer.conf&quot;
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

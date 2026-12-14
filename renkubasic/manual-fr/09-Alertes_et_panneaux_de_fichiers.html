@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="9.alertesetpanneauxdefichiers">9. Alertes et panneaux de fichiers</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#9.alertesetpanneauxdefichiers">9. Alertes et panneaux de fichiers</a>
+<ul>
+<li><a href="#alert">alert</a></li>
+<li><a href="#filepanel">filepanel</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Deux commandes mettent à l&#8217;écran une fenêtre standard de RenkuOS sans que vous
+gériez vous-même une fenêtre : <code>alert</code> et <code>filepanel</code>.</p>
+
+<h2 id="alert">alert</h2>
+
+<p><code>alert text$, button$, type$</code> montre un message avec un bouton et attend qu&#8217;il
+soit fermé. Le type choisit l&#8217;icône à gauche : <code>&quot;none&quot;</code>, <code>&quot;info&quot;</code>, <code>&quot;idea&quot;</code>,
+<code>&quot;warning&quot;</code> ou <code>&quot;stop&quot;</code>.</p>
+
+<pre><code class="basic">alert &quot;All your base are belong to us.&quot;, &quot;Ok&quot;, &quot;warning&quot;
+</code></pre>
+
+<p>La deuxième forme montre jusqu&#8217;à trois boutons et renvoie le numéro du bouton
+pressé, en comptant depuis la gauche. Passez <code>&quot;&quot;</code> pour un bouton qui ne doit pas
+apparaître ; le bouton le plus à droite a toujours le focus.</p>
+
+<pre><code class="basic">choice = alert &quot;Save before quitting?&quot;, &quot;Save&quot;, &quot;Discard&quot;, &quot;Cancel&quot;, &quot;info&quot;
+print &quot;You chose button &quot;, choice
+</code></pre>
+
+<figure>
+<img src="../manual-images/9.0.png" alt="alert" />
+<figcaption>alert</figcaption>
+</figure>
+
+<p>Utilisez <code>warning</code> et <code>stop</code> pour les choses qui peuvent mal tourner et ont déjà
+mal tourné, mettez le choix inoffensif (Cancel) dans le bouton le plus à droite
+qui a le focus, et écrivez des phrases entières avec des libellés de bouton
+courts et une majuscule initiale.</p>
+
+<h2 id="filepanel">filepanel</h2>
+
+<p><code>filepanel mode$, title$, directory$</code> ouvre le sélecteur de fichiers standard de
+RenkuOS et renvoie le chemin choisi, ou <code>&quot;&quot;</code> si l&#8217;utilisateur a annulé. Il
+n&#8217;ouvre, ne lit et n&#8217;enregistre rien lui-même.</p>
+
+<p>Le mode décide de ce qui peut être choisi :</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Mode      </th>
+	<th>Permet                 </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;load-file&quot;</code>   </td>
+	<td>choisir un fichier               </td>
+</tr>
+<tr>
+	<td><code>&quot;load-directory&quot;</code>  </td>
+	<td>choisir un dossier             </td>
+</tr>
+<tr>
+	<td><code>&quot;load-file-and-directory&quot;</code></td>
+	<td>choisir l&#8217;un ou l&#8217;autre               </td>
+</tr>
+<tr>
+	<td><code>&quot;save-file&quot;</code>   </td>
+	<td>choisir un fichier existant ou taper un nouveau nom (demande avant d&#8217;écraser)</td>
+</tr>
+</tbody>
+</table>
+
+<p>Le troisième argument est le dossier où le panneau démarre ; un dossier non
+valide fait revenir à <code>/boot/home</code>. Pour <code>&quot;save-file&quot;</code>, un quatrième argument
+peut donner un nom de fichier suggéré, et un quatrième argument vide est
+nécessaire pour les modes de chargement afin que la localisation fonctionne.</p>
+
+<pre><code class="basic">file$ = filepanel &quot;load-file&quot;, &quot;Open File&quot;, &quot;/boot/home&quot;, &quot;&quot;
+if (file$ &lt;&gt; &quot;&quot;) print &quot;You chose &quot;, file$
+file$ = filepanel &quot;save-file&quot;, &quot;Save File&quot;, &quot;/boot/home&quot;, &quot;untitled.txt&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/9.1.png" alt="filepanel" />
+<figcaption>filepanel</figcaption>
+</figure>
+
+<p>Les appels se bloquent jusqu&#8217;à ce que l&#8217;utilisateur ait fini. Mettez-les dans la
+boucle de messages d&#8217;une fenêtre, où l&#8217;appui sur un bouton demande le fichier :</p>
+
+<pre><code class="basic">window open 100,100 to 300,200, &quot;Panel&quot;, &quot;Panel&quot;
+button 10,10 to 190,30, &quot;Open&quot;, &quot;Open a file...&quot;, &quot;Panel&quot;
+while (not quitting)
+    if (instr(message$, &quot;Open&quot;)) file$ = filepanel &quot;load-file&quot;, &quot;Open&quot;, &quot;&quot;, &quot;&quot;
+    if (instr(message$, &quot;_QuitRequested&quot;)) quitting = true
+wend
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

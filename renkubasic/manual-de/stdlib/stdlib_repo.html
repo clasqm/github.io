@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="renkuos-unterprogramme">RenkuOS-Unterprogramme</h1>
+
+<p><strong>Verwenden verschiedene Dienstprogramme aus dem Haiports-Repository.</strong></p>
+
+<p>Diese Unterprogramme nutzen Dienstprogramme, die nicht mit einer
+Standardinstallation von RenkuOS geliefert werden, aber aus den Repositories
+installiert werden können. Sie müssen sicherstellen, dass Ihr Benutzer sie hat,
+z. B. indem Sie sie als Abhängigkeit im <code>.PackageInfo</code> Ihrer Anwendung angeben.</p>
+
+<p>Beachten Sie, dass das zwischen RenkuOS-Versionen variiert und Routinen zwischen
+<code>stdlib_renkuos</code> und <code>stdlib_repo</code> verschoben werden können, um dieser Bewegung
+zu folgen.</p>
+
+<p>Das werden eher Einzweck-Programme sein - ein Dienstprogramm mit breiterem
+Einsatzbereich bekommt sehr wahrscheinlich eine eigene Bibliothek.</p>
+
+<p>Für diese Bibliothek setzen Sie diese Befehle früh in Ihren Code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_repo</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#renkuos-unterprogramme">RenkuOS-Unterprogramme</a>
+<ul>
+<li><a href="#weather">Weather$()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="weather">Weather$()</h2>
+
+<p>Holt das Wetter an jedem Ort</p>
+
+<p>Weather verwendet das Dienstprogramm <code>ansiweather</code>, das mit dem Befehl
+<code>pkgman install ansiweather</code> installiert oder als Abhängigkeit im <code>.PackageInfo</code>
+Ihrer Anwendung angegeben werden kann.</p>
+
+<p>Den ursprünglichen Quellcode finden Sie
+<a href="https://github.com/fcambus/ansiweather">hier</a>.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = Weather$(location$, measure)</code></p>
+
+<ul>
+<li><strong>location$</strong>: Stadt und Ländercode, getrennt durch ein Komma (z. B. &#8220;Pretoria,ZA&#8221;). Standard ist <code>Rzeszów, PL</code>.</li>
+<li><strong>measure</strong>: 0 für metrisch (Standard), 1 für imperial.</li>
+</ul>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_repo: clear screen
+print Weather$(&quot;London,UK&quot;, 1)
+print Weather$(&quot;Auckland,NZ&quot;, 0)
+print Weather$(&quot;Osaka, JP&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/repo_weather.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

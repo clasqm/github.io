@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="9.hinweiseunddateifenster">9. Hinweise und Dateifenster</h1>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#9.hinweiseunddateifenster">9. Hinweise und Dateifenster</a>
+<ul>
+<li><a href="#alert">alert</a></li>
+<li><a href="#filepanel">filepanel</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>Zwei Befehle setzen ein Standardfenster von RenkuOS auf den Bildschirm, ohne
+eigene Fensterverwaltung: <code>alert</code> und <code>filepanel</code>.</p>
+
+<h2 id="alert">alert</h2>
+
+<p><code>alert text$, button$, type$</code> zeigt eine Meldung mit einer Schaltfläche und
+wartet, bis sie geschlossen wird. Der Typ wählt das Symbol links: <code>&quot;none&quot;</code>,
+<code>&quot;info&quot;</code>, <code>&quot;idea&quot;</code>, <code>&quot;warning&quot;</code> oder <code>&quot;stop&quot;</code>.</p>
+
+<pre><code class="basic">alert &quot;All your base are belong to us.&quot;, &quot;Ok&quot;, &quot;warning&quot;
+</code></pre>
+
+<p>Die zweite Form zeigt bis zu drei Schaltflächen und gibt die Nummer der
+gedrückten Schaltfläche zurück, von links gezählt. Übergeben Sie <code>&quot;&quot;</code> für eine
+Schaltfläche, die nicht erscheinen soll; die rechte Schaltfläche hat immer den
+Fokus.</p>
+
+<pre><code class="basic">choice = alert &quot;Save before quitting?&quot;, &quot;Save&quot;, &quot;Discard&quot;, &quot;Cancel&quot;, &quot;info&quot;
+print &quot;You chose button &quot;, choice
+</code></pre>
+
+<figure>
+<img src="../manual-images/9.0.png" alt="alert" />
+<figcaption>alert</figcaption>
+</figure>
+
+<p>Verwenden Sie <code>warning</code> und <code>stop</code> für Dinge, die schiefgehen können und schon
+schiefgegangen sind, legen Sie die harmlose Wahl (Cancel) auf die rechte
+Schaltfläche mit Fokus, und schreiben Sie ganze Sätze mit kurzen, groß
+geschriebenen Schaltflächenbeschriftungen.</p>
+
+<h2 id="filepanel">filepanel</h2>
+
+<p><code>filepanel mode$, title$, directory$</code> öffnet die Standard-Dateiauswahl von
+RenkuOS und gibt den gewählten Pfad zurück, oder <code>&quot;&quot;</code>, wenn der Benutzer
+abgebrochen hat. Sie öffnet, liest oder speichert selbst nichts.</p>
+
+<p>Der Modus entscheidet, was gewählt werden kann:</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Modus      </th>
+	<th>Erlaubt                 </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;load-file&quot;</code>   </td>
+	<td>Auswahl einer Datei              </td>
+</tr>
+<tr>
+	<td><code>&quot;load-directory&quot;</code>  </td>
+	<td>Auswahl eines Verzeichnisses            </td>
+</tr>
+<tr>
+	<td><code>&quot;load-file-and-directory&quot;</code></td>
+	<td>Auswahl von beidem              </td>
+</tr>
+<tr>
+	<td><code>&quot;save-file&quot;</code>   </td>
+	<td>Auswahl einer vorhandenen Datei oder Eingabe eines neuen Namens (fragt vor dem Überschreiben)</td>
+</tr>
+</tbody>
+</table>
+
+<p>Das dritte Argument ist das Verzeichnis, in dem das Fenster beginnt; ein
+ungültiges Verzeichnis fällt auf <code>/boot/home</code> zurück. Für <code>&quot;save-file&quot;</code> darf ein
+viertes Argument einen vorgeschlagenen Dateinamen geben, und für die Lade-Modi
+ist ein leeres viertes Argument nötig, damit die Lokalisierung funktioniert.</p>
+
+<pre><code class="basic">file$ = filepanel &quot;load-file&quot;, &quot;Open File&quot;, &quot;/boot/home&quot;, &quot;&quot;
+if (file$ &lt;&gt; &quot;&quot;) print &quot;You chose &quot;, file$
+file$ = filepanel &quot;save-file&quot;, &quot;Save File&quot;, &quot;/boot/home&quot;, &quot;untitled.txt&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/9.1.png" alt="filepanel" />
+<figcaption>filepanel</figcaption>
+</figure>
+
+<p>Die Aufrufe blockieren, bis der Benutzer fertig ist. Legen Sie sie in die
+Nachrichtenschleife eines Fensters, wo ein Tastendruck die Datei anfordert:</p>
+
+<pre><code class="basic">window open 100,100 to 300,200, &quot;Panel&quot;, &quot;Panel&quot;
+button 10,10 to 190,30, &quot;Open&quot;, &quot;Open a file...&quot;, &quot;Panel&quot;
+while (not quitting)
+    if (instr(message$, &quot;Open&quot;)) file$ = filepanel &quot;load-file&quot;, &quot;Open&quot;, &quot;&quot;, &quot;&quot;
+    if (instr(message$, &quot;_QuitRequested&quot;)) quitting = true
+wend
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

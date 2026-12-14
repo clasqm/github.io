@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="16.verschiedenes">16. Verschiedenes</h1>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#16.verschiedenes">16. Verschiedenes</a>
+<ul>
+<li><a href="#escape-sequences">Escape-Sequenzen</a></li>
+<li><a href="#trennzeichenundkommentare">Trennzeichen und Kommentare</a></li>
+<li><a href="#codeerzeugenwährenddasprogrammläuft">Code erzeugen, während das Programm läuft</a>
+<ul>
+<li><a href="#compile">compile</a></li>
+<li><a href="#executeundexecute">execute und execute$</a></li>
+</ul>
+</li>
+<li><a href="#reserved-words">Reservierte Wörter</a></li>
+<li><a href="#allerlei">Allerlei</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="escape-sequences">Escape-Sequenzen</h2>
+
+<p>In einem Zeichenkettenliteral leitet ein Backslash ein Sonderzeichen ein. Diese
+Sequenzen werden beim Lesen des Programms ersetzt, daher ist <code>len(&quot;\n&quot;)</code> gleich 1.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Sequenz</th>
+	<th>Zeichen        </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\n</code> </td>
+	<td>Zeilenwechsel       </td>
+</tr>
+<tr>
+	<td><code>\t</code> </td>
+	<td>Tabulator        </td>
+</tr>
+<tr>
+	<td><code>\v</code> </td>
+	<td>senkrechter Tabulator     </td>
+</tr>
+<tr>
+	<td><code>\b</code> </td>
+	<td>Rückschritt       </td>
+</tr>
+<tr>
+	<td><code>\r</code> </td>
+	<td>Wagenrücklauf       </td>
+</tr>
+<tr>
+	<td><code>\f</code> </td>
+	<td>Seitenvorschub      </td>
+</tr>
+<tr>
+	<td><code>\a</code> </td>
+	<td>Glocke        </td>
+</tr>
+<tr>
+	<td><code>\\</code> </td>
+	<td>Backslash        </td>
+</tr>
+<tr>
+	<td><code>\'</code> </td>
+	<td>einfaches Anführungszeichen   </td>
+</tr>
+<tr>
+	<td><code>\&quot;</code> </td>
+	<td>doppeltes Anführungszeichen   </td>
+</tr>
+<tr>
+	<td><code>\xHEX</code></td>
+	<td>das Zeichen mit dem Hexadezimalcode HEX</td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print &quot;two\nlines&quot;
+print &quot;a\ttab&quot;
+print &quot;\x41 is A&quot;
+</code></pre>
+
+<p>Weil <code>\` ein Escape-Zeichen ist, muss ein Backslash in einem Pfad verdoppelt
+werden. RenkuOS-Pfade verwenden</code>/`, das betrifft also vor allem Text, der kein
+Pfad ist.</p>
+
+<p>Mit <code>input</code> oder <code>line input</code> gelesene Eingabe ist von Escape-Sequenzen nicht
+betroffen: nur Literale sind es.</p>
+
+<figure>
+<img src="../manual-images/16.0.png" alt="escapes" />
+<figcaption>escapes</figcaption>
+</figure>
+
+<h2 id="trennzeichenundkommentare">Trennzeichen und Kommentare</h2>
+
+<p><code>:</code> trennt Anweisungen in einer Zeile:</p>
+
+<pre><code class="basic">a = 1 : b = 2 : print a + b
+</code></pre>
+
+<p>Es gibt vier Kommentarstile: <code>rem</code> und <code>//</code> überall in einer Zeile, und <code>\#</code> und
+<code>'</code> nur als allererstes Zeichen einer Zeile. Ein <code>\#</code> anderswo ist eine
+Dateinummer oder ein Syntaxfehler, und ein <code>'</code> anderswo macht die Zeile zu einem
+Syntaxfehler.</p>
+
+<pre><code class="basic"># a whole-line comment
+' and a second one
+rem another one
+print &quot;code&quot; // and a trailing comment
+</code></pre>
+
+<p><code>doc</code> (auch <code>docu</code> oder <code>documentation</code> geschrieben) ist ein Kommentar, den der
+Compiler getrennt sammelt, damit Dokumentation im Programm leben kann; siehe
+<a href="08-Systeminteraktionen.html#eingebettete-dokumentation">Kapitel 8</a>.</p>
+
+<h2 id="codeerzeugenwährenddasprogrammläuft">Code erzeugen, während das Programm läuft</h2>
+
+<p>RenkuBASIC kann Code kompilieren und ausführen, der nicht in der Datei war, was
+nützlich ist, wenn der Code vom Benutzer kommt.</p>
+
+<h3 id="compile">compile</h3>
+
+<p><code>compile(code$)</code> kompiliert ein Stück Code und macht es zum Teil des laufenden
+Programms. Kompilierte Unterprogramme bleiben für den Rest der Programmlaufzeit;
+es gibt keine Möglichkeit, sie zu entfernen.</p>
+
+<pre><code class="basic">compile(&quot;sub double(n):return n*2:end sub&quot;)
+print double(21)
+</code></pre>
+
+<h3 id="executeundexecute">execute und execute$</h3>
+
+<p><code>execute(name$, args...)</code> ruft ein numerisches Unterprogramm auf, dessen Name in
+einer Zeichenkette steht; <code>execute$()</code> tut dasselbe für ein
+Zeichenketten-Unterprogramm. Das ist der einzige Weg, ein Unterprogramm
+aufzurufen, dessen Name beim Schreiben des Programms nicht bekannt war, etwa
+eines, das gerade mit <code>compile()</code> erzeugt wurde.</p>
+
+<pre><code class="basic">compile(&quot;sub addit(a,b):return a+b:end sub&quot;)
+print execute(&quot;addit&quot;, 2, 3)
+print execute$(&quot;greet$&quot;, &quot;Renku&quot;)
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>Fast immer sollten Sie einfach den Namen des Unterprogramms direkt schreiben;
+verwenden Sie <code>execute</code>, wenn der Name ein Datum ist.</p>
+
+<h2 id="reserved-words">Reservierte Wörter</h2>
+
+<p>Jeder Befehls- und Funktionsname ist ein Schlüsselwort und darf nicht als
+Variablenname verwendet werden. Die vollständige Liste steht in
+<a href="Anhang-A.html">Anhang A</a>; die Namen, über die man am leichtesten stolpert, sind
+<code>to</code>, <code>at</code>, <code>color</code>, <code>count</code>, <code>text</code>, <code>line</code>, <code>set</code>, <code>get</code>, <code>send</code>, <code>save</code>,
+<code>new</code>, <code>add</code>, <code>remove</code>, <code>sort</code>, <code>select</code>, <code>expand</code>, <code>collapse</code> und <code>scale</code>, die
+wie gewöhnliche Wörter aussehen, bis der Compiler sie als Variablen ablehnt.</p>
+
+<p>Funktionsnamen mit <code>$</code> am Ende sind von den numerischen verschieden: <code>get</code> und
+<code>get$</code> sind zwei verschiedene Funktionen, und eine Variable darf <code>getter$</code>
+heißen, weil das kein Schlüsselwort ist.</p>
+
+<p>Einige Bezeichner, die wie Variablen aussehen, sind ebenfalls reserviert:
+<code>argument</code>, <code>debug</code>, <code>fatal</code>, <code>infolevel</code>, <code>library</code>, <code>main</code>, <code>note</code>, <code>os</code>,
+<code>screen</code>, <code>screenheight</code>, <code>screenwidth</code>, <code>version</code>, <code>warning</code>, dazu die von
+<code>inkey$</code> und <code>keyboard message$()</code> zurückgegebenen Tastennamen wie <code>up</code>, <code>down</code>,
+<code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>, <code>ins</code>, <code>del</code>, <code>esc</code>, <code>enter</code>, <code>backspace</code>, <code>tab</code>,
+<code>scrnup</code>, <code>scrndown</code> und <code>f1</code> bis <code>f24</code>.</p>
+
+<h2 id="allerlei">Allerlei</h2>
+
+<ul>
+<li><code>to</code> ist sowohl die obere Grenze in <code>for</code>-Schleifen als auch der Trenner
+zwischen zwei Punkten in Zeichenbefehlen:
+<code>draw line 10,10 to 100,100, &quot;Main&quot;</code>.</li>
+<li><code>;</code> am Ende von <code>print</code> unterdrückt den Zeilenwechsel; <code>,</code> rückt zum nächsten
+Tabulatorstopp.</li>
+<li><code>\--</code> als einziges Argument eines Menü- oder Popup-Menüeintrags ist eine
+Trennlinie.</li>
+<li>Ein Programm darf mit einer Shebang-Zeile beginnen,
+<code>\#!/boot/system/bin/renkubasic</code>, um direkt aus einem Terminal gestartet zu
+werden; das <code>\#</code> muss das erste Zeichen sein.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

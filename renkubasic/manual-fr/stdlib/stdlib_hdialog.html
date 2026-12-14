@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sous-programmespourhdialog">Sous-programmes pour hdialog</h1>
+
+<p><strong>Affichent divers widgets graphiques et prennent des informations auprès de l&#8217;utilisateur.</strong></p>
+
+<p>Ces routines demandent l&#8217;utilitaire <em>hdialog</em>. Il ne fait pas partie de
+l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande
+<code>pkgman install hdialog</code>
+ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.
+Les routines ne vérifient PAS que <em>hdialog</em> est disponible.</p>
+
+<p>Dans cette bibliothèque, nous laissons <code>hdialog</code> décider tout seul de la largeur
+et de la hauteur les plus adaptées, mais si vous voulez intervenir vous-même,
+vous pouvez adapter ces routines.</p>
+
+<p>Pour utiliser cette bibliothèque, mettez ces commandes tôt dans votre code :<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_hdialog</code></p>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sous-programmespourhdialog">Sous-programmes pour hdialog</a>
+<ul>
+<li><a href="#hd_checkbox">HD_Checkbox$()</a></li>
+<li><a href="#hd_color">HD_Color$()</a></li>
+<li><a href="#hd_info">HD_Info()</a></li>
+<li><a href="#hd_input">HD_Input$()</a></li>
+<li><a href="#hd_radiobox">HD_Radiobox$()</a></li>
+<li><a href="#hd_yesno">HD_YesNo()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="hd_checkbox">HD_Checkbox$()</h2>
+
+<p>Affiche une case à cocher avec des options</p>
+
+<p><strong>Usage</strong> :	a$ = <code>HD_CheckBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab :</em>   1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em>  Le message que vous voulez que la boîte affiche</li>
+<li><em>Options$ :</em>  Une chaîne d&#8217;options parmi lesquelles vous devez en choisir UNE.
+ Ce doivent être des mots simples (sans espaces), mais vous pouvez utiliser
+ un trait de soulignement ou un espace insécable (Unicode U+00A0). Notez que
+ les espaces insécables sont aussi renvoyés, donc préparez-vous à les retirer ! À
+ bien y réfléchir, restez sur des options d&#8217;un seul mot.</li>
+<li><em>Title$ :</em>  Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être une chaîne vide. Est ignoré
+ dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> :  L&#8217;option choisie sous forme de chaîne. Si plusieurs sont choisies, elles sont renvoyées séparées par un LF.</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Checkbox$(1, &quot;How good is RenkuBASIC?\nSelect one or more options&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_checkbox.png" alt="" />
+</figure>
+
+<p>Remarquez comment nous pouvons couper Msg$ sur 2 lignes en insérant un LF (\n).</p>
+
+<h2 id="hd_color">HD_Color$()</h2>
+
+<p>Affiche un sélecteur de couleur de RenkuOS.</p>
+
+<p><strong>Usage</strong> : <code>a$ = HD_Color$ (tab, Msg$, Title$)</code></p>
+
+<ul>
+<li><em>tab :</em> 1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em> Le message que vous voulez que la boîte affiche</li>
+<li><em>Title$ :</em> Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être vide. Est ignoré
+dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> : Le code de couleur choisi sous forme de chaîne RGB, en hexadécimal.</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Color$(0, &quot;Pick a colour&quot;,&quot;&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_color.png" alt="" />
+</figure>
+
+<h2 id="hd_info">HD_Info()</h2>
+
+<p>Affiche un message (un peu comme l'<code>alert</code> à un bouton de RenkuOS)</p>
+
+<p><strong>Usage</strong> : HD_Info(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab :</em> 		1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em> 	Le message que vous voulez que la boîte affiche</li>
+<li><em>Title$ :</em> 		Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être vide. Est ignoré
+dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> : Rien</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+HD_Info(1, &quot;This is a hdialog Info widget\nNote how we can split the\ntext with a linefeed&quot;,&quot;Info!&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_info.png" alt="" />
+</figure>
+
+<h2 id="hd_input">HD_Input$()</h2>
+
+<p>Affiche un widget de saisie de texte sur une ligne.</p>
+
+<p><strong>Usage</strong> :	a$ = HD_Input(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab :</em> 			1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em> 	Le message que vous voulez que la boîte affiche</li>
+<li><em>Title$ :</em> 		Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être vide. Est ignoré
+dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> : Le texte saisi sous forme de chaîne.</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Input$(1, &quot;Send us your honest opinion of RenkuBASIC&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_input.png" alt="" />
+</figure>
+
+<h2 id="hd_radiobox">HD_Radiobox$()</h2>
+
+<p>Affiche une boîte d&#8217;options avec des choix. Très proche de HD_Checkbox, mais permet de choisir UNE seule option.</p>
+
+<p><strong>Usage</strong> :	a$ = <code>HD_RadioBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab :</em>   1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em>  Le message que vous voulez que la boîte affiche</li>
+<li><em>Options$ :</em>  Une chaîne d&#8217;options parmi lesquelles vous devez en choisir UNE.
+ Ce doivent être des mots simples (sans espaces), mais vous pouvez utiliser
+ un trait de soulignement ou un espace insécable (Unicode U+00A0). Notez que
+ les espaces insécables sont aussi renvoyés, donc préparez-vous à les retirer ! À
+ bien y réfléchir, restez sur des options d&#8217;un seul mot.</li>
+<li><em>Title$ :</em>  Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être vide. Est ignoré
+ dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> :  L&#8217;option choisie sous forme de chaîne.</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Radiobox$(1, &quot;How good is RenkuBASIC? Select one option&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_radiobox.png" alt="" />
+</figure>
+
+<h2 id="hd_yesno">HD_YesNo()</h2>
+
+<p>Affiche une boîte avec une question et les options oui ou non.</p>
+
+<p><strong>Usage</strong> : 				a = HD_YesNo(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab :</em> 			1 pour afficher un onglet, 0 pour pas d&#8217;onglet (aspect modal, mais comportement non modal)</li>
+<li><em>Msg$ :</em> 	Le message que vous voulez que la boîte affiche</li>
+<li><em>Title$ :</em> 		Ce qui est affiché dans l&#8217;onglet, s&#8217;il y en a un. Peut être une chaîne vide. Est ignoré
+dans une boîte sans onglet.</li>
+</ul>
+
+<p><strong>Renvoie</strong> : 1 pour Oui, 0 pour Non</p>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_YesNo(1, &quot;Do you really, really like  RenkuBASIC?&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_yesno.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

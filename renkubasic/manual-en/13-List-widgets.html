@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="13.listwidgets">13. List widgets</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#13.listwidgets">13. List widgets</a>
+<ul>
+<li><a href="#listboxes">List boxes</a>
+<ul>
+<li><a href="#listbox">listbox</a></li>
+<li><a href="#listboxgetandlistboxget">listbox get and listbox get$</a></li>
+<li><a href="#listboxcountremoveclearandsort">listbox count, remove, clear and sort</a></li>
+<li><a href="#listboxselect">listbox select</a></li>
+</ul>
+</li>
+<li><a href="#dropboxes">Drop boxes</a>
+<ul>
+<li><a href="#dropbox">dropbox</a></li>
+<li><a href="#dropboxgetandget">dropbox get and get$</a></li>
+<li><a href="#dropboxselect">dropbox select</a></li>
+</ul>
+</li>
+<li><a href="#columnboxes">Column boxes</a>
+<ul>
+<li><a href="#columnbox">columnbox</a></li>
+<li><a href="#columnboxadd">columnbox add</a></li>
+<li><a href="#columnboxgetandget">columnbox get and get$</a></li>
+<li><a href="#columnboxcountandcountcolumn">columnbox count and count column</a></li>
+<li><a href="#columnboxremoveandremovecolumn">columnbox remove and remove column</a></li>
+<li><a href="#columnboxclearandselect">columnbox clear and select</a></li>
+<li><a href="#columnboxcolor">columnbox color</a></li>
+</ul>
+</li>
+<li><a href="#treeboxes">Tree boxes</a>
+<ul>
+<li><a href="#treebox">treebox</a></li>
+<li><a href="#treeboxremove">treebox remove</a></li>
+<li><a href="#treeboxgetcountselectandsort">treebox get$, count, select and sort</a></li>
+<li><a href="#treeboxexpandandcollapse">treebox expand and collapse</a></li>
+<li><a href="#treeboxclear">treebox clear</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>Four widgets show many entries: the listbox (plain text), the dropbox (a choice
+field), the columnbox (a table with optional icons) and the treebox (nested
+entries).</p>
+
+<h2 id="listboxes">List boxes</h2>
+
+<h3 id="listbox">listbox</h3>
+
+<p><code>listbox x1, y1 to x2, y2, id$, scrollbarType, view$</code> creates a list. Scrollbar
+type 0 is none, 1 vertical, 2 horizontal, 3 both. Positions count from 1.</p>
+
+<p>The list sends <code>id$:_Select:n</code> when an entry is selected and <code>id$:_Invoke:n</code>
+when it is double-clicked or confirmed with Return.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+listbox 10, 10 to 290, 200, &quot;List&quot;, 1, &quot;Main&quot;
+listbox add &quot;List&quot;, &quot;Apple&quot;
+listbox add &quot;List&quot;, &quot;Banana&quot;
+if (instr(message$, &quot;_Select&quot;)) print listbox get$ &quot;List&quot;, listbox get &quot;List&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.0.png" alt="listbox" />
+<figcaption>listbox</figcaption>
+</figure>
+
+<p><strong>listbox add</strong></p>
+
+<p><code>listbox add id$, item$</code> appends an item; <code>listbox add id$, position, item$</code>
+inserts it at a position.</p>
+
+<pre><code class="basic">listbox add &quot;List&quot;, &quot;Cherry&quot;
+listbox add &quot;List&quot;, 1, &quot;Apricot&quot;
+</code></pre>
+
+<h3 id="listboxgetandlistboxget">listbox get and listbox get$</h3>
+
+<p><code>listbox get id$</code> returns the number of the selected item, or 0. <code>listbox get$
+id$, position</code> returns the text of an item.</p>
+
+<pre><code class="basic">listbox select &quot;List&quot;, 2
+print listbox get$ &quot;List&quot;, 2
+</code></pre>
+
+<h3 id="listboxcountremoveclearandsort">listbox count, remove, clear and sort</h3>
+
+<p><code>listbox count id$</code> returns the number of items. <code>listbox remove id$, position</code>
+deletes one, <code>listbox clear id$</code> deletes all, and <code>listbox sort id$</code> sorts
+alphabetically (so <code>&quot;10&quot;</code> comes before <code>&quot;2&quot;</code>). Sorting removes the selection.</p>
+
+<pre><code class="basic">listbox sort &quot;List&quot;
+print listbox count &quot;List&quot;
+</code></pre>
+
+<h3 id="listboxselect">listbox select</h3>
+
+<p><code>listbox select id$, position</code> selects an item; 0 removes the selection. This
+also sends the selection message.</p>
+
+<pre><code class="basic">listbox select &quot;List&quot;, 1
+</code></pre>
+
+<h2 id="dropboxes">Drop boxes</h2>
+
+<h3 id="dropbox">dropbox</h3>
+
+<p><code>dropbox x1, y1 to x2, y2, id$, label$, view$</code> creates a menu field: a label and
+a button that opens a list of choices. Choosing an entry sends the entry&#8217;s text
+as a message.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 200, &quot;Main&quot;, &quot;Main&quot;
+dropbox 10, 10 to 190, 30, &quot;Category&quot;, &quot;Category:&quot;, &quot;Main&quot;
+dropbox add &quot;Category&quot;, &quot;Audio&quot;
+dropbox add &quot;Category&quot;, &quot;Video&quot;
+if (instr(message$, &quot;Category&quot;)) print dropbox get$ &quot;Category&quot;, dropbox get &quot;Category&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.1.png" alt="dropbox" />
+<figcaption>dropbox</figcaption>
+</figure>
+
+<p><strong>dropbox add, remove, clear and count</strong></p>
+
+<p><code>dropbox add id$, item$</code> appends an entry; <code>item$</code> of <code>&quot;--&quot;</code> adds a separator. <code>dropbox remove id``$, position</code> deletes an entry, <code>dropbox clear id$```
+deletes all and</code>dropbox count id$` returns their number. Positions count from **
+0**.</p>
+
+<pre><code class="basic">dropbox add &quot;Category&quot;, &quot;--&quot;
+dropbox add &quot;Category&quot;, &quot;Graphics&quot;
+print dropbox count &quot;Category&quot;
+</code></pre>
+
+<h3 id="dropboxgetandget">dropbox get and get$</h3>
+
+<p><code>dropbox get id$</code> returns the position of the selected entry, <code>dropbox get$ id$,
+position</code> its text. A selected entry is reported in messages by its text, not
+its number.</p>
+
+<pre><code class="basic">print dropbox get$ &quot;Category&quot;, 0
+</code></pre>
+
+<h3 id="dropboxselect">dropbox select</h3>
+
+<p><code>dropbox select id$, position</code> selects an entry. Positions count from 0.</p>
+
+<pre><code class="basic">dropbox select &quot;Category&quot;, 1
+</code></pre>
+
+<p>Note that removing the selected entry selects its neighbour, and no message is
+sent about that change.</p>
+
+<h2 id="columnboxes">Column boxes</h2>
+
+<p>A columnbox is a table: rows and numbered columns, with text, images or icons
+in the cells. Rows and columns cannot be sorted by the program; the user may
+sort by clicking a column title unless <code>&quot;no-sorting&quot;</code> was given.</p>
+
+<h3 id="columnbox">columnbox</h3>
+
+<p><code>columnbox x1, y1 to x2, y2, id$, hasHScrollbar, options$, view$</code> creates the
+table. A columnbox always has a vertical scrollbar. The options, which may be
+combined with commas, are <code>&quot;movable&quot;</code>, <code>&quot;resizable&quot;</code>, <code>&quot;popup&quot;</code>, <code>&quot;removable&quot;</code>, <code>&quot;no-sorting&quot;</code> and <code>&quot;no-border&quot;</code>. If columns may be removed, allow <code>&quot;popup&quot;</code> so
+that they can be brought back.</p>
+
+<p>Messages are <code>id$:_Select:row</code> and <code>id$:_Invoke:row</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 400, &quot;Main&quot;, &quot;Main&quot;
+columnbox 10, 10 to 290, 290, &quot;Table&quot;, true, &quot;movable, resizable&quot;, &quot;Main&quot;
+columnbox column &quot;Table&quot;, &quot;Name&quot;, 1, 140, 60, 120, &quot;align-left&quot;
+columnbox column &quot;Table&quot;, &quot;Age&quot;, 2, 100, 40, 80, &quot;align-right&quot;
+columnbox add &quot;Table&quot;, 1, 1, 16, &quot;Ada&quot;
+columnbox add &quot;Table&quot;, 2, 1, 16, &quot;36&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.2.png" alt="columnbox" />
+<figcaption>columnbox</figcaption>
+</figure>
+
+<p><strong>columnbox column</strong></p>
+
+<p><code>columnbox column id``$, name$``, number, maxWidth, minWidth, width, alignment$</code>
+adds a column. The alignment is <code>&quot;align-left&quot;</code>, <code>&quot;align-center&quot;</code> or <code>&quot;align-right&quot;</code>. Columns must exist before items are added.</p>
+
+<pre><code class="basic">columnbox column &quot;Table&quot;, &quot;City&quot;, 3, 160, 60, 140, &quot;align-left&quot;
+</code></pre>
+
+<h3 id="columnboxadd">columnbox add</h3>
+
+<p><code>columnbox add id$, column, row, height, item$</code> places an item in a cell,
+creating the row if needed; <code>height</code> is the row height in pixels (14 or 16 for
+text, 18 for small icons). An existing item is overwritten.</p>
+
+<p>An item may also be an icon:</p>
+
+<ul>
+<li><code>&quot;__Icon__=file$&quot;</code> shows an image file;</li>
+<li><code>&quot;__Path__=file$&quot;</code> shows the large Tracker icon of a file;</li>
+<li><code>&quot;__Mime__=signature$&quot;</code> shows the small icon of a MIME type.</li>
+</ul>
+
+<p>These identifiers are case sensitive.</p>
+
+<pre><code class="basic">columnbox add &quot;Table&quot;, 1, 2, 16, &quot;Grace&quot;
+columnbox add &quot;Table&quot;, 1, 3, 18, &quot;__Mime__=application/x-person&quot;
+</code></pre>
+
+<h3 id="columnboxgetandget">columnbox get and get$</h3>
+
+<p><code>columnbox get id$</code> returns the number of the selected row or 0. <code>columnbox get$
+id$, column, row</code> returns a cell&#8217;s text (the identifier and file for icons).</p>
+
+<pre><code class="basic">row = columnbox get &quot;Table&quot;
+print columnbox get$ &quot;Table&quot;, 1, row
+</code></pre>
+
+<h3 id="columnboxcountandcountcolumn">columnbox count and count column</h3>
+
+<p><code>columnbox count id$</code> returns the number of rows; <code>columnbox count column id$</code>
+the number of columns.</p>
+
+<pre><code class="basic">print columnbox count &quot;Table&quot;, columnbox count column &quot;Table&quot;
+</code></pre>
+
+<h3 id="columnboxremoveandremovecolumn">columnbox remove and remove column</h3>
+
+<p><code>columnbox remove id$, row</code> deletes a row; <code>columnbox remove column id$, number</code>
+deletes a column.</p>
+
+<pre><code class="basic">columnbox remove &quot;Table&quot;, 2
+</code></pre>
+
+<h3 id="columnboxclearandselect">columnbox clear and select</h3>
+
+<p><code>columnbox clear id$</code> removes all rows. <code>columnbox select id$, row</code> selects a
+row; 0 removes the selection.</p>
+
+<pre><code class="basic">columnbox select &quot;Table&quot;, 1
+</code></pre>
+
+<h3 id="columnboxcolor">columnbox color</h3>
+
+<p><code>columnbox color id$, part$, r, g, b</code> colours one part: <code>&quot;text&quot;</code>, <code>&quot;selection&quot;</code>, <code>&quot;selection-text&quot;</code>, <code>&quot;non-focus-selection&quot;</code>, <code>&quot;row-divider&quot;</code> or <code>&quot;background&quot;</code>.</p>
+
+<pre><code class="basic">columnbox color &quot;Table&quot;, &quot;selection&quot;, 200, 200, 255
+</code></pre>
+
+<h2 id="treeboxes">Tree boxes</h2>
+
+<h3 id="treebox">treebox</h3>
+
+<p><code>treebox x1, y1 to x2, y2, id$, scrollbarType, view$</code> creates a list that can
+show nested items.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 400, &quot;Main&quot;, &quot;Main&quot;
+treebox 10, 10 to 290, 290, &quot;Tree&quot;, 1, &quot;Main&quot;
+treebox add &quot;Tree&quot;, &quot;Fruit&quot;
+treebox add &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Apple&quot;, true
+</code></pre>
+
+<figure>
+<img src="../manual-images/13.3.png" alt="treebox" />
+<figcaption>treebox</figcaption>
+</figure>
+
+<p><strong>treebox add</strong></p>
+
+<p><code>treebox add id$, item$</code> adds a top-level item; <code>treebox add id``$, head$``,
+item``$, expanded</code> adds an item below `head$```, expanded or collapsed.</p>
+
+<pre><code class="basic">treebox add &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Banana&quot;, false
+</code></pre>
+
+<h3 id="treeboxremove">treebox remove</h3>
+
+<p><code>treebox remove id$, position</code> removes a top-level entry; `treebox remove id$,
+head``<span class="math">\(, item\)</span>``` removes a nested one.</p>
+
+<pre><code class="basic">treebox remove &quot;Tree&quot;, &quot;Fruit&quot;, &quot;Banana&quot;
+</code></pre>
+
+<h3 id="treeboxgetcountselectandsort">treebox get$, count, select and sort</h3>
+
+<p><code>treebox get$ id$, position</code> returns an entry; <code>treebox count id$</code> the number of
+entries; <code>treebox select id$, position</code> selects one; <code>treebox sort id$</code> sorts
+alphabetically.</p>
+
+<pre><code class="basic">treebox sort &quot;Tree&quot;
+print treebox get$ &quot;Tree&quot;, 1
+</code></pre>
+
+<h3 id="treeboxexpandandcollapse">treebox expand and collapse</h3>
+
+<p><code>treebox expand id$, head$</code> opens a branch, <code>treebox collapse id$, head$</code> closes
+it.</p>
+
+<pre><code class="basic">treebox collapse &quot;Tree&quot;, &quot;Fruit&quot;
+treebox expand &quot;Tree&quot;, &quot;Fruit&quot;
+</code></pre>
+
+<h3 id="treeboxclear">treebox clear</h3>
+
+<p><code>treebox clear id$</code> removes the whole tree.</p>
+
+<pre><code class="basic">treebox clear &quot;Tree&quot;
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="renkuos-unterprogramme">RenkuOS-Unterprogramme</h1>
+
+<p><strong>Nutzen Dienstprogramme, die mit einer Standardinstallation von RenkuOS
+geliefert werden.</strong></p>
+
+<p>Beachten Sie, dass das zwischen RenkuOS-Versionen variiert und Routinen zwischen
+<code>stdlib_renkuos</code> und <code>stdlib_repo</code> verschoben werden können, um dieser Bewegung
+zu folgen. Außerdem gibt es Überschneidungen zwischen dieser Bibliothek und
+<code>stdlib_core</code>. Diese Routinen sind eher GUI-bezogen und RenkuOS-spezifisch,
+während <code>stdlib_core</code> eher systembezogen ist. Die Lage bleibt fließend, und
+Routinen können in den frühen Phasen der Entwicklung von RenkuBASIC zwischen
+diesen Bibliotheken wandern.</p>
+
+<p>Für diese Bibliothek setzen Sie diese Befehle früh in Ihren Code:<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_renkuos</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#renkuos-unterprogramme">RenkuOS-Unterprogramme</a>
+<ul>
+<li><a href="#addattr">AddAttr()</a></li>
+<li><a href="#listattr">ListAttr$()</a></li>
+<li><a href="#rmattr">RmAttr()</a></li>
+<li><a href="#bepdf">BePDF</a>
+<ul>
+<li><a href="#openbepdfopenbepdfopenbepdf">OpenBePDF(), OPENBEPDF(), openbepdf()</a></li>
+<li><a href="#openbepdfwithfilea">OpenBePDFWithFile(a$)</a></li>
+</ul>
+</li>
+<li><a href="#depot">Depot</a>
+<ul>
+<li><a href="#installpackage">InstallPackage()</a></li>
+<li><a href="#openrenkuosdepot">OpenRenkuOSDepot()</a></li>
+<li><a href="#opensoftwareupdater">OpenSoftwareUpdater()</a></li>
+<li><a href="#updatepackages">UpdatePackages()</a></li>
+</ul>
+</li>
+<li><a href="#desklink">Desklink</a>
+<ul>
+<li><a href="#desklinkadd">DesklinkAdd()</a></li>
+<li><a href="#desklinkremove">DesklinkRemove()</a></li>
+</ul>
+</li>
+<li><a href="#expander">Expander</a>
+<ul>
+<li><a href="#openexpander">OpenExpander()</a></li>
+<li><a href="#openexpanderwithfilea">OpenExpanderWithFile(a$)</a></li>
+</ul>
+</li>
+<li><a href="#icon-o-matic">Icon-O-Matic</a>
+<ul>
+<li><a href="#openiconomatic">OpenIconOMatic()</a></li>
+<li><a href="#openiconomaticwithfilea">OpenIconOMaticWithFile(a$)</a></li>
+</ul>
+</li>
+<li><a href="#nano">Nano</a>
+<ul>
+<li><a href="#opennano">OpenNano()</a></li>
+<li><a href="#opennanonewterm">OpenNanoNewTerm()</a></li>
+<li><a href="#opennanowithfilea">OpenNanoWithFile(a$)</a></li>
+<li><a href="#opennanonewtermwithfilea">OpenNanoNewTermWithFile(a$)</a></li>
+</ul>
+</li>
+<li><a href="#notify">Notify()</a></li>
+<li><a href="#pe">Pe</a>
+<ul>
+<li><a href="#openpe">OpenPe()</a></li>
+<li><a href="#openpewithfilea">OpenPeWithFile(a$)</a></li>
+</ul>
+</li>
+<li><a href="#playaudio">PlayAudio</a>
+<ul>
+<li><a href="#playaudio">PlayAudio()</a></li>
+<li><a href="#playaudioand">PlayAudioAnd()</a></li>
+</ul>
+</li>
+<li><a href="#screenblanker">ScreenBlanker()</a></li>
+<li><a href="#screenshot">Screenshot</a>
+<ul>
+<li><a href="#screenshottoclipboard">ScreenshotToClipboard()</a></li>
+<li><a href="#screenshottodisk">ScreenshotToDisk()</a></li>
+</ul>
+</li>
+<li><a href="#setvolume">SetVolume()</a></li>
+<li><a href="#stylededit">StyledEdit</a>
+<ul>
+<li><a href="#openstylededit">OpenStyledEdit()</a></li>
+<li><a href="#openstylededitwithfilef">OpenStyledEditWithFile(f$)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<p>DOCU ## Attribute</p>
+
+<h3 id="addattr">AddAttr()</h3>
+
+<p>Fügt einer Datei ein erweitertes Attribut hinzu.</p>
+
+<p>Funktioniert nur für Zeichenkettenattribute: Wenn Sie eine andere Art von
+Attribut hinzufügen wollen, müssen Sie aus diesem ein eigenes Unterprogramm
+ableiten.</p>
+
+<p><strong>Verwendung</strong>: <code>AddAttr (attr$,value$, file$)</code></p>
+
+<h3 id="listattr">ListAttr$()</h3>
+
+<p>Holt alle Attribute einer Datei in einer einzigen durch LF getrennten
+Zeichenkette</p>
+
+<p><strong>Verwendung</strong>: <code>ListAttr$(File$)</code></p>
+
+<h3 id="rmattr">RmAttr()</h3>
+
+<p>Entfernt ein erweitertes Attribut aus einer Datei</p>
+
+<p>Funktioniert nur für Zeichenkettenattribute: Wenn Sie eine andere Art von
+Attribut entfernen wollen, müssen Sie aus diesem ein eigenes Unterprogramm
+ableiten.</p>
+
+<p><strong>Verwendung</strong>: <code>RmAttr (attr$, file$)</code></p>
+
+<h2 id="bepdf">BePDF</h2>
+
+<h3 id="openbepdfopenbepdfopenbepdf">OpenBePDF(), OPENBEPDF(), openbepdf()</h3>
+
+<p>Öffnet den BePDF-Dokumentbetrachter.</p>
+
+<h3 id="openbepdfwithfilea">OpenBePDFWithFile(a$)</h3>
+
+<p>Öffnet den BePDF-Dokumentbetrachter mit einer geladenen Datei.</p>
+
+<h2 id="depot">Depot</h2>
+
+<p>Zugriff auf das Paketsystem von RenkuOS, sowohl die grafische Anwendung als auch
+das Kommandozeilenprogramm</p>
+
+<h3 id="installpackage">InstallPackage()</h3>
+
+<p>Installiert ein bestimmtes Paket mit allen seinen Abhängigkeiten</p>
+
+<p><strong>Verwendung</strong>: <code>InstallPackage(pkgname$)</code></p>
+
+<h3 id="openrenkuosdepot">OpenRenkuOSDepot()</h3>
+
+<p>Öffnet die grafische Anwendung RenkuOSDepot</p>
+
+<p><strong>Verwendung</strong>: <code>OpenRenkuOSDepot()</code></p>
+
+<h3 id="opensoftwareupdater">OpenSoftwareUpdater()</h3>
+
+<p>Öffnet die grafische Anwendung SoftwareUpdater</p>
+
+<p><strong>Verwendung</strong>: <code>OpenSoftwareUpdater()</code></p>
+
+<h3 id="updatepackages">UpdatePackages()</h3>
+
+<p>Aktualisiert das ganze System ohne Grafik.</p>
+
+<p><strong>Verwendung</strong>: UpdatePackages()</p>
+
+<h2 id="desklink">Desklink</h2>
+
+<h3 id="desklinkadd">DesklinkAdd()</h3>
+
+<p>Fügt vorübergehend einen Link zu einem Programm oder einer Datei in die
+Deskbar-Leiste ein.</p>
+
+<p>Der Link bleibt in der Deskbar-Leiste, bis Sie den Computer neu starten oder ihn
+mit <code>DesklinkRemove()</code> entfernen.</p>
+
+<p><strong>Verwendung</strong>: <code>DesklinkAdd(filename$&quot;)</code></p>
+
+<ul>
+<li><code>filename$</code>: Der vollständige Pfad zur Datei oder zum Programm, das Sie in die Deskbar legen wollen</li>
+</ul>
+
+<p><strong>Beispiel</strong>: <code>DesklinkAdd (&quot;/boot/home/Nextcloud/RenkuBASIC/documentation/packages/RenkuBASIC/TODO&quot;)</code></p>
+
+<h3 id="desklinkremove">DesklinkRemove()</h3>
+
+<p>Entfernt einen Eintrag aus der Deskbar-Leiste.</p>
+
+<p><strong>Verwendung</strong>: DesklinkRemove(text$)</p>
+
+<p>Das entfernt den Eintrag der Deskbar-Leiste, dessen Name <code>text$</code> entspricht.
+Geben Sie hier nicht den vollständigen Pfad an.</p>
+
+<p>Wenn Sie das Beispiel oben verwenden,<br />
+<code>DesklinkAdd (&quot;/boot/home/Nextcloud/RenkuBASIC/documentation/packages/RenkuBASIC/TODO&quot;)</code><br />
+dann können Sie diesen Eintrag mit<br />
+<code>DesklinkRemove(&quot;TODO&quot;)</code> entfernen.</p>
+
+<p>Führen Sie <code>desklink --list</code> im Terminal aus, um die aktuelle Liste der Einträge
+zu sehen.</p>
+
+<h2 id="expander">Expander</h2>
+
+<h3 id="openexpander">OpenExpander()</h3>
+
+<p>Öffnet das Entpackprogramm Expander.</p>
+
+<h3 id="openexpanderwithfilea">OpenExpanderWithFile(a$)</h3>
+
+<p>Öffnet das Entpackprogramm Expander mit einer geladenen Datei.</p>
+
+<h2 id="icon-o-matic">Icon-O-Matic</h2>
+
+<h3 id="openiconomatic">OpenIconOMatic()</h3>
+
+<p>Öffnet das Vektorzeichenprogramm Icon-O-matic.</p>
+
+<h3 id="openiconomaticwithfilea">OpenIconOMaticWithFile(a$)</h3>
+
+<p>Öffnet das Vektorzeichenprogramm Icon-O-matic mit einer geladenen Datei.</p>
+
+<h2 id="nano">Nano</h2>
+
+<h3 id="opennano">OpenNano()</h3>
+
+<p>Öffnet den Texteditor nano in diesem Terminal.</p>
+
+<h3 id="opennanonewterm">OpenNanoNewTerm()</h3>
+
+<p>Öffnet den Texteditor nano in einem neuen Terminal.</p>
+
+<h3 id="opennanowithfilea">OpenNanoWithFile(a$)</h3>
+
+<p>Öffnet den Texteditor nano in diesem Terminal mit einer geladenen Datei.</p>
+
+<h3 id="opennanonewtermwithfilea">OpenNanoNewTermWithFile(a$)</h3>
+
+<p>Öffnet den Texteditor nano in einem neuen Terminal mit einer geladenen Datei.</p>
+
+<h2 id="notify">Notify()</h2>
+
+<p>Sendet eine Benachrichtigung über den Benachrichtigungsserver von RenkuOS.</p>
+
+<p><strong>Verwendung:</strong> <code>Notify(text$)</code></p>
+
+<ul>
+<li><code>text$</code>: Der Inhalt der Benachrichtigung.</li>
+</ul>
+
+<p>Benachrichtigungen verschwinden nach zehn Sekunden oder beim Anklicken.</p>
+
+<h2 id="pe">Pe</h2>
+
+<h3 id="openpe">OpenPe()</h3>
+
+<p>Öffnet den Texteditor Pe.</p>
+
+<h3 id="openpewithfilea">OpenPeWithFile(a$)</h3>
+
+<p>Öffnet den Texteditor Pe mit einer geladenen Datei.</p>
+
+<h2 id="playaudio">PlayAudio</h2>
+
+<h3 id="playaudio">PlayAudio()</h3>
+
+<p>Spielt jede Audiodatei ab, die MediaPlayer verarbeiten kann</p>
+
+<p>Blockiert Ihr Programm bis zum Ende.</p>
+
+<p><strong>Verwendung</strong>: PlayAudio (File$)</p>
+
+<h3 id="playaudioand">PlayAudioAnd()</h3>
+
+<p>Spielt jede Audiodatei ab, die MediaPlayer verarbeiten kann, aber in einem
+getrennten Prozess, damit der Rest Ihres Programms weiterläuft.</p>
+
+<p>Am besten geeignet für die kleinen Piepser und Bongs eines Programms.</p>
+
+<p><strong>Verwendung</strong>: PlayAudioAnd (File$)</p>
+
+<h2 id="screenblanker">ScreenBlanker()</h2>
+
+<p>Aktiviert sofort den aktuell gewählten Bildschirmschoner von RenkuOS. Das
+betrifft den ganzen Bildschirm, nicht nur das Terminal. Es kann eine Sekunde
+dauern, bis die Kontrolle zurückkehrt</p>
+
+<h2 id="screenshot">Screenshot</h2>
+
+<p>Routinen für Bildschirmfotos</p>
+
+<h3 id="screenshottoclipboard">ScreenshotToClipboard()</h3>
+
+<p>Macht ein Bildschirmfoto des aktuellen Fensters (einschließlich Rahmen, aber ohne
+Mauszeiger) und legt es im PNG-Format in die Zwischenablage.</p>
+
+<p>Warnung: Wenn Sie das Ergebnis in ein Grafikprogramm einfügen wollen, beachten
+Sie, dass native Lösungen wie ArtPaint das besser verarbeiten als fremde wie
+GIMP.</p>
+
+<p><strong>Verwendung</strong>: <code>ScreenshotToClipboard()</code></p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_renkuos: clear screen
+ScreenshotToClipboard()
+</code></pre>
+
+<h3 id="screenshottodisk">ScreenshotToDisk()</h3>
+
+<p>Macht ein Bildschirmfoto des aktuellen Fensters (einschließlich Rahmen, aber ohne
+Mauszeiger) und speichert es im PPM-Format auf der Platte.</p>
+
+<p><strong>Verwendung</strong>: ScreenshotToDisk(path_to_ppm_file$)</p>
+
+<p>Wenn kein Pfad angegeben wird, wird die Datei als
+<code>/boot/home/Desktop/RenkuBASIC_screenshot.ppm</code> gespeichert.</p>
+
+<p><strong>Warum PPM?</strong></p>
+
+<p>PPM ist heutzutage ein etwas obskures Format, hat aber den Vorteil, eine reine
+ASCII-Darstellung der Grafik zu sein. (Sie müssen vielleicht die Einstellungen in
+den DataTranslations-Einstellungen anpassen.) Ich verstecke PPM-Grafiken gern in
+DATA-Anweisungen, was mit keinem anderen Format geht.</p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_renkuos: clear screen
+ScreenshotToDisk(&quot;&quot;)
+</code></pre>
+
+<h2 id="setvolume">SetVolume()</h2>
+
+<p>Stellt die Systemlautstärke ein oder schaltet sie stumm</p>
+
+<p><strong>Verwendung</strong>: <code>SetVolume(vol$)</code></p>
+
+<p>vol$ kann eines von diesen sein</p>
+
+<ul>
+<li><code>m</code>: stumm</li>
+<li><code>u</code>: wieder laut</li>
+<li><code>t</code>: Stummschaltung umschalten</li>
+<li><code>i</code>: um 3 dB erhöhen</li>
+<li><code>d</code>: um 3 dB verringern</li>
+</ul>
+
+<p><strong>Beispiel:</strong> <code>SetVolume (&quot;m&quot;)</code></p>
+
+<h2 id="stylededit">StyledEdit</h2>
+
+<h3 id="openstylededit">OpenStyledEdit()</h3>
+
+<p>Öffnet den Texteditor StyledEdit.</p>
+
+<h3 id="openstylededitwithfilef">OpenStyledEditWithFile(f$)</h3>
+
+<p>Öffnet den Texteditor StyledEdit mit einer geladenen Datei.</p>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

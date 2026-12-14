@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="shanty-unterprogramme">Shanty-Unterprogramme</h1>
+
+<p><strong>Zeigen verschiedene grafische Widgets und holen Informationen vom Benutzer.</strong></p>
+
+<p>Diese Unterprogramme brauchen das Dienstprogramm <em>shanty</em>. Es ist nicht Teil der
+Standardinstallation von RenkuOS und muss mit dem Befehl
+<code>pkgman install shanty</code> installiert oder als Abhängigkeit im <code>.PackageInfo.</code>
+Ihrer Anwendung angegeben werden.
+Diese Routinen prüfen NICHT, ob <em>shanty</em> verfügbar ist.</p>
+
+<p>Für diese Bibliothek setzen Sie diese Befehle früh in Ihren Code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_shanty</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#shanty-unterprogramme">Shanty-Unterprogramme</a>
+<ul>
+<li><a href="#shantycalendar">ShantyCalendar$()</a></li>
+<li><a href="#shantycolor">ShantyColor$()</a></li>
+<li><a href="#shantyerror">ShantyError()</a></li>
+<li><a href="#shantyinfo">ShantyInfo()</a></li>
+<li><a href="#shantynotify">ShantyNotify()</a></li>
+<li><a href="#shantyopenfile">ShantyOpenFile$()</a></li>
+<li><a href="#shantyopenfolder">ShantyOpenFolder$()</a></li>
+<li><a href="#shantyquestion">ShantyQuestion()</a></li>
+<li><a href="#shantysavefile">ShantySaveFile$()</a></li>
+<li><a href="#shantysavefolder">ShantySaveFolder$()</a></li>
+<li><a href="#shantyscale10">ShantyScale10()</a></li>
+<li><a href="#shantyscale100">ShantyScale100()</a></li>
+<li><a href="#shantytextinfo">ShantyTextInfo()</a></li>
+<li><a href="#shantytextinfo">ShantyTextInfo$()</a></li>
+<li><a href="#shantytextinput">ShantyTextInput$()</a></li>
+<li><a href="#shantywarning">ShantyWarning()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="shantycalendar">ShantyCalendar$()</h2>
+
+<p>Wählt ein Datum in einem Kalender-Widget</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyCalendar$(Title$,Text$, year$, month$, day$)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text in der Titelleiste</li>
+<li><code>Text$</code>: Text im Widget</li>
+<li><code>year$</code>: Standardjahr, z. B. &#8220;1960&#8221;</li>
+<li><code>month$</code>: Standardmonat, z. B. &#8220;2&#8221; oder &#8220;02&#8221;</li>
+<li><code>day$</code>: Standardtag, z. B. &#8220;11&#8221;</li>
+</ul>
+
+<p>Alle können als leere Zeichenketten angegeben werden; dann werden eingebaute
+Standardwerte verwendet. Das Startdatum ist standardmäßig heute</p>
+
+<p>Gibt das gewählte Datum im amerikanischen Format MM/DD/YY zurück<br />
+<code>--date-format</code> scheint defekt zu sein</p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyCalendar$ (&quot;Date selector&quot;, &quot;Pick a date&quot;, &quot;1960&quot;, &quot;2&quot;, &quot;11&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_date.png" alt="" />
+</figure>
+
+<h2 id="shantycolor">ShantyColor$()</h2>
+
+<p>Zeigt einen Farbwähler</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyColor$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text in der Titelleiste (darf eine leere Zeichenkette sein)</li>
+</ul>
+
+<p>Gibt eine Hexadezimalzeichenkette mit dem gewählten Farbcode zurück</p>
+
+<p><strong>Beispiel</strong>: <code>Print ShantyColor$(&quot;Pick a colour&quot;)</code></p>
+
+<h2 id="shantyerror">ShantyError()</h2>
+
+<p>Erzeugt einen Dialog mit einem „Error“-Symbol und einer einzigen Schaltfläche</p>
+
+<p><strong>Verwendung</strong>: <code>ShantyError (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text im Dialog</li>
+</ul>
+
+<p><strong>Beispiel</strong>: <code>ShantyError (&quot;This is an example of a Shanty error box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_error.png" alt="" />
+</figure>
+
+<h2 id="shantyinfo">ShantyInfo()</h2>
+
+<p>Erzeugt einen Dialog mit einem „info“-Symbol und einer einzigen Schaltfläche</p>
+
+<p><strong>Verwendung</strong>: <code>ShantyInfo (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text im Dialog</li>
+</ul>
+
+<p><strong>Beispiel</strong>: <code>ShantyInfo (&quot;This is an example of a Shanty info box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_info.png" alt="" />
+</figure>
+
+<h2 id="shantynotify">ShantyNotify()</h2>
+
+<p>Zeigt eine Benachrichtigung in der linken unteren Ecke</p>
+
+<p><strong>BENUTZEN SIE DIES ERST, WENN SHANTY REPARIERT IST</strong></p>
+
+<p>Nebenbei: In Boxer funktioniert es einwandfrei</p>
+
+<p><strong>Verwendung</strong>: <code>ShantyNotify(Title$, Text$)</code></p>
+
+<p>DOCU - <code>Title$</code>: Text in der Titelleiste
+DOCU - <code>Text$</code>: Text im Widget</p>
+
+<h2 id="shantyopenfile">ShantyOpenFile$()</h2>
+
+<p>Öffnet das Dateifenster von Shanty im Modus Datei öffnen. Nur ein Eintrag kann
+gewählt werden.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyOpenFile$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code> - Der Text im Titeltab.</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Der Name der gewählten Datei als Zeichenkette</p>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+FTitle$ = &quot;Pick a file&quot;
+print ShantyOpenFile$(FTitle$)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_openfile.png" alt="" />
+</figure>
+
+<h2 id="shantyopenfolder">ShantyOpenFolder$()</h2>
+
+<p>Öffnet das Dateifenster von Shanty im Modus Verzeichnis öffnen. Nur ein Eintrag
+kann gewählt werden.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyOpenFolder$(Title$)</code></p>
+
+<ul>
+<li><code>Title$</code> - Der Text im Titeltab.</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Der Name des gewählten Verzeichnisses als Zeichenkette</p>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+DTitle$ = &quot;Pick a folder&quot;
+print ShantyOpenFolder$(DTitle$)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_openfolder.png" alt="" />
+</figure>
+
+<h2 id="shantyquestion">ShantyQuestion()</h2>
+
+<p>Zeigt einen Meldungsdialog mit zwei Schaltflächen</p>
+
+<p><strong>Verwendung</strong>: <code>a= ShantyQuestion(text$, yes$, no$)</code></p>
+
+<ul>
+<li><code>text$</code>: Der anzuzeigende Text</li>
+<li><code>yes$</code>: Der Text auf der Yes/OK-Schaltfläche (Standard: Yes)</li>
+<li><code>no$</code>: Der Text auf der No/Cancel-Schaltfläche (Standard: No)</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: 1 für Ja, 0 für Nein</p>
+
+<p><strong>Beispiel:</strong></p>
+
+<pre><code>import stdlib_shanty: clear screen
+print ShantyQuestion(&quot;Is this a question?&quot;, &quot;Yes&quot;, &quot;No&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_question.png" alt="" />
+</figure>
+
+<h2 id="shantysavefile">ShantySaveFile$()</h2>
+
+<p>Öffnet das Dateifenster von Shanty im Modus Datei speichern. Nur ein Eintrag kann
+gewählt werden.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantySaveFile$(Title$, DefName$)</code></p>
+
+<ul>
+<li><code>Title$</code> - Der Text im Titeltab.</li>
+<li><code>DefName$</code> - Vorgegebener Dateiname, der eingetragen wird.</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Der Name der gewählten Datei als Zeichenkette</p>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+FTitle$ = &quot;Save a file&quot;
+print ShantySaveFile$(FTitle$, &quot;test.txt&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_savefile.png" alt="" />
+</figure>
+
+<h2 id="shantysavefolder">ShantySaveFolder$()</h2>
+
+<p>Öffnet das Dateifenster von Shanty im Modus Verzeichnis speichern. Nur ein
+Eintrag kann gewählt werden.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantySaveFolder$(Title$, DefName$)</code></p>
+
+<ul>
+<li><code>Title$</code> - Der Text im Titeltab.</li>
+<li><code>DefName$</code> - Vorgegebener Dateiname, der eingetragen wird.</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Der Name des gewählten Verzeichnisses als Zeichenkette</p>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_shanty:clear screen
+DTitle$ = &quot;Create a folder&quot;
+print ShantySaveFolder$(DTitle$, &quot;testing&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_savefolder.png" alt="" />
+</figure>
+
+<h2 id="shantyscale10">ShantyScale10()</h2>
+
+<p>Zeigt ein Widget mit einer Schiebeskala von 0 bis 10</p>
+
+<p><strong>Verwendung</strong>: a= ShantyScale10(text$)</p>
+
+<ul>
+<li><code>text$</code>: Der Text im Widget (Standard: Adjust the scale value)</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Der gewählte Wert als Zahlenvariable</p>
+
+<p>Hinweis: Cancel drücken ergibt 0</p>
+
+<h2 id="shantyscale100">ShantyScale100()</h2>
+
+<p>Zeigt ein Widget mit einer Schiebeskala von 0 bis 100</p>
+
+<p><strong>Verwendung</strong>: a= ShantyScale100(text$)</p>
+
+<p><strong>Ergebnis</strong>: Der gewählte Wert als Zahlenvariable</p>
+
+<ul>
+<li><code>text$</code>: Der Text im Widget (Standard: Adjust the scale value)</li>
+</ul>
+
+<p>Hinweis: Cancel drücken ergibt 0</p>
+
+<h2 id="shantytextinfo">ShantyTextInfo()</h2>
+
+<p>Zeigt eine Textdatei. Nicht bearbeitbar, gedacht für Hilfedateien und Ähnliches</p>
+
+<p><strong>Verwendung</strong>: <code>ShantyTextInfo(FileName$, Title$)</code></p>
+
+<ul>
+<li><code>FileName$</code>: Die Datei, die gezeigt wird</li>
+<li><code>Title$</code>: Der Text in der Titelleiste</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty
+ShantyTextInfo (&quot;stdlib_shanty.yab&quot;, &quot;An Example&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinfo.png" alt="" />
+</figure>
+
+<h2 id="shantytextinfo">ShantyTextInfo$()</h2>
+
+<p>Zeigt eine Textdatei. Wie ShantyTextInfo(), aber bearbeitbar.</p>
+
+<p><strong>Ergebnis</strong>: der bearbeitete Text als Zeichenkette.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyTextInfo(FileName$, Title$)</code></p>
+
+<ul>
+<li><code>FileName$</code>: Die Datei, die bearbeitet wird</li>
+<li><code>Title$</code>: Der Text in der Titelleiste</li>
+</ul>
+
+<h2 id="shantytextinput">ShantyTextInput$()</h2>
+
+<p>Zeigt ein Widget, in dem der Benutzer eine Zeile Text eingeben kann</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = ShantyTextInput$(Title$, Text$, DefaultText$, hide)</code></p>
+
+<ul>
+<li><code>Title$</code>: Text in der Titelleiste</li>
+<li><code>Text$</code>: Text im Widget</li>
+<li><code>DefaultText$</code>: Text, der am Anfang im Eingabefeld steht</li>
+<li><code>Hide</code>: 1 zum Verstecken der Eingabe, sonst 0</li>
+</ul>
+
+<p>Alle können als leere Zeichenketten angegeben werden; dann werden eingebaute
+Standardwerte verwendet.</p>
+
+<p><strong>Beispiel 1</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyTextInput$(&quot;Text Input Widget&quot;, &quot;This is a test of the shanty text input box&quot;, &quot;some text&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinput1.png" alt="" />
+</figure>
+
+<p><strong>Beispiel 2</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_shanty: clear screen
+print ShantyTextInput$(&quot;Text Input Widget&quot;, &quot;Enter a password&quot;, &quot;&quot;, 1)
+</code></pre>
+
+<figure>
+<img src="imgs/shanty_textinput2.png" alt="" />
+</figure>
+
+<h2 id="shantywarning">ShantyWarning()</h2>
+
+<p>Erzeugt einen Dialog mit einem „Warning“-Symbol und einer einzigen Schaltfläche</p>
+
+<p><strong>Verwendung</strong>: <code>ShantyWarning (Text$)</code></p>
+
+<ul>
+<li>Text$:	Text im Dialog</li>
+</ul>
+
+<p><strong>Beispiel</strong>: <code>ShantyWarning (&quot;This is an example of a Shanty warning box\nNote how we can break it up with a LF&quot;)</code></p>
+
+<figure>
+<img src="imgs/shanty_warning.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

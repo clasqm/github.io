@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="16.divers">16. Divers</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#16.divers">16. Divers</a>
+<ul>
+<li><a href="#caracteres-speciaux">Caractères spéciaux</a></li>
+<li><a href="#séparateursetcommentaires">Séparateurs et commentaires</a></li>
+<li><a href="#générerducodependantqueleprogrammetourne">Générer du code pendant que le programme tourne</a>
+<ul>
+<li><a href="#compile">compile</a></li>
+<li><a href="#executeetexecute">execute et execute$</a></li>
+</ul>
+</li>
+<li><a href="#mots-reserves">Mots réservés</a></li>
+<li><a href="#bricoles">Bricoles</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="caracteres-speciaux">Caractères spéciaux</h2>
+
+<p>Dans un littéral de chaîne, une barre oblique inverse introduit un caractère
+spécial. Ces séquences sont remplacées quand le programme est lu, donc
+<code>len(&quot;\n&quot;)</code> vaut 1.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Séquence</th>
+	<th>Caractère        </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\n</code> </td>
+	<td>saut de ligne        </td>
+</tr>
+<tr>
+	<td><code>\t</code> </td>
+	<td>tabulation         </td>
+</tr>
+<tr>
+	<td><code>\v</code> </td>
+	<td>tabulation verticale       </td>
+</tr>
+<tr>
+	<td><code>\b</code> </td>
+	<td>retour arrière        </td>
+</tr>
+<tr>
+	<td><code>\r</code> </td>
+	<td>retour chariot      </td>
+</tr>
+<tr>
+	<td><code>\f</code> </td>
+	<td>saut de page         </td>
+</tr>
+<tr>
+	<td><code>\a</code> </td>
+	<td>cloche         </td>
+</tr>
+<tr>
+	<td><code>\\</code> </td>
+	<td>barre oblique inverse        </td>
+</tr>
+<tr>
+	<td><code>\'</code> </td>
+	<td>apostrophe       </td>
+</tr>
+<tr>
+	<td><code>\&quot;</code> </td>
+	<td>guillemet       </td>
+</tr>
+<tr>
+	<td><code>\xHEX</code></td>
+	<td>le caractère de code hexadécimal HEX</td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print &quot;two\nlines&quot;
+print &quot;a\ttab&quot;
+print &quot;\x41 is A&quot;
+</code></pre>
+
+<p>Comme <code>\` est un caractère d'échappement, une barre oblique inverse dans un
+chemin doit être doublée. Les chemins de RenkuOS utilisent</code>/`, donc cela compte
+surtout pour du texte qui n&#8217;est pas un chemin.</p>
+
+<p>La saisie lue avec <code>input</code> ou <code>line input</code> n&#8217;est pas touchée par les séquences
+d&#8217;échappement : seules les chaînes littérales le sont.</p>
+
+<figure>
+<img src="../manual-images/16.0.png" alt="échappements" />
+<figcaption>échappements</figcaption>
+</figure>
+
+<h2 id="séparateursetcommentaires">Séparateurs et commentaires</h2>
+
+<p><code>:</code> sépare des instructions sur une ligne :</p>
+
+<pre><code class="basic">a = 1 : b = 2 : print a + b
+</code></pre>
+
+<p>Il existe quatre styles de commentaire : <code>rem</code> et <code>//</code> n&#8217;importe où sur une
+ligne, et <code>\#</code> et <code>'</code> seulement comme tout premier caractère d&#8217;une ligne. Un <code>\#</code>
+ailleurs est un numéro de fichier ou une erreur de syntaxe, et un <code>'</code> ailleurs
+rend la ligne une erreur de syntaxe.</p>
+
+<pre><code class="basic"># a whole-line comment
+' and a second one
+rem another one
+print &quot;code&quot; // and a trailing comment
+</code></pre>
+
+<p><code>doc</code> (écrit aussi <code>docu</code> ou <code>documentation</code>) est un commentaire que le
+compilateur recueille à part, pour que la documentation puisse vivre dans le
+programme ; voir le
+<a href="08-Interactions_avec_le_systeme.html#documentation-incluse">chapitre 8</a>.</p>
+
+<h2 id="générerducodependantqueleprogrammetourne">Générer du code pendant que le programme tourne</h2>
+
+<p>RenkuBASIC peut compiler et exécuter du code qui n&#8217;était pas dans le fichier, ce
+qui est utile quand le code vient de l&#8217;utilisateur.</p>
+
+<h3 id="compile">compile</h3>
+
+<p><code>compile(code$)</code> compile un morceau de code et le rend partie du programme en
+cours. Les sous-programmes compilés restent pour toute la vie du programme ; il
+n&#8217;y a aucun moyen de les retirer.</p>
+
+<pre><code class="basic">compile(&quot;sub double(n):return n*2:end sub&quot;)
+print double(21)
+</code></pre>
+
+<h3 id="executeetexecute">execute et execute$</h3>
+
+<p><code>execute(name$, args...)</code> appelle un sous-programme numérique dont le nom est
+dans une chaîne ; <code>execute$()</code> fait la même chose pour un sous-programme de
+chaîne. C&#8217;est la seule façon d&#8217;appeler un sous-programme dont le nom n&#8217;était pas
+connu quand le programme a été écrit, par exemple un sous-programme tout juste
+créé avec <code>compile()</code>.</p>
+
+<pre><code class="basic">compile(&quot;sub addit(a,b):return a+b:end sub&quot;)
+print execute(&quot;addit&quot;, 2, 3)
+print execute$(&quot;greet$&quot;, &quot;Renku&quot;)
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>Presque toujours, vous devriez simplement écrire le nom du sous-programme ;
+utilisez <code>execute</code> quand le nom est une donnée.</p>
+
+<h2 id="mots-reserves">Mots réservés</h2>
+
+<p>Chaque nom de commande et de fonction est un mot-clé et ne peut pas servir de nom
+de variable. La liste complète est dans l'<a href="Annexe-A.html">Annexe A</a> ; les noms
+sur lesquels on trébuche le plus facilement sont <code>to</code>, <code>at</code>, <code>color</code>, <code>count</code>,
+<code>text</code>, <code>line</code>, <code>set</code>, <code>get</code>, <code>send</code>, <code>save</code>, <code>new</code>, <code>add</code>, <code>remove</code>, <code>sort</code>,
+<code>select</code>, <code>expand</code>, <code>collapse</code> et <code>scale</code>, qui ressemblent à des mots ordinaires
+jusqu&#8217;à ce que le compilateur les refuse comme variables.</p>
+
+<p>Les noms de fonction finissant par <code>$</code> sont distincts des noms numériques : <code>get</code>
+et <code>get$</code> sont deux fonctions différentes, et une variable peut s&#8217;appeler
+<code>getter$</code> parce que ce n&#8217;est pas un mot-clé.</p>
+
+<p>Certains identificateurs qui ressemblent à des variables sont aussi réservés :
+<code>argument</code>, <code>debug</code>, <code>fatal</code>, <code>infolevel</code>, <code>library</code>, <code>main</code>, <code>note</code>, <code>os</code>,
+<code>screen</code>, <code>screenheight</code>, <code>screenwidth</code>, <code>version</code>, <code>warning</code>, plus les noms de
+touches renvoyés par <code>inkey$</code> et <code>keyboard message$()</code> comme <code>up</code>, <code>down</code>, <code>left</code>,
+<code>right</code>, <code>home</code>, <code>end</code>, <code>ins</code>, <code>del</code>, <code>esc</code>, <code>enter</code>, <code>backspace</code>, <code>tab</code>,
+<code>scrnup</code>, <code>scrndown</code> et de <code>f1</code> à <code>f24</code>.</p>
+
+<h2 id="bricoles">Bricoles</h2>
+
+<ul>
+<li><code>to</code> est à la fois la borne supérieure des boucles <code>for</code> et le séparateur entre
+deux points dans les commandes de dessin :
+<code>draw line 10,10 to 100,100, &quot;Main&quot;</code>.</li>
+<li><code>;</code> à la fin de <code>print</code> supprime le saut de ligne ; <code>,</code> passe à la tabulation
+suivante.</li>
+<li><code>\--</code> comme seul argument d&#8217;une entrée de menu ou de menu contextuel est une
+ligne de séparation.</li>
+<li>Un programme peut commencer par une ligne shebang,
+<code>\#!/boot/system/bin/renkubasic</code>, pour être exécuté directement depuis un
+Terminal ; le <code>\#</code> doit être le premier caractère.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

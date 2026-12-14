@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="6.gestiondesfichiers">6. Gestion des fichiers</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#6.gestiondesfichiers">6. Gestion des fichiers</a>
+<ul>
+<li><a href="#open">open</a></li>
+<li><a href="#lire:inputetlineinput">Lire : input # et line input</a></li>
+<li><a href="#eof">eof()</a></li>
+<li><a href="#seekettell">seek et tell</a></li>
+<li><a href="#lireetécriredesoctetsisolés">Lire et écrire des octets isolés</a></li>
+<li><a href="#lesfichiersetlerestedumanuel">Les fichiers et le reste du manuel</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>RenkuBASIC lit et écrit du texte par des fichiers numérotés. <code>open</code> vous donne un
+numéro, <code>print #</code> et <code>input #</code> l&#8217;utilisent, et <code>close</code> le rend.</p>
+
+<p>Comparée à certains autres dialectes, la gestion des fichiers de RenkuBASIC est
+facile à apprendre. Croyez-nous, BaCon est bien plus difficile !</p>
+
+<p>Vous pouvez avoir au maximum 124 fichiers ouverts en même temps. S&#8217;il vous
+plaît, ne le faites pas.</p>
+
+<h2 id="open">open</h2>
+
+<p>La forme la plus simple ouvre un fichier en lecture :</p>
+
+<pre><code class="basic">open 1, &quot;notes.txt&quot;
+line input #1 a$
+print a$
+close 1
+</code></pre>
+
+<p>Le numéro de fichier peut s&#8217;écrire avec un dièse, et le mode peut se donner comme
+chaîne ou comme clause <code>for ... as</code> :</p>
+
+<pre><code class="basic">open &quot;log.txt&quot; for writing as #2
+print #2 &quot;a line&quot;
+close #2
+</code></pre>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Mode    </th>
+	<th>Signification                 </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;r&quot;</code> ou <code>for reading</code></td>
+	<td>lecture seule ; le fichier doit exister (par défaut)       </td>
+</tr>
+<tr>
+	<td><code>&quot;r+&quot;</code>    </td>
+	<td>lecture et écriture ; créé s&#8217;il manque, mais <code>print #</code> ne fonctionne pas, seulement <code>poke</code></td>
+</tr>
+<tr>
+	<td><code>&quot;w&quot;</code> ou <code>for writing</code></td>
+	<td>écriture seule ; créé, et un fichier existant est vidé     </td>
+</tr>
+<tr>
+	<td><code>&quot;a&quot;</code> ou <code>for appending</code></td>
+	<td>ajout à la fin ; créé s&#8217;il manque            </td>
+</tr>
+<tr>
+	<td>avec <code>b</code>, par exemple <code>&quot;rb&quot;</code></td>
+	<td>mode binaire au lieu du mode texte          </td>
+</tr>
+</tbody>
+</table>
+
+<p><code>open</code> peut aussi s&#8217;utiliser comme fonction. Elle renvoie alors le numéro de
+fichier, ou 0 si le fichier n&#8217;a pas pu être ouvert, donc elle marche dans une
+condition. <code>peek$(&quot;error&quot;)</code> vous dit ce qui a échoué, et les codes sont listés au
+<a href="08-Interactions_avec_le_systeme.html#erreurs-de-open-et-de-seek">chapitre 8</a> :</p>
+
+<pre><code class="basic">f = open(&quot;missing.txt&quot;, &quot;r&quot;)
+if (f = 0) print &quot;could not open: &quot;, peek$(&quot;error&quot;)
+</code></pre>
+
+<p>Si vous omettez le numéro, <code>open()</code> en choisit un et le renvoie :</p>
+
+<pre><code class="basic">f = open(&quot;notes.txt&quot;)
+print eof(f)
+close f
+</code></pre>
+
+<p>Cependant, si vous laissez <code>open()</code> choisir le numéro, elle ne cherche que de 1
+à 123, donc le choix automatique s&#8217;arrête au canal 123 ; le canal 124 n&#8217;est
+atteignable qu&#8217;en le nommant explicitement.</p>
+
+<p><strong>close</strong></p>
+
+<p><code>close n</code> ferme un fichier ; <code>close -2</code> ferme tous les fichiers ouverts. Fermer
+libère le numéro pour le réutiliser et vide la sortie en attente.</p>
+
+<pre><code class="basic">open &quot;data.txt&quot; for writing as 1
+print #1 &quot;one&quot;
+close -2
+</code></pre>
+
+<p>Fermer les canaux inutiles dès que possible est l&#8217;une des capacités les plus
+importantes à apprendre en RenkuBASIC.</p>
+
+<p><strong>Écrire : print</strong></p>
+
+<p><code>print #n</code> écrit dans un fichier exactement comme <code>print</code> écrit à l&#8217;écran : une
+virgule sépare les éléments par une tabulation, un point-virgule final supprime
+le saut de ligne, et <code>using</code> met les nombres en forme. Voir le
+<a href="07-Affichage_sur_la_console.html#print">chapitre 7</a>.</p>
+
+<pre><code class="basic">open &quot;table.txt&quot; for writing as 1
+for i = 1 to 3
+    print #1 i, i * i
+next i
+close 1
+</code></pre>
+
+<h2 id="lire:inputetlineinput">Lire : input # et line input</h2>
+
+<p><code>line input #n</code> lit une ligne complète, espaces compris, sans le saut de ligne
+final. <code>input #n</code> lit un élément à la fois et s&#8217;arrête à l&#8217;espace blanc, donc
+trois variables prennent trois mots de la ligne.</p>
+
+<pre><code class="basic">open &quot;table.txt&quot;
+line input #1 a$
+print a$
+close 1
+open &quot;words.txt&quot; for writing as 1
+print #1 &quot;alpha beta&quot;
+close 1
+open 1, &quot;words.txt&quot;
+input #1 first$, second$
+print second$, first$
+close 1
+</code></pre>
+
+<h2 id="eof">eof()</h2>
+
+<p><code>eof(n)</code> renvoie 1 quand il ne reste rien à lire, 0 sinon. Faites une boucle avec
+<code>while (not eof(n))</code> pour lire un fichier entier :</p>
+
+<pre><code class="basic">open 1, &quot;notes.txt&quot;
+while (not eof(1))
+    line input #1 a$
+    print a$
+wend
+close 1
+</code></pre>
+
+<h2 id="seekettell">seek et tell</h2>
+
+<p><code>seek #n, position</code> déplace la position de lecture et d&#8217;écriture. Le troisième
+argument facultatif dit d&#8217;où la position se compte : <code>&quot;begin&quot;</code> (par défaut),
+<code>&quot;end&quot;</code> ou <code>&quot;here&quot;</code>.</p>
+
+<p><code>tell(#n)</code> renvoie la position actuelle en octets.</p>
+
+<pre><code class="basic">open 1, &quot;notes.txt&quot;
+seek #1, 0, &quot;end&quot;
+print &quot;size: &quot;, tell(#1)
+close 1
+</code></pre>
+
+<p>Écrire à une position écrase les octets qui s&#8217;y trouvent ; cela ne les insère
+pas. Pour trouver la taille d&#8217;un fichier, la combinaison seek à la fin et tell
+ci-dessus est la façon traditionnelle, et <code>BFile_Size$()</code> (voir le
+<a href="08-Interactions_avec_le_systeme.html#bfile_size">chapitre 8</a>) est la façon
+directe.</p>
+
+<h2 id="lireetécriredesoctetsisolés">Lire et écrire des octets isolés</h2>
+
+<p><code>peek(n)</code> renvoie l&#8217;octet suivant d&#8217;un fichier ouvert sous forme de nombre et
+avance la position ; à la fin du fichier elle produit une erreur, donc testez
+avec <code>eof()</code>. <code>poke #n, byte</code> écrit un octet. C&#8217;est ainsi qu&#8217;on gère les fichiers
+binaires ; ouvrez-les avec un mode <code>b</code>.</p>
+
+<pre><code class="basic">open 1, &quot;notes.txt&quot;, &quot;rb&quot;
+while (not eof(1))
+    print peek(1), &quot; &quot;
+wend
+close 1
+</code></pre>
+
+<h2 id="lesfichiersetlerestedumanuel">Les fichiers et le reste du manuel</h2>
+
+<p><code>peek</code> et <code>poke</code> sont décrits au
+<a href="08-Interactions_avec_le_systeme.html#peek">chapitre 8</a>, avec les fonctions
+<code>BFile_*</code> pour copier, supprimer, lier et mesurer les fichiers, et les commandes
+<code>attribute</code> pour les attributs de fichier de RenkuOS. <code>filepanel</code> au
+<a href="09-Alertes_et_panneaux_de_fichiers.html#filepanel">chapitre 9</a> demande un nom de
+fichier à l&#8217;utilisateur.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="figlet-unterprogramme">Figlet-Unterprogramme</h1>
+
+<p><strong>Zeigen Textmeldungen in verzierte Schriften.</strong></p>
+
+<p>Diese Unterprogramme brauchen das Dienstprogramm <em>figlet</em>. Es ist nicht Teil der
+Standardinstallation von RenkuOS und muss mit dem Befehl
+<code>pkgman install figlet</code> installiert oder als Abhängigkeit im <code>.PackageInfo.</code>
+Ihrer Anwendung angegeben werden.
+Diese Routinen prüfen NICHT, ob <em>figlet</em> verfügbar ist.</p>
+
+<p>Im Web gibt es Hunderte figlet-Schriften. Ich habe nicht vor, für alle
+Unterprogramme zu machen. Diese Bibliothek behandelt nur die Schriften, die mit
+der figlet-Ausgabe von RenkuOS geliefert werden.</p>
+
+<p>Alle Unterprogramme dieser Bibliothek verwenden dieselben Parameter:<br />
+<code>FigletFontName(align, width, text$)</code></p>
+
+<ul>
+<li>align: 0 - links, 1 - zentriert, 2 - rechts</li>
+<li>Width	- Breite des Terminals, 0 bedeutet 80. Verwenden Sie <code>peek(&quot;screenwidth&quot;)</code>
+oder <code>system$(&quot;tput cols&quot;)</code>, wenn Sie nicht sicher sind.</li>
+<li>text$	Der Text, der ausgegeben wird</li>
+</ul>
+
+<p>Für diese Bibliothek setzen Sie diesen Befehl früh in Ihren Code:<br />
+<code>import stdlib_figlet</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#figlet-unterprogramme">Figlet-Unterprogramme</a>
+<ul>
+<li><a href="#figletbanner">FigletBanner()</a></li>
+<li><a href="#figletbig">FigletBig()</a></li>
+<li><a href="#figletblock">FigletBlock()</a></li>
+<li><a href="#figletbubble">FigletBubble()</a></li>
+<li><a href="#figletdigital">FigletDigital()</a></li>
+<li><a href="#figletivrit">FigletIvrit()</a></li>
+<li><a href="#figletlean">FigletLean()</a></li>
+<li><a href="#figletmini">FigletMini()</a></li>
+<li><a href="#figletscript">FigletScript()</a></li>
+<li><a href="#figletshadow">FigletShadow()</a></li>
+<li><a href="#figletslant">FigletSlant()</a></li>
+<li><a href="#figletsmall">FigletSmall()</a></li>
+<li><a href="#figletsmallscript">FigletSmallScript()</a></li>
+<li><a href="#figletsmallshadow">FigletSmallShadow()</a></li>
+<li><a href="#figletsmallslant">FigletSmallSlant()</a></li>
+<li><a href="#figletstandard">FigletStandard</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="figletbanner">FigletBanner()</h2>
+
+<pre><code>######                                     
+#     #   ##   #    # #    # ###### #####  
+#     #  #  #  ##   # ##   # #      #    # 
+######  #    # # #  # # #  # #####  #    # 
+#     # ###### #  # # #  # # #      #####  
+#     # #    # #   ## #   ## #      #   #  
+######  #    # #    # #    # ###### #    # 
+</code></pre>
+
+<h2 id="figletbig">FigletBig()</h2>
+
+<pre><code> ____  _       
+|  _ \(_)      
+| |_) |_  __ _ 
+|  _ &lt;| |/ _` |
+| |_) | | (_| |
+|____/|_|\__, |
+          __/ |
+         |___/ 
+</code></pre>
+
+<h2 id="figletblock">FigletBlock()</h2>
+
+<pre><code>_|_|_|    _|                      _|        
+_|    _|  _|    _|_|      _|_|_|  _|  _|    
+_|_|_|    _|  _|    _|  _|        _|_|      
+_|    _|  _|  _|    _|  _|        _|  _|    
+_|_|_|    _|    _|_|      _|_|_|  _|    _|  
+</code></pre>
+
+<h2 id="figletbubble">FigletBubble()</h2>
+
+<pre><code>  _   _   _   _   _   _  
+ / \ / \ / \ / \ / \ / \ 
+( B | u | b | b | l | e )
+ \_/ \_/ \_/ \_/ \_/ \_/ 
+</code></pre>
+
+<h2 id="figletdigital">FigletDigital()</h2>
+
+<pre><code>+-+-+-+-+-+-+-+
+|d|i|g|i|t|a|l|
++-+-+-+-+-+-+-+
+</code></pre>
+
+<h2 id="figletivrit">FigletIvrit()</h2>
+
+<pre><code>                                                          _   _            ___ 
+                                                         | |_(_)_ ____   _|_ _|
+                                                         | __| | '__\ \ / /| | 
+                                                         | |_| | |   \ V / | | 
+                                                          \__|_|_|    \_/ |___|
+</code></pre>
+
+<h2 id="figletlean">FigletLean()</h2>
+
+<pre><code>    _/                               
+   _/    _/_/      _/_/_/  _/_/_/    
+  _/  _/_/_/_/  _/    _/  _/    _/   
+ _/  _/        _/    _/  _/    _/    
+_/    _/_/_/    _/_/_/  _/    _/     
+</code></pre>
+
+<h2 id="figletmini">FigletMini()</h2>
+
+<pre><code>._ _ o._ o 
+| | ||| || 
+</code></pre>
+
+<h2 id="figletscript">FigletScript()</h2>
+
+<pre><code>               o          
+ ,   __   ,_        _ _|_ 
+/ \_/    /  |  |  |/ \_|  
+ \/ \___/   |_/|_/|__/ |_/
+                 /|       
+                 \|       
+</code></pre>
+
+<h2 id="figletshadow">FigletShadow()</h2>
+
+<pre><code>      |               |                
+  __| __ \   _` |  _` |  _ \\ \  \   / 
+\__ \ | | | (   | (   | (   |\ \  \ /  
+____/_| |_|\__,_|\__,_|\___/  \_/\_/   
+</code></pre>
+
+<h2 id="figletslant">FigletSlant()</h2>
+
+<pre><code>         __            __ 
+   _____/ /___ _____  / /_
+  / ___/ / __ `/ __ \/ __/
+ (__  ) / /_/ / / / / /_  
+/____/_/\__,_/_/ /_/\__/  
+</code></pre>
+
+<h2 id="figletsmall">FigletSmall()</h2>
+
+<pre><code>               _ _ 
+ ____ __  __ _| | |
+(_-&lt; '  \/ _` | | |
+/__/_|_|_\__,_|_|_|
+</code></pre>
+
+<h2 id="figletsmallscript">FigletSmallScript()</h2>
+
+<pre><code> ,           _,  |\ |\  ,   _   ,_  o    _|_ 
+/ \_/|/|/|  / |  |/ |/ / \_/   /  | | |/\_|  
+ \/  | | |_/\/|_/|_/|_/ \/ \__/   |/|/|_/ |_/
+                                     (|      
+</code></pre>
+
+<h2 id="figletsmallshadow">FigletSmallShadow()</h2>
+
+<pre><code>                 | |     |              |              
+(_-&lt;  ` \   _` | | |(_-&lt;   \   _` |  _` |  _ \\ \  \ / 
+___/_|_|_|\__,_|_|_|___/_| _|\__,_|\__,_|\___/ \_/\_/  
+</code></pre>
+
+<h2 id="figletsmallslant">FigletSmallSlant()</h2>
+
+<pre><code>                 ____    __          __ 
+  ___ __ _  ___ _/ / /__ / /__ ____  / /_
+ (_-&lt;/  ' \/ _ `/ / (_-&lt;/ / _ `/ _ \/ __/
+/___/_/_/_/\_,_/_/_/___/_/\_,_/_//_/\__/ 
+</code></pre>
+
+<h2 id="figletstandard">FigletStandard</h2>
+
+<pre><code>     _                  _               _ 
+ ___| |_ __ _ _ __   __| | __ _ _ __ __| |
+/ __| __/ _` | '_ \ / _` |/ _` | '__/ _` |
+\__ \ || (_| | | | | (_| | (_| | | | (_| |
+|___/\__\__,_|_| |_|\__,_|\__,_|_|  \__,_|
+</code></pre>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

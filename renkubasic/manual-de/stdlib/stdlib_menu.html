@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="menü-unterprogramme">Menü-Unterprogramme</h1>
+
+<p><strong>Routinen, die Bildschirmmenüs für Ihr Programm erzeugen.</strong></p>
+
+<p>Diese Unterprogramme brauchen verschiedene externe Dienstprogramme.
+Installationsanweisungen stehen in jedem Abschnitt.</p>
+
+<p>Für diese Bibliothek setzen Sie diesen Befehl früh in Ihren Code:<br />
+<code>import stdlib_menu</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#menü-unterprogramme">Menü-Unterprogramme</a>
+<ul>
+<li><a href="#lotusmenu">LotusMenu$()</a></li>
+<li><a href="#pmenu">Pmenu()</a></li>
+<li><a href="#pmenudir">PmenuDir()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="lotusmenu">LotusMenu$()</h2>
+
+<p>Erzeugt ein Menü im Stil von Lotus 1&#8211;2&#8211;3</p>
+
+<p>Für die Jüngeren unter uns: Lotus 1&#8211;2&#8211;3 war eine Tabellenkalkulation aus der
+DOS-Zeit, die ein einzeiliges waagerechtes Menü am unteren Bildschirmrand
+verwendete. Dieses Unterprogramm ahmt das nach, aber Sie können es auch oben auf
+dem Bildschirm platzieren. Oder wirklich überall.</p>
+
+<p>Dieses Unterprogramm braucht das mitgelieferte Dienstprogramm <code>stdlib_smenu</code>, ein
+Programm, das Menüs erzeugt. Quellcode und Lizenzbedingungen finden Sie
+<a href="https://github.com/p-gen/smenu">hier</a>.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = LotusMenu$(Itemlist$)</code></p>
+
+<ul>
+<li><code>Itemlist$</code>:	Eine Liste von Menüoptionen aus EINEM WORT, getrennt durch Leerzeichen</li>
+</ul>
+
+<p>Bewegen Sie sich mit den Pfeiltasten links und rechts im Menü, drücken Sie ENTER
+zum Wählen. Die Mausunterstützung wurde deaktiviert (einfacher Klick
+funktionierte, Doppelklick nicht).</p>
+
+<p>Alternativ drücken Sie / und tippen dann den Namen des Eintrags, bis der
+richtige der einzige hervorgehobene ist, dann Enter.</p>
+
+<p>Übersteigen die Optionen den verfügbaren waagerechten Platz, scrollt das Menü zum
+Ausgleich.</p>
+
+<p>LotusMenu arbeitet immer mit inverser Darstellung, Farbe ist also nichts, worüber
+Sie sich Sorgen machen müssen.</p>
+
+<figure>
+<img src="imgs/menu_lotusmenu2.png" alt="" />
+</figure>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_menu: import stdlib_cursor: clear screen
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorHome()
+	a$ = LotusMenu$(&quot;This is just a demo. Select Exit&quot;)
+wend
+a$ = &quot;&quot;
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorBottom()
+	a$ = LotusMenu$(&quot;This is the second demo. Select Exit&quot;)
+wend: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_lotusmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenu">Pmenu()</h2>
+
+<p>Erzeugt ein einfaches Aufklappmenü</p>
+
+<p>Dieses Unterprogramm braucht das mitgelieferte Dienstprogramm <code>stdlib_pmenu</code>, ein
+Python-Programm, das einfache Aufklappmenüs erzeugt. Quellcode und
+Lizenzbedingungen finden Sie <a href="https://github.com/sgtpep/pmenu">hier</a>. Die
+Verwendung dieses Dienstprogramms fügt <code>python3</code> zu den Abhängigkeiten Ihrer
+Anwendung hinzu.</p>
+
+<p><code>Pmenu</code> leert den Bildschirm, während es sein Menü zeigt, seien Sie also bereit,
+Ihren Bildschirm neu aufzubauen.</p>
+
+<p>Nach der Erzeugung kann der Benutzer mit den Pfeiltasten durch das Menü gehen
+oder einfach die Optionen tippen, bis nur eine übrig ist. ENTER wählt. ESC
+beendet und ergibt eine leere Zeichenkette.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = Pmenu$ (Title$, Item$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 	Was über dem Menü steht. Darf aus mehreren Wörtern bestehen.</li>
+<li><code>Item$:</code> 		Eine Liste von Menüeinträgen aus EINEM WORT, getrennt durch Leerzeichen.</li>
+</ul>
+
+<p><strong>Beispiel</strong>:</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+for f = 1 to 2: LoremIpsum(): next f
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+a$ = Pmenu$( &quot;The Menu!&quot;, &quot;File Edit Search View Window Help&quot;)
+a$ = StripLF$(a$) //get rid of unwanted LF
+clear screen: print: print: 
+for f = 1 to 2: LoremIpsum(): next f   //recreate screen
+Print reverse at (0,0) &quot;   You selected &quot; + a$ + &quot;   &quot;
+inkey$: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_pmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenudir">PmenuDir()</h2>
+
+<p>Erzeugt ein einfaches Aufklappmenü zur Auswahl eines Verzeichnisses</p>
+
+<p>Dieses Unterprogramm braucht das mitgelieferte Dienstprogramm <code>stdlib_pmenu</code>, ein
+Python-Programm, das einfache Aufklappmenüs erzeugt. Quellcode und
+Lizenzbedingungen finden Sie <a href="https://github.com/sgtpep/pmenu">hier</a>. Die
+Verwendung dieses Dienstprogramms fügt <code>python3</code> zu den Abhängigkeiten Ihrer
+Anwendung hinzu.</p>
+
+<p><code>Pmenu</code> leert den Bildschirm, während es sein Menü zeigt, seien Sie also bereit,
+Ihren Bildschirm neu aufzubauen.</p>
+
+<p>Nach der Erzeugung kann der Benutzer mit den Pfeiltasten durch das Menü gehen
+oder einfach die Optionen tippen, bis nur eine übrig ist. ENTER wählt. ESC
+beendet und ergibt eine leere Zeichenkette.</p>
+
+<p><strong>Verwendung</strong>: <code>a$ = PmenuDir$ (Title$, InitialDir$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 		Was über dem Menü steht. Darf aus mehreren Wörtern bestehen.</li>
+<li><code>InitialDir$:</code> 	Das wahlweise Verzeichnis, in dem begonnen wird.</li>
+</ul>
+
+<p><strong>Ergebnis</strong>: Das gewählte Verzeichnis als Zeichenkette</p>
+
+<p>Leider können wir das nur zum Aufbauen von Pfadnamen verwenden, weil wir keinen
+Befehl CHDIR haben.</p>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+d$ = StripLF$(system$(&quot;pwd&quot;))
+a$ = PmenuDir$( &quot;Directories in &quot; + d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ : 
+print reverse &quot;Press ESC to access the menu again&quot;: inkey$
+d$ = &quot;/boot/home/Desktop&quot;
+a$ = PmenuDir$( &quot;Directories in &quot; + d$, d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ 
+inkey$: exit
+</code></pre>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

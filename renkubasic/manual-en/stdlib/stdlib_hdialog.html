@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="hdialog-relatedsubroutines">Hdialog-related subroutines</h1>
+
+<p><strong>Display a variety of graphical widgets and obtain information from the user.</strong></p>
+
+<p>These subroutines require the utility <em>hdialog</em>. This is not part of the
+default RenkuOS installation and must be installed with the command
+<code>pkgman install hdialog</code>
+or set as a dependency in your app&#8217;s <code>.PackageInfo.</code>
+The subroutines will NOT check for the availability of <em>hdialog</em>.</p>
+
+<p>In this library, we let <code>hdialog</code> decide the most appropriate width and height automatically,
+but if you want to be more hands-on, you can adapt these subroutines.</p>
+
+<p>To use this library put the following commands early in your code:<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_hdialog</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#hdialog-relatedsubroutines">Hdialog-related subroutines</a>
+<ul>
+<li><a href="#hd_checkbox">HD_Checkbox$()</a></li>
+<li><a href="#hd_color">HD_Color$()</a></li>
+<li><a href="#hd_info">HD_Info()</a></li>
+<li><a href="#hd_input">HD_Input$()</a></li>
+<li><a href="#hd_radiobox">HD_Radiobox$()</a></li>
+<li><a href="#hd_yesno">HD_YesNo()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="hd_checkbox">HD_Checkbox$()</h2>
+
+<p>Puts up a checkbox with options</p>
+
+<p><strong>Usage</strong>:	a$ = <code>HD_CheckBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em>   1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em>  The message you want the dialog to display</li>
+<li><em>Options$:</em>  A string of options that will be given from which you must select ONE.
+ These should be single words (no spaces), but you can use an
+ underscore or non-breaking space (Unicode U+00A0). Note that the
+ non-breaking spaces will also be returned, so be prepared to parse it out! On
+ second thought, just stick to one-word options.</li>
+<li><em>Title$:</em>  What is printed in the tab, if there is one. Can be an empty string. Will be ignored
+ in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>:  The chosen option as a string. If more than one is selected, they are returned with a LF separating them.</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Checkbox$(1, &quot;How good is RenkuBASIC?\nSelect one or more options&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_checkbox.png" alt="" />
+</figure>
+
+<p>Note how we can split Msg$ into 2 lines by inserting a LF (\n).</p>
+
+<h2 id="hd_color">HD_Color$()</h2>
+
+<p>Puts up a RenkuOS colour selector.</p>
+
+<p><strong>Usage</strong>: <code>a$ = HD_Color$ (tab, Msg$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em> 1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em> The message you want the dialog to display</li>
+<li><em>Title$:</em> What is printed in the tab, if there is one. Can be empty. Will be ignored
+in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>: The chosen colour code as an RGB string, in hexadecimal format.</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Color$(0, &quot;Pick a colour&quot;,&quot;&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_color.png" alt="" />
+</figure>
+
+<h2 id="hd_info">HD_Info()</h2>
+
+<p>Display a message (much like RenkuOS&#8217;s one-button <code>alert</code></p>
+
+<p><strong>Usage</strong>: HD_Info(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 		1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em> 	The message you want the dialog to display</li>
+<li><em>Title$:</em> 		What is printed in the tab, if there is one. Can be empty. Will be ignored
+in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>: Nothing</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+HD_Info(1, &quot;This is a hdialog Info widget\nNote how we can split the\ntext with a linefeed&quot;,&quot;Info!&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_info.png" alt="" />
+</figure>
+
+<h2 id="hd_input">HD_Input$()</h2>
+
+<p>Display a one line text input widget.</p>
+
+<p><strong>Usage</strong>:	a$ = HD_Input(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 			1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em> 	The message you want the dialog to display</li>
+<li><em>Title$:</em> 		What is printed in the tab, if there is one. Can be empty. Will be ignored
+in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>: The inputted text as a string.</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Input$(1, &quot;Send us your honest opinion of RenkuBASIC&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_input.png" alt="" />
+</figure>
+
+<h2 id="hd_radiobox">HD_Radiobox$()</h2>
+
+<p>Puts up a radiobox with options. Much like HD_Checkbox, but allows only ONE option to be selected.</p>
+
+<p><strong>Usage</strong>:	a$ = <code>HD_RadioBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em>   1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em>  The message you want the dialog to display</li>
+<li><em>Options$:</em>  A string of options that will be given from which you must select ONE.
+ These should be single words (no spaces), but you can use an
+ underscore or non-breaking space (Unicode U+00A0). Note that the
+ non-breaking spaces will also be returned, so be prepared to parse it out! On
+ second thought, just stick to one-word options.</li>
+<li><em>Title$:</em>  What is printed in the tab, if there is one. Can be empty. Will be ignored
+ in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>:  The chosen option as a string.</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Radiobox$(1, &quot;How good is RenkuBASIC? Select one option&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_radiobox.png" alt="" />
+</figure>
+
+<h2 id="hd_yesno">HD_YesNo()</h2>
+
+<p>Display a query box with the options being yes or no.</p>
+
+<p><strong>Usage</strong>: 				a = HD_YesNo(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 			1 to display a tab, 0 for no tab (modal look, but not modal behaviour)</li>
+<li><em>Msg$:</em> 	The message you want the dialog to display</li>
+<li><em>Title$:</em> 		What is printed in the tab, if there is one. Can be an empty string. Will be ignored
+in a tabless dialog.</li>
+</ul>
+
+<p><strong>Returns</strong>: 1 for Yes, 0 for No</p>
+
+<p><strong>Example</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_YesNo(1, &quot;Do you really, really like  RenkuBASIC?&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_yesno.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

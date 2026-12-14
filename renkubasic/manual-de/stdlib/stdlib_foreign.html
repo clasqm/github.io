@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="fremdeunterprogramme">Fremde Unterprogramme</h1>
+
+<p><strong>Verwenden fremde Programme im RenkuBASIC-Code.</strong></p>
+
+<p>Diese Unterprogramme nutzen Dienstprogramme, die nicht mit einer
+Standardinstallation von RenkuOS geliefert werden und nicht aus dem
+RenkuOSPorts-Repository installiert werden können, sondern von einer fremden
+Website geladen und möglicherweise kompiliert werden müssen,
+<strong>oder</strong> die mit RenkuBASIC geliefert werden. Anweisungen folgen für jede
+Routine.</p>
+
+<p>Sie müssen sicherstellen, dass Ihr Benutzer die zugrunde liegenden
+Dienstprogramme hat.</p>
+
+<p>Für diese Bibliothek setzen Sie diese Befehle früh in Ihren Code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_foreign</code></p>
+
+<hr />
+
+<p><strong>Inhalt</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#fremdeunterprogramme">Fremde Unterprogramme</a>
+<ul>
+<li><a href="#banner">Banner()</a></li>
+<li><a href="#buttonbox">ButtonBox()</a></li>
+<li><a href="#rain">Rain()</a></li>
+<li><a href="#suck">Suck()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+<hr />
+
+<h2 id="banner">Banner()</h2>
+
+<p>Zeigt großen Text</p>
+
+<p>Das ist eine einfachere Alternative zu <code>figlet</code> und <code>toilet</code> und verwendet das
+mitgelieferte Dienstprogramm <code>stdlib_banner</code>. Den ursprünglichen Quellcode
+finden Sie <a href="https://github.com/UffeJakobsen/sysvbanner">hier</a>. Die ursprüngliche
+Lizenz gilt weiter.</p>
+
+<p>Wenn Sie Ihr Programm verteilen, müssen Sie diese ausführbare Datei mit
+verteilen.</p>
+
+<p><strong>Verwendung</strong>: Banner (text$)</p>
+
+<h2 id="buttonbox">ButtonBox()</h2>
+
+<p>Erzeugt ein Fenster mit einer Spalte von Schaltflächen</p>
+
+<p>Erzeugt und zeigt dynamisch eine Reihe von Schaltflächen in einem GTK3-Fenster,
+die jeweils beim Drücken einen Befehl ausführen.</p>
+
+<p><strong>Verwendung</strong>: <code>ButtonBox(label$, buttons$)</code></p>
+
+<ul>
+<li><code>label$</code>: Der Text im gelben Tab. Leerzeichen sind erlaubt.</li>
+<li><code>buttons$</code>: Eine Zeichenkette mit abwechselnden Schaltflächentiteln und Befehlen, getrennt durch Leerzeichen.</li>
+</ul>
+
+<p><strong>Beispiel</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_foreign
+ButtonBox(&quot;This is a test&quot;, &quot;Editor StyledEdit Browser WebPositive Updater SoftwareUpdater&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/foreign_buttonbox.png" alt="" />
+</figure>
+
+<p><code>ButtonBox()</code> verwendet das Dienstprogramm <code>sgt</code>. Sie können es
+<a href="https://sourceforge.net/projects/misc-RenkuOS-utilities-and-ports/files/sgt/">hier</a>
+laden, und der Quellcode ist
+<a href="https://github.com/ngpaladi/simple-gtk-tools">hier</a>. Die ursprüngliche Lizenz
+gilt weiter.</p>
+
+<p><code>ButtonBox()</code> <em>wird</em> einige Fehlermeldungen in Ihrem Terminal ausgeben. Das ist
+nicht die Schuld des Programms, sondern der GTK-Implementierung von RenkuOS.
+Zeichnen Sie Ihren Bildschirm nach dem Aufruf dieses Dienstprogramms neu!</p>
+
+<h2 id="rain">Rain()</h2>
+
+<p>Ein Bildschirmschoner für das Terminal</p>
+
+<p><strong>Verwendung</strong>: <code>Rain()</code></p>
+
+<p>Drücken Sie q, um den Bildschirmschoner zu beenden</p>
+
+<p>Rain verwendet das mitgelieferte Dienstprogramm <code>stdlib_rain</code>. Den
+ursprünglichen Quellcode finden Sie
+<a href="https://github.com/nkleemann/ascii-rain">hier</a>. Wenn Sie Ihr Programm
+verteilen, müssen Sie diese ausführbare Datei mit verteilen.</p>
+
+<h2 id="suck">Suck()</h2>
+
+<p>Suck leert den Bildschirm des Terminals auf lustige Weise, indem es alles in die
+Mitte des Bildschirms „saugt“. Eine Alternative zum Befehl CLS.</p>
+
+<p>Suck verwendet das mitgelieferte Dienstprogramm <code>stdlib_suck</code>. Den
+ursprünglichen Quellcode finden Sie
+<a href="http://mama.indstate.edu/users/ice/progs.html">hier</a>. Wenn Sie Ihr Programm
+verteilen, müssen Sie diese ausführbare Datei mit verteilen.</p>
+
+<p><strong>Verwendung</strong>: <code>Suck()</code></p>
+
+<hr />
+
+<p><a href="../index.html">Zurück zum Inhalt</a></p>
+
+</body>
+</html>
+

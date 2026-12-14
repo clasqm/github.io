@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="foreignsubroutines">Foreign subroutines</h1>
+
+<p><strong>Use foreign progams within RenkuBASIC code.</strong></p>
+
+<p>These subroutines utilise utiities that are not bundled with a
+default RenkuOS installation, and can not be installed from the
+RenkuOSPorts repository, but must be downloaded and possibly compiled
+from a foreign website,
+<strong>or</strong> that are bundled with RenkuBASIC. Instructions follow for every routine.</p>
+
+<p>You will have to ensure that your user has the underlying utilities.</p>
+
+<p>To use this library put the following commands early in your code:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_foreign</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#foreignsubroutines">Foreign subroutines</a>
+<ul>
+<li><a href="#banner">Banner()</a></li>
+<li><a href="#buttonbox">ButtonBox()</a></li>
+<li><a href="#rain">Rain()</a></li>
+<li><a href="#suck">Suck()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="banner">Banner()</h2>
+
+<p>Displays large text</p>
+
+<p>This is a simpler alternative to <code>figlet</code> and <code>toilet</code>and
+uses the bundled utility <code>stdlib_banner</code>. You can find the
+original source code <a href="https://github.com/UffeJakobsen/sysvbanner">here</a>.
+The original license still applies.</p>
+
+<p>If you distribute your program you will need to distribute this
+executable with it.</p>
+
+<p><strong>Usage</strong>: Banner (text$)</p>
+
+<h2 id="buttonbox">ButtonBox()</h2>
+
+<p>Create a window with a column of buttons</p>
+
+<p>Dynamically creates and displays a series of buttons in
+a GTK3 window, which each run a command when pressed.</p>
+
+<p><strong>Usage</strong>: <code>ButtonBox(label$, buttons$)</code></p>
+
+<ul>
+<li><code>label$</code>: The text in the yellow tab. Spaces allowed.</li>
+<li><code>buttons$</code>: A string containing alternating button titles and commands, separated by spaces.</li>
+</ul>
+
+<p><strong>Example</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_foreign
+ButtonBox(&quot;This is a test&quot;, &quot;Editor StyledEdit Browser WebPositive Updater SoftwareUpdater&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/foreign_buttonbox.png" alt="" />
+</figure>
+
+<p><code>ButtonBox()</code> uses the utility <code>sgt</code>. You can download it
+<a href="https://sourceforge.net/projects/misc-RenkuOS-utilities-and-ports/files/sgt/">here</a>
+and the source code is <a href="https://github.com/ngpaladi/simple-gtk-tools">here</a>. The
+original license still applies.</p>
+
+<p><code>ButtonBox()</code> <em>will</em> print some error messages in your Terminal. That is not the
+program&#8217;s fault but that of RenkuOS&#8217;s GTK implementation. Redraw your screen after
+calling this utility!</p>
+
+<h2 id="rain">Rain()</h2>
+
+<p>A terminal screensaver</p>
+
+<p><strong>Usage</strong>: <code>Rain()</code></p>
+
+<p>Press q to quit the screensaver</p>
+
+<p>Rain uses the bundled utility <code>stdlib_rain</code>. You can find the
+original source code <a href="https://github.com/nkleemann/ascii-rain">here</a>.
+If you distribute your program you will need to distribute this
+executable with it.</p>
+
+<h2 id="suck">Suck()</h2>
+
+<p>Suck clears the Terminal&#8217;s screen in a fun way by &#8216;sucking&#8217;
+everything into the middle of the screen. An alternative
+to the CLS command.</p>
+
+<p>Suck uses the bundled utility <code>stdlib_suck</code>. You can find the
+original source code <a href="http://mama.indstate.edu/users/ice/progs.html">here</a>.
+If you distribute your program you will need to distribute this
+executable with it.</p>
+
+<p><strong>Usage</strong>: <code>Suck()</code></p>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

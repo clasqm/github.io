@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="toilet-relatedsubroutines">Toilet-related subroutines</h1>
+
+<p><strong>Display text messages in fancy fonts</strong></p>
+
+<p>These subroutines require the utility <code>toilet</code>. This is not part of the
+default RenkuOS installation and must be installed with the command <code>pkgman install toilet</code>
+or set as a dependency in your app&#8217;s <code>.PackageInfo.</code>
+These routines will NOT check for the availability of <em>toilet</em>.</p>
+
+<p>There are a lot of toilet fonts available on the web. I have no
+intention of making subroutines for all of them. This library will
+only handle the fonts packaged with the RenkuOS distribution of <code>toilet</code>.
+and then only the ones that work during testing (<code>smbraille.tlf</code>,
+for example, always cuts off the last letter).</p>
+
+<p><code>Toilet</code> is supposed to be able to work with <code>figlet</code> fonts too. My experience
+with that has been &#8230; mixed.</p>
+
+<p>All the subroutines in this library use the same parameters:<br />
+<code>ToiletFontName(width, text$, effect$)</code></p>
+
+<ul>
+<li>Width: Width of the Terminal, 0 defaults to 80. Use <code>peek(&quot;screenwidth&quot;)</code> or <code>system$(&quot;tput cols&quot;)</code> if you are unsure.</li>
+<li>text$: The text to print</li>
+<li>effects: ONE of the following
+
+<ul>
+<li><code>&quot;&quot;</code>: No effect</li>
+<li><code>&quot;rainbow&quot;</code>: add a rainbow colour effect</li>
+<li><code>&quot;metal&quot;</code>: add a metallic colour effect</li>
+<li><code>&quot;flip&quot;</code>: flip horizontally</li>
+<li><code>&quot;flop&quot;</code>: flip vertically</li>
+<li><code>&quot;180&quot;</code>: rotate 180 degrees</li>
+<li><code>&quot;border&quot;</code>: surround text with a border</li>
+</ul></li>
+</ul>
+
+<p>Multiple effects are supposed to be possible. Don&#8217;t even bother to try.</p>
+
+<p><strong>Example</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_toilet: clear screen
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;rainbow&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;metal&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;flip&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;flop&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;180&quot;): inkey$
+ToiletAscii9(80, &quot;Testing 123&quot;, &quot;border&quot;): inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/toilet_effects.png" alt="" />
+</figure>
+
+<p>To use this library put the following command early in your code:<br />
+<code>import stdlib_toilet</code></p>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#toilet-relatedsubroutines">Toilet-related subroutines</a>
+<ul>
+<li><a href="#toiletascii9">ToiletAscii9()</a></li>
+<li><a href="#toiletascii12">ToiletAscii12()</a></li>
+<li><a href="#toiletbigascii9">ToiletBigAscii9()</a></li>
+<li><a href="#toiletbigascii12">ToiletBigAscii12()</a></li>
+<li><a href="#toiletbigmono9">ToiletBigMono9()</a></li>
+<li><a href="#toiletbigmono12">ToiletBigMono12()</a></li>
+<li><a href="#toiletemboss">ToiletEmboss()</a></li>
+<li><a href="#toiletemboss2">ToiletEmboss2()</a></li>
+<li><a href="#toiletfuture">ToiletFuture()</a></li>
+<li><a href="#toiletletter">ToiletLetter()</a></li>
+<li><a href="#toiletmono9">ToiletMono9()</a></li>
+<li><a href="#toiletmono12">ToiletMono12()</a></li>
+<li><a href="#toiletpagga">ToiletPagga()</a></li>
+<li><a href="#toiletsmallascii9">ToiletSmallAscii9()</a></li>
+<li><a href="#toiletsmallascii12">ToiletSmallAscii12()</a></li>
+<li><a href="#toiletsmallmono9">ToiletSmallMono9()</a></li>
+<li><a href="#toiletsmallmono12">ToiletSmallMono12()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Return to Index</a></p>
+
+<hr />
+
+<h2 id="toiletascii9">ToiletAscii9()</h2>
+
+<pre><code>   mm                   &quot;      &quot;     mmmm 
+   ##    mmm    mmm   mmm    mmm    #&quot;  &quot;m
+  #  #  #   &quot;  #&quot;  &quot;    #      #    #m  m#
+  #mm#   &quot;&quot;&quot;m  #        #      #     &quot;&quot;&quot; #
+ #    # &quot;mmm&quot;  &quot;#mm&quot;  mm#mm  mm#mm  &quot;mmm&quot; 
+</code></pre>
+
+<h2 id="toiletascii12">ToiletAscii12()</h2>
+
+<pre><code>    mm                            ##        ##       mmm      mmmmm   
+   ####                           &quot;&quot;        &quot;&quot;      #&quot;##     #&quot;&quot;&quot;&quot;##m 
+   ####    mm#####m   m#####m   ####      ####        ##           ## 
+  ##  ##   ##mmmm &quot;  ##&quot;    &quot;     ##        ##        ##         m#&quot;  
+  ######    &quot;&quot;&quot;&quot;##m  ##           ##        ##        ##       m#&quot;    
+ m##  ##m  #mmmmm##  &quot;##mmmm#  mmm##mmm  mmm##mmm  mmm##mmm  m##mmmmm 
+ &quot;&quot;    &quot;&quot;   &quot;&quot;&quot;&quot;&quot;&quot;     &quot;&quot;&quot;&quot;&quot;   &quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;  &quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;  &quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot;  &quot;&quot;&quot;&quot;&quot;&quot;&quot;&quot; 
+</code></pre>
+
+<h2 id="toiletbigascii9">ToiletBigAscii9()</h2>
+
+<pre><code>                                                               
+          #                                  #      #          
+ #####.                 ##                                ###  
+ #   :#                 ##                               #   #:
+ #    # ###     ## #   :##:  :###:    ##:  ###    ###    #    #
+ #   :#   #    #   #    ::   #: .#   #       #      #    #    #
+ #####.   #    #   #   #..#  #:.    #.       #      #    #    #
+ #   :#   #    #   #   #  #  .###:  #        #      #     ###:#
+ #    #   #    #   #  :####:    :#  #.       #      #        :#
+ #   :#   #    #   #   :  :  #. :#   #       #      #       :#.
+ #####. #####   ##:#  #.  .# :###:    ##:  #####  #####  :###: 
+                   #                                           
+                  :#                                           
+                :##.  
+</code></pre>
+
+<h2 id="toiletbigascii12">ToiletBigAscii12()</h2>
+
+<pre><code>                                                                                                    
+              ##                                                ##        ##                        
+ ######:      ##                 :##:                           ##        ##      .###     . ####:  
+ #######      ##                  ##                            ##        ##      ####     #######: 
+ ##   :##                        ####                                             #:##     #:.   ## 
+ ##    ##   ####      :###:##    ####     :#####.     ####:   ####      ####        ##           ## 
+ ##   :##   ####     .#######   :#  #:   ########   #######   ####      ####        ##          :#  
+ #######.     ##     ###  ###    #::#    ##:  .:#   ##:  :#     ##        ##        ##          ##  
+ #######.     ##     ##.  .##   ##  ##   ##### .   ##.          ##        ##        ##        .##:  
+ ##   :##     ##     ##    ##   ######   .######:  ##           ##        ##        ##       .##:   
+ ##    ##     ##     ##.  .##  .######.     .: ##  ##.          ##        ##        ##      :##:    
+ ##   :##     ##     ###  ###  :##  ##:  #:.  :##   ##:  .#     ##        ##        ##     :##:     
+ ########  ########  .#######  ###  ###  ########   #######  ########  ########  ########  ######## 
+ ######    ########   :###:##  ##:  :##  . ####       ####:  ########  ########  ########  ######## 
+                      #.  :##                                                                       
+                      ######                                                                        
+                      :####: 
+
+</code></pre>
+
+<h2 id="toiletbigmono9">ToiletBigMono9()</h2>
+
+<pre><code> 
+ 
+ █████░               █▒  ▒█                       ███▓ 
+ █   ▒█               ██  ██                      █▓  █▒
+ █    █ ███     ██▓█  ██░░██  ███   █▒██▒   ███   █    █
+ █   ▒█   █    █▓ ▓█  █▒▓▓▒█ █▓ ▓█  █▓ ▒█  █▓ ▓█  █    █
+ █████░   █    █   █  █ ██ █ █   █  █   █  █   █  █▓  ▓█
+ █   ▒█   █    █   █  █ █▓ █ █   █  █   █  █   █   ███▒█
+ █    █   █    █   █  █    █ █   █  █   █  █   █      ▒█
+ █   ▒█   █    █▓ ▓█  █    █ █▓ ▓█  █   █  █▓ ▓█  ▓  ▒█░
+ █████░ █████   ██▒█  █    █  ███   █   █   ███   ▒███▒ 
+                   █                                    
+                ▓ ▒█                                    
+                ▒██░ 
+</code></pre>
+
+<h2 id="toiletbigmono12">ToiletBigMono12()</h2>
+
+<pre><code>
+              ██                                                                          
+ ██████▒      ██               ███  ███                                 ░███     ░▓████▒  
+ ███████▓     ██               ███  ███                                 ████     ███████▒ 
+ ██   ▒██                      ███▒▒███                                 █▒██     █▒░  ▓██ 
+ ██    ██   ████      ▒███▒██  ███▓▓███   ░████░   ██░████    ░████░      ██           ██ 
+ ██   ▒██   ████     ░███████  ██▓██▓██  ░██████░  ███████▓  ░██████░     ██          ▒█▓ 
+ ███████░     ██     ███  ███  ██▒██▒██  ███  ███  ███  ▒██  ███  ███     ██          ██  
+ ███████░     ██     ██░  ░██  ██░██░██  ██░  ░██  ██    ██  ██░  ░██     ██        ░██▒  
+ ██   ▒██     ██     ██    ██  ██ ██ ██  ██    ██  ██    ██  ██    ██     ██       ░██▒   
+ ██    ██     ██     ██░  ░██  ██    ██  ██░  ░██  ██    ██  ██░  ░██     ██      ▒██▒    
+ ██   ▒██     ██     ███  ███  ██    ██  ███  ███  ██    ██  ███  ███     ██     ▒██▒     
+ ████████  ████████  ░███████  ██    ██  ░██████░  ██    ██  ░██████░  ████████  ████████ 
+ ██████▓   ████████   ▒███▒██  ██    ██   ░████░   ██    ██   ░████░   ████████  ████████ 
+                      █░  ▒██                                                             
+                      ██████▓                                                             
+                      ▒████▒ 
+</code></pre>
+
+<h2 id="toiletemboss">ToiletEmboss()</h2>
+
+<pre><code>┏━┛┏┏ ┏━ ┏━┃┏━┛┏━┛
+┏━┛┃┃┃┏━┃┃ ┃━━┃━━┃
+━━┛┛┛┛━━ ━━┛━━┛━━┛
+</code></pre>
+
+<h2 id="toiletemboss2">ToiletEmboss2()</h2>
+
+<pre><code>╔═╝╔╔ ╔═ ╔═║╔═╝╔═╝══║
+╔═╝║║║╔═║║ ║══║══║╔═╝
+══╝╝╝╝══ ══╝══╝══╝══╝
+</code></pre>
+
+<h2 id="toiletfuture">ToiletFuture()</h2>
+
+<pre><code>┏━╸╻ ╻╺┳╸╻ ╻┏━┓┏━╸
+┣╸ ┃ ┃ ┃ ┃ ┃┣┳┛┣╸ 
+╹  ┗━┛ ╹ ┗━┛╹┗╸┗━╸
+</code></pre>
+
+<h2 id="toiletletter">ToiletLetter()</h2>
+
+<pre><code>L     EEEEE TTTTT TTTTT EEEEE RRRR  
+L     E       T     T   E     R   R 
+L     EEEE    T     T   EEEE  RRRR  
+L     E       T     T   E     R  R  
+LLLLL EEEEE   T     T   EEEEE R   R 
+</code></pre>
+
+<h2 id="toiletmono9">ToiletMono9()</h2>
+
+<pre><code> ▄    ▄                       ▄▄▄▄ 
+ ██  ██  ▄▄▄   ▄ ▄▄    ▄▄▄   █▀  ▀▄
+ █ ██ █ █▀ ▀█  █▀  █  █▀ ▀█  █▄  ▄█
+ █ ▀▀ █ █   █  █   █  █   █   ▀▀▀ █
+ █    █ ▀█▄█▀  █   █  ▀█▄█▀  ▀▄▄▄▀ 
+</code></pre>
+
+<h2 id="toiletmono12">ToiletMono12()</h2>
+
+<pre><code> ▄▄▄  ▄▄▄                                  ▄▄▄      ▄▄▄▄▄   
+ ███  ███                                 █▀██     █▀▀▀▀██▄ 
+ ████████   ▄████▄   ██▄████▄   ▄████▄      ██           ██ 
+ ██ ██ ██  ██▀  ▀██  ██▀   ██  ██▀  ▀██     ██         ▄█▀  
+ ██ ▀▀ ██  ██    ██  ██    ██  ██    ██     ██       ▄█▀    
+ ██    ██  ▀██▄▄██▀  ██    ██  ▀██▄▄██▀  ▄▄▄██▄▄▄  ▄██▄▄▄▄▄ 
+ ▀▀    ▀▀    ▀▀▀▀    ▀▀    ▀▀    ▀▀▀▀    ▀▀▀▀▀▀▀▀  ▀▀▀▀▀▀▀▀ 
+</code></pre>
+
+<h2 id="toiletpagga">ToiletPagga()</h2>
+
+<pre><code>░█▀█░█▀█░█▀▀░█▀▀░█▀█
+░█▀▀░█▀█░█░█░█░█░█▀█
+░▀░░░▀░▀░▀▀▀░▀▀▀░▀░▀
+</code></pre>
+
+<h2 id="toiletsmallascii9">ToiletSmallAscii9()</h2>
+
+<pre><code> mm         'T  'T   .,          '   '   mm 
+]` `.mm  m,  ]   ]   ][  m,  m, .m  .m  ]`',
+'bm ]]] ' ]  ]   ]   [] ] ' ]`'  ]   ]  ],.[
+  '[]]] .&quot;T  ]   ]   bd  &quot;\ ]    ]   ]   &quot;`[
+'md`]]] 'mT  'm  'm ]  ['m/ 'b/ .dm .dm 'm/ 
+</code></pre>
+
+<h2 id="toiletsmallascii12">ToiletSmallAscii12()</h2>
+
+<pre><code> .m,           .m,  .m,    m              W    W   .m   mm, 
+.P&quot;T           'T[  'T[   ]W[             &quot;    &quot;   PW  ]&quot;&quot;W,
+]b   ]WbW, dWW, ][   ][   ]W[ .dWW, dWW, WW   WW    W     ][
+ TWb ][W][ `md[ ][   ][   W W ]bm,`]P  `  W    W    W    .P 
+   T[][W][.W&quot;T[ ][   ][   WWW  &quot;&quot;W,][     W    W    W   .P  
+]mmd`][W][]bmW[ ]bm  ]bm .W W,]mmd['Wmm[.mWm,.mWm,.mWm,.Wmm,
+ &quot;&quot;` '`&quot;'` &quot;&quot;'`  &quot;&quot;   &quot;&quot; '` '` &quot;&quot;&quot;  '&quot;&quot; '&quot;&quot;&quot;`'&quot;&quot;&quot;`'&quot;&quot;&quot;`'&quot;&quot;&quot;`
+</code></pre>
+
+<h2 id="toiletsmallmono9">ToiletSmallMono9()</h2>
+
+<pre><code> ▄▄         ▝▜  ▝▜  ▗  ▖             ▄▄ 
+▐▘ ▘▗▄▄  ▄▖  ▐   ▐  ▐▌▐▌ ▄▖ ▗▗▖  ▄▖ ▐▘▝▖
+▝▙▄ ▐▐▐ ▝ ▐  ▐   ▐  ▐▐▌▌▐▘▜ ▐▘▐ ▐▘▜ ▐▖▗▌
+  ▝▌▐▐▐ ▗▀▜  ▐   ▐  ▐▝▘▌▐ ▐ ▐ ▐ ▐ ▐  ▀▘▌
+▝▄▟▘▐▐▐ ▝▄▜  ▝▄  ▝▄ ▐  ▌▝▙▛ ▐ ▐ ▝▙▛ ▝▄▞ 
+</code></pre>
+
+<h2 id="toiletsmallmono12">ToiletSmallMono12()</h2>
+
+<pre><code> ▗▄▖           ▗▄▖  ▗▄▖  ▗▄ ▄▖                ▗▄   ▄▄▖ 
+▗▛▀▜           ▝▜▌  ▝▜▌  ▐█ █▌                ▛█  ▐▀▀█▖
+▐▙   ▐█▙█▖ ▟██▖ ▐▌   ▐▌  ▐███▌ ▟█▙ ▐▙██▖ ▟█▙   █     ▐▌
+ ▜█▙ ▐▌█▐▌ ▘▄▟▌ ▐▌   ▐▌  ▐▌█▐▌▐▛ ▜▌▐▛ ▐▌▐▛ ▜▌  █    ▗▛ 
+   ▜▌▐▌█▐▌▗█▀▜▌ ▐▌   ▐▌  ▐▌▀▐▌▐▌ ▐▌▐▌ ▐▌▐▌ ▐▌  █   ▗▛  
+▐▄▄▟▘▐▌█▐▌▐▙▄█▌ ▐▙▄  ▐▙▄ ▐▌ ▐▌▝█▄█▘▐▌ ▐▌▝█▄█▘▗▄█▄▖▗█▄▄▖
+ ▀▀▘ ▝▘▀▝▘ ▀▀▝▘  ▀▀   ▀▀ ▝▘ ▝▘ ▝▀▘ ▝▘ ▝▘ ▝▀▘ ▝▀▀▀▘▝▀▀▀▘
+</code></pre>
+
+<hr />
+
+<p><a href="../index.html">Return to Index</a></p>
+
+</body>
+</html>
+

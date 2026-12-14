@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="10.fenêtres">10. Fenêtres</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#10.fenêtres">10. Fenêtres</a>
+<ul>
+<li><a href="#windowopen">window open</a></li>
+<li><a href="#windowclose">window close</a></li>
+<li><a href="#windowcount">window count</a></li>
+<li><a href="#windowget">window get</a></li>
+<li><a href="#windowset">window set</a></li>
+<li><a href="#pcworkspaces">pcworkspaces</a></li>
+<li><a href="#messages">Messages</a>
+<ul>
+<li><a href="#message">message$</a></li>
+<li><a href="#messagesend">message send</a></li>
+</ul>
+</li>
+<li><a href="#mouse">Mouse</a>
+<ul>
+<li><a href="#ismousein">ismousein()</a></li>
+<li><a href="#mousemessage">mouse message$()</a></li>
+<li><a href="#mousemessage">mouse message$</a></li>
+<li><a href="#mouseset">mouse set</a></li>
+</ul>
+</li>
+<li><a href="#clavier">Clavier</a>
+<ul>
+<li><a href="#keyboardmessage">keyboard message$()</a></li>
+<li><a href="#shortcut">shortcut</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Un programme RenkuBASIC avec une interface graphique ouvre une ou plusieurs
+fenêtres, y met des widgets et des dessins, puis lit des messages dans une
+boucle.</p>
+
+<h2 id="windowopen">window open</h2>
+
+<p><code>window open x1, y1 to x2, y2, id$, title$</code> ouvre une fenêtre aux coordonnées
+d&#8217;écran <code>(x1, y1)</code> avec son coin en bas à droite à <code>(x2, y2)</code>. <code>id$</code> donne un nom
+à la fenêtre pour toutes les commandes suivantes ; la fenêtre est aussi une vue
+et on peut y dessiner ou la remplir de widgets. <code>title$</code> est le texte de
+l&#8217;onglet et peut être vide.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;My first window&quot;
+sleep 10
+window close &quot;Main&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/10.0.png" alt="Ma première fenêtre" />
+<figcaption>Ma première fenêtre</figcaption>
+</figure>
+
+<p>Rien ne s&#8217;affiche tant que le programme n&#8217;a pas donné à la fenêtre la possibilité
+de se dessiner. Appeler <code>message$</code> le fait (voir plus bas) ; une commande <code>sleep</code>
+marche aussi.</p>
+
+<p>Si une fenêtre a beaucoup à dessiner au démarrage, vous pouvez l&#8217;ouvrir hors
+écran avec des coordonnées négatives, la remplir, puis la déplacer à sa place
+avec <code>window set ..., &quot;MoveTo&quot;, x, y</code>.</p>
+
+<h2 id="windowclose">window close</h2>
+
+<p><code>window close id$</code> ferme une fenêtre et supprime tout ce qu&#8217;elle contient :
+widgets, vues et dessins. Leurs id deviennent invalides et les utiliser est une
+erreur, donc retirez-les aussi de votre liste.</p>
+
+<pre><code class="basic">window open 300, 300 to 500, 420, &quot;Small&quot;, &quot;Small&quot;
+window close &quot;Small&quot;
+</code></pre>
+
+<h2 id="windowcount">window count</h2>
+
+<p><code>window count</code> renvoie le nombre de fenêtres ouvertes de votre application.</p>
+
+<pre><code class="basic">window open 100, 100 to 200, 200, &quot;One&quot;, &quot;One&quot;
+window open 300, 100 to 400, 200, &quot;Two&quot;, &quot;Two&quot;
+print window count
+</code></pre>
+
+<p>Affiche <code>2</code>.</p>
+
+<h2 id="windowget">window get</h2>
+
+<p><code>window get id$, option$</code> renvoie une propriété d&#8217;une fenêtre. Les options sont :</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option       </th>
+	<th>Renvoie         </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;Position-X&quot;</code>, <code>&quot;Position-Y&quot;</code> </td>
+	<td>coin en haut à gauche par rapport à l&#8217;écran</td>
+</tr>
+<tr>
+	<td><code>&quot;Width&quot;</code>, <code>&quot;Height&quot;</code>   </td>
+	<td>taille actuelle       </td>
+</tr>
+<tr>
+	<td><code>&quot;Minimum-Width&quot;</code>, <code>&quot;Minimum-Height&quot;</code></td>
+	<td>taille minimale permise     </td>
+</tr>
+<tr>
+	<td><code>&quot;Maximum-Width&quot;</code>, <code>&quot;Maximum-Height&quot;</code></td>
+	<td>taille maximale permise     </td>
+</tr>
+<tr>
+	<td><code>&quot;Exists&quot;</code>      </td>
+	<td>1 si la fenêtre existe, 0 sinon  </td>
+</tr>
+<tr>
+	<td><code>&quot;Minimized-To-Deskbar&quot;</code>   </td>
+	<td>1 si la fenêtre est réduite   </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+print window get &quot;Main&quot;, &quot;Width&quot;
+print window get &quot;Main&quot;, &quot;Exists&quot;
+</code></pre>
+
+<h2 id="windowset">window set</h2>
+
+<p><code>window set id$, option$</code>, avec des nombres ou une valeur facultatifs, change
+l&#8217;aspect et le comportement d&#8217;une fenêtre.</p>
+
+<p>Options sans arguments :</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Option        </th>
+	<th>Effet          </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>&quot;Activate&quot;</code>, <code>&quot;Deactivate&quot;</code>  </td>
+	<td>met la fenêtre au premier plan ou la renvoie derrière</td>
+</tr>
+<tr>
+	<td><code>&quot;Minimize&quot;</code>      </td>
+	<td>réduit, ou rétablit une fenêtre réduite  </td>
+</tr>
+<tr>
+	<td><code>&quot;Maximize&quot;</code>      </td>
+	<td>agrandit la fenêtre        </td>
+</tr>
+<tr>
+	<td><code>&quot;Enable-Updates&quot;</code>, <code>&quot;Disable-Updates&quot;</code></td>
+	<td>active ou désactive les mises à jour du dessin    </td>
+</tr>
+</tbody>
+</table>
+
+<p>Options avec <code>x, y</code> : <code>&quot;ResizeTo&quot;</code>, <code>&quot;MoveTo&quot;</code>, <code>&quot;MinimumTo&quot;</code>, <code>&quot;MaximumTo&quot;</code>.</p>
+
+<pre><code class="basic">window set &quot;Main&quot;, &quot;MinimumTo&quot;, 200, 150
+window set &quot;Main&quot;, &quot;MoveTo&quot;, 50, 50
+</code></pre>
+
+<p>Options avec une valeur de chaîne :</p>
+
+<ul>
+<li><code>&quot;Look&quot;</code> : <code>&quot;Document&quot;</code>, <code>&quot;Titled&quot;</code> (par défaut), <code>&quot;Floating&quot;</code>, <code>&quot;Modal&quot;</code>,
+<code>&quot;Bordered&quot;</code>, <code>&quot;No-Border&quot;</code> ;</li>
+<li><code>&quot;Feel&quot;</code> : <code>&quot;Normal&quot;</code> (par défaut), <code>&quot;Modal-App&quot;</code>, <code>&quot;Modal-All&quot;</code>,
+<code>&quot;Floating-App&quot;</code>, <code>&quot;Floating-All&quot;</code> ;</li>
+<li><code>&quot;Flags&quot;</code> : une combinaison quelconque de <code>&quot;Not-Closable&quot;</code>, <code>&quot;Not-Zoomable&quot;</code>,
+<code>&quot;Not-Minimizable&quot;</code>, <code>&quot;Not-H-Resizable&quot;</code>, <code>&quot;Not-V-Resizable&quot;</code>,
+<code>&quot;Not-Resizable&quot;</code>, <code>&quot;Accept-First-Click&quot;</code>, ou <code>&quot;Reset&quot;</code> ;</li>
+<li><code>&quot;Workspace&quot;</code> : <code>&quot;Current&quot;</code> (par défaut) ou <code>&quot;All&quot;</code> ;</li>
+<li><code>&quot;Title&quot;</code> : le nouveau titre.</li>
+</ul>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+window set &quot;Main&quot;, &quot;Look&quot;, &quot;Document&quot;
+window set &quot;Main&quot;, &quot;Flags&quot;, &quot;Not-Resizable&quot;
+window set &quot;Main&quot;, &quot;Title&quot;, &quot;Renamed&quot;
+</code></pre>
+
+<p>Une fenêtre <code>&quot;Modal-All&quot;</code> bloque tout le système ; évitez-la sauf si le programme
+en a vraiment besoin.</p>
+
+<h2 id="pcworkspaces">pcworkspaces</h2>
+
+<p><code>pcworkspaces</code> renvoie le nombre d&#8217;espaces de travail configurés dans le système.</p>
+
+<pre><code class="basic">print &quot;You have &quot;, pcworkspaces, &quot; workspaces&quot;
+</code></pre>
+
+<h2 id="messages">Messages</h2>
+
+<h3 id="message">message$</h3>
+
+<p><code>message$</code> renvoie les messages arrivés depuis le dernier appel, comme une seule
+chaîne dont les parties sont séparées par <code>|</code>. Elle ne se bloque jamais ; quand
+rien ne s&#8217;est passé elle renvoie <code>&quot;&quot;</code>. L&#8217;appel vide la file, donc un message ne
+se voit qu&#8217;une fois - gardez-le ou découpez-le tout de suite.</p>
+
+<p>Les messages que vous devriez gérer :</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Message       </th>
+	<th>Signification           </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>_QuitRequested</code>    </td>
+	<td>on a demandé à l&#8217;application de quitter    </td>
+</tr>
+<tr>
+	<td><code>id$:_QuitRequested</code>   </td>
+	<td>le bouton de fermeture de la fenêtre a été pressé   </td>
+</tr>
+<tr>
+	<td><code>id$:_Activated</code>, <code>id$:_Deactivated</code></td>
+	<td>la fenêtre a pris ou perdu le focus     </td>
+</tr>
+<tr>
+	<td>id et valeur d&#8217;un widget    </td>
+	<td>un widget a été utilisé (voir les chapitres 12 et 13)  </td>
+</tr>
+<tr>
+	<td><code>_Scripting:...</code>    </td>
+	<td>un message d&#8217;un autre programme (voir <code>message send</code>)</td>
+</tr>
+</tbody>
+</table>
+
+<p>Voici la boucle recommandée : découpez la chaîne entière en jetons et traitez
+chaque partie.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+dim m$(8)
+while (not quitting)
+    for i = 1 to token(message$, m$(), &quot;|&quot;)
+        if (m$(i) = &quot;Main:_QuitRequested&quot; or m$(i) = &quot;_QuitRequested&quot;) quitting = true
+    next i
+wend
+window close &quot;Main&quot;
+</code></pre>
+
+<p><code>message$</code> donne aussi aux fenêtres et aux widgets le temps dont ils ont besoin
+pour se dessiner, donc un programme graphique devrait l&#8217;appeler régulièrement
+même quand les messages ne l&#8217;intéressent pas.</p>
+
+<h3 id="messagesend">message send</h3>
+
+<p><code>message send signature$, text$</code> envoie un message à un autre programme
+RenkuBASIC, qui le reçoit comme <code>_Scripting:text$</code>. Elle renvoie 0 en cas de
+succès, ou 1 si le programme n&#8217;a pas été trouvé, 2 si sa file est pleine, 3 pour
+un délai dépassé et 4 pour d&#8217;autres erreurs.</p>
+
+<pre><code class="basic">r = message send &quot;application/x-vnd.myapp&quot;, &quot;hello&quot;
+print &quot;result: &quot;, r
+</code></pre>
+
+<p>La signature d&#8217;un programme est <code>application/x-vnd.renkubasic-app</code>, sauf si un
+commentaire près du début du fichier (le premier kilooctet) en fixe une. Le
+commentaire doit commencer par <code>#</code> comme premier caractère de la ligne, ou par
+<code>//</code>, et le mot <code>mimetype</code> est reconnu quelle que soit sa casse :</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+// mimetype &quot;application/x-vnd.myapp&quot;
+</code></pre>
+
+<p>Deux applications ne peuvent pas partager une signature, donc un seul programme
+à la fois peut tourner avec celle par défaut. Donnez à chaque programme sa propre
+signature dès qu&#8217;il doit tourner à côté d&#8217;un autre : la classique paire de
+programmes de démonstration Ping et Pong le fait en donnant à <code>Pong.yab</code> la
+signature <code>application/x-vnd.Pong.yab</code> et en lui envoyant des messages depuis
+<code>Ping.yab</code>.</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+window open 400, 100 to 600, 300, &quot;Pong&quot;, &quot;Pong&quot;
+while (not quitting)
+    m$ = message$
+    if (instr(m$, &quot;_Scripting&quot;)) print &quot;got &quot;, m$
+    if (instr(m$, &quot;Quit&quot;)) quitting = true
+wend
+window close &quot;Pong&quot;
+</code></pre>
+
+<h2 id="mouse">Mouse</h2>
+
+<h3 id="ismousein">ismousein()</h3>
+
+<p><code>ismousein(view$)</code> renvoie 1 tant que le pointeur de la souris est au-dessus de
+la vue nommée, même si sa fenêtre n&#8217;est pas active.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+print ismousein(&quot;Main&quot;)
+</code></pre>
+
+<h3 id="mousemessage">mouse message$()</h3>
+
+<p><code>mouse message$(view$)</code> renvoie <code>&quot;x:y:left:middle:right&quot;</code> avec les coordonnées
+relatives à la vue et 1 ou 0 pour chaque bouton.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+dim p$(5)
+token(mouse message$(&quot;Main&quot;), p$(), &quot;:&quot;)
+print &quot;mouse at &quot;, p$(1), &quot;,&quot;, p$(2)
+</code></pre>
+
+<h3 id="mousemessage">mouse message$</h3>
+
+<p><code>mouse message$</code> sans vue renvoie les mêmes informations précédées du nom de la
+vue sous le pointeur : <code>&quot;view:x:y:left:middle:right&quot;</code>.</p>
+
+<pre><code class="basic">print mouse message$
+</code></pre>
+
+<h3 id="mouseset">mouse set</h3>
+
+<p><code>mouse set option$</code> change le pointeur. <code>&quot;Hide&quot;</code> le cache, <code>&quot;Show&quot;</code> le ramène,
+<code>&quot;Obscure&quot;</code> le cache jusqu&#8217;à ce qu&#8217;il bouge, et les options <code>&quot;CROSSHAIR&quot;</code>,
+<code>&quot;CROSSHAIR2&quot;</code>, <code>&quot;FACE&quot;</code>, de <code>&quot;CLOCK1&quot;</code> à <code>&quot;CLOCK6&quot;</code> et <code>&quot;WAIT&quot;</code> changent sa
+forme.</p>
+
+<pre><code class="basic">mouse set &quot;Hide&quot;
+sleep 2
+mouse set &quot;Show&quot;
+</code></pre>
+
+<h2 id="clavier">Clavier</h2>
+
+<h3 id="keyboardmessage">keyboard message$()</h3>
+
+<p><code>keyboard message$(view$)</code> renvoie la touche pressée pendant que la vue avait le
+focus, ou <code>&quot;&quot;</code>. Les touches ordinaires se renvoient elles-mêmes, les touches de
+fonction renvoient <code>f1</code> à <code>f24</code>, et les touches spéciales renvoient <code>enter</code>,
+<code>backspace</code>, <code>del</code>, <code>esc</code>, <code>pageup</code>, <code>pagedown</code> et <code>tab</code>. Donnez d&#8217;abord le focus
+à la vue, pour ne pas déranger les widgets de texte.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+option set &quot;Main&quot;, &quot;Focus&quot;, true
+print keyboard message$(&quot;Main&quot;)
+</code></pre>
+
+<h3 id="shortcut">shortcut</h3>
+
+<p><code>shortcut view$, keys$, message$</code> envoie un message chaque fois qu&#8217;une
+combinaison de touches est pressée pendant que la vue a le focus. La dernière
+lettre est la touche ; <code>S</code>, <code>C</code> et <code>O</code> devant elle ajoutent Shift, Control et
+Option. La touche de commande (Alt, ou Control si l&#8217;utilisateur les a échangées)
+en fait toujours partie. <code>&quot;B&quot;</code> est Alt-B, <code>&quot;SQ&quot;</code> est Shift-Alt-Q.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+shortcut &quot;Main&quot;, &quot;B&quot;, &quot;About&quot;
+option set &quot;Main&quot;, &quot;Focus&quot;, true
+if (instr(message$, &quot;About&quot;)) alert &quot;About this program&quot;, &quot;Ok&quot;, &quot;info&quot;
+</code></pre>
+
+<p>Alt-X, Alt-C, Alt-V et Alt-A sont les raccourcis du système pour couper, copier,
+coller et tout sélectionner, et Alt-W et Alt-Q ferment la fenêtre et quittent le
+programme. Ne donnez pas un autre sens à ces combinaisons : <code>shortcut</code> sert aux
+touches que le système n&#8217;utilise pas déjà. Pour les opérations standard, utilisez
+des entrées de menu avec les raccourcis conventionnels (voir le
+<a href="14-Menus.html#raccourcis-et-localisation">chapitre 14</a>), parce que l&#8217;utilisateur
+peut les voir.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

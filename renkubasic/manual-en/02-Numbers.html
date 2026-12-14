@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="2.numbers">2. Numbers</h1>
+
+<hr />
+
+<p><strong>Table of Contents</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#2.numbers">2. Numbers</a>
+<ul>
+<li><a href="#arithmeticoperators">Arithmetic operators</a></li>
+<li><a href="#comparisonoperators">Comparison operators</a></li>
+<li><a href="#logicaloperators">Logical operators</a>
+<ul>
+<li><a href="#pi">pi</a></li>
+<li><a href="#euler">euler</a></li>
+</ul>
+</li>
+<li><a href="#roundingandwholenumbers">Rounding and whole numbers</a>
+<ul>
+<li><a href="#abs">abs()</a></li>
+<li><a href="#sig">sig()</a></li>
+<li><a href="#int">int()</a></li>
+<li><a href="#frac">frac()</a></li>
+<li><a href="#floor">floor()</a></li>
+<li><a href="#ceil">ceil()</a></li>
+<li><a href="#round">round()</a></li>
+</ul>
+</li>
+<li><a href="#powersandroots">Powers and roots</a>
+<ul>
+<li><a href="#sqr">sqr()</a></li>
+<li><a href="#sqrt">sqrt()</a></li>
+</ul>
+</li>
+<li><a href="#trigonometry">Trigonometry</a>
+<ul>
+<li><a href="#sinandcos">sin() and cos()</a></li>
+<li><a href="#tan">tan()</a></li>
+<li><a href="#asinacosandatan">asin(), acos() and atan()</a></li>
+<li><a href="#expandlog">exp() and log()</a></li>
+</ul>
+</li>
+<li><a href="#maximumminimumandremainder">Maximum, minimum and remainder</a>
+<ul>
+<li><a href="#maxandmin">max() and min()</a></li>
+<li><a href="#mod">mod()</a></li>
+</ul>
+</li>
+<li><a href="#randomnumbers">Random numbers</a>
+<ul>
+<li><a href="#ran">ran()</a></li>
+</ul>
+</li>
+<li><a href="#bitoperations">Bit operations</a>
+<ul>
+<li><a href="#andorxorandeor">and(), or(), xor() and eor()</a></li>
+<li><a href="#bitnot">bitnot()</a></li>
+<li><a href="#shlandshr">shl() and shr()</a></li>
+</ul>
+</li>
+<li><a href="#numberconversion">Number conversion</a>
+<ul>
+<li><a href="#bin">bin$()</a></li>
+<li><a href="#hex">hex$()</a></li>
+<li><a href="#dec">dec()</a></li>
+<li><a href="#strandval">str$() and val()</a></li>
+</ul>
+</li>
+<li><a href="#printingnumbers">Printing numbers</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Return to Index</a></p>
+
+<hr />
+
+<p>RenkuBASIC has one kind of number variable: a double-precision floating-point
+value (What that means you can look up in a C manual. Let&#8217;s just say that it is
+more than enough for our purposes). Integer arithmetic, fractions, trigonometry
+and bit operations all work on the same values; functions that need an integer
+(the bit functions, for instance) convert their argument silently.</p>
+
+<p>The implication is that there&#8217;s little point shoehorning your numbers into
+integer format - your program will not save memory or run faster. If you are
+used to indicating integer variables with the % symbol you can do that, but it
+will just be a little reminder to yourself. A wayward division can un-integer
+your variable while leaving the % in place.</p>
+
+<h2 id="arithmeticoperators">Arithmetic operators</h2>
+
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Operator</th>
+	<th>Meaning    </th>
+	<th>Example  </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\+</code> </td>
+	<td>addition    </td>
+	<td><code>print 2 + 3</code> </td>
+</tr>
+<tr>
+	<td><code>\-</code> </td>
+	<td>subtraction, negation</td>
+	<td><code>print 5 - 2, -7</code></td>
+</tr>
+<tr>
+	<td><code>*</code> </td>
+	<td>multiplication  </td>
+	<td><code>print 3 * 4</code> </td>
+</tr>
+<tr>
+	<td><code>/</code>  </td>
+	<td>division    </td>
+	<td><code>print 7 / 2</code> </td>
+</tr>
+<tr>
+	<td><code>^</code> or <code>**</code></td>
+	<td>exponentiation  </td>
+	<td><code>print 2 ^ 10</code> </td>
+</tr>
+</tbody>
+</table>
+
+<p><code>/</code> always produces a fraction: <code>7/2</code> is 3.5, not 3. Use <code>int()</code> or <code>floor()</code> to
+get a whole number.</p>
+
+<pre><code class="basic">print 2 + 3, 10 - 4, 6 * 7, 7 / 2, 2 ^ 8
+</code></pre>
+
+<p>The result is <code>5 6 42 3.5 256</code>.</p>
+
+<p>Exponentiation only produces a result when that result is a real number: the
+power of a negative number with a fractional exponent is not computed.
+Fractional exponents are a way to take roots, so <code>x ^ 0.5</code> is the square root of <code>x</code>:</p>
+
+<pre><code class="basic">print 9 ^ 0.5, 27 ^ (1/3)
+</code></pre>
+
+<p>The usual precedence applies: exponentiation first, then negation, then <code>*</code> and <code>/</code>, then <code>\\+</code> and <code>\\-</code>; parentheses override it.</p>
+
+<pre><code class="basic">print 2 + 3 * 4, (2 + 3) * 4
+</code></pre>
+
+<h2 id="comparisonoperators">Comparison operators</h2>
+
+<p>Comparisons produce 1 when true and 0 when false, and may be used anywhere a
+number may be used.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Operator </th>
+	<th>Meaning              </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>=</code>   </td>
+	<td>equal (in an expression; <code>=</code> at the start of a statement assigns)</td>
+</tr>
+<tr>
+	<td><code>&lt;&gt;</code>  </td>
+	<td>not equal              </td>
+</tr>
+<tr>
+	<td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
+	<td>less, greater, less or equal, greater or equal     </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print 2 = 2, 2 &lt;&gt; 2, 3 &lt; 4, 3 &gt;= 4
+</code></pre>
+
+<p>This prints <code>1 0 1 0</code>.</p>
+
+<h2 id="logicaloperators">Logical operators</h2>
+
+<p><code>and</code>, <code>or</code> and <code>not</code> work on conditions. <code>and</code> and <code>or</code> use logical shortcuts:
+evaluation stops as soon as the answer is known.</p>
+
+<pre><code class="basic">a = 0
+if (a &lt;&gt; 0 and 10 / a &gt; 2) print &quot;impossible&quot;
+print &quot;no division by zero happened&quot;
+</code></pre>
+
+<p>RenkuBASIC recognizes the old <code>let</code> keyword: <code>a = 0</code> and <code>let a = 0</code> are
+identical in function. But that looks terribly old-fashioned these days.</p>
+
+<p>For another thing, we all like neat, organised code, but RenkuBASIC doesn&#8217;t
+care if there are spaces around the = symbol. Bash programmers just let off an
+enormous sigh of relief.</p>
+
+<p><strong>Constants</strong></p>
+
+<h3 id="pi">pi</h3>
+
+<p>The constant 3.14159265359. It is a constant, not a function: write <code>pi</code>, not <code>pi()</code>, and do not assign to it.</p>
+
+<pre><code class="basic">print &quot;The sine of 30 degrees is &quot;, sin(30 * pi / 180)
+</code></pre>
+
+<h3 id="euler">euler</h3>
+
+<p>The constant 2.71828182864, the base of the natural logarithm.</p>
+
+<pre><code class="basic">print euler
+</code></pre>
+
+<h2 id="roundingandwholenumbers">Rounding and whole numbers</h2>
+
+<h3 id="abs">abs()</h3>
+
+<p><code>y = abs(x)</code> returns the absolute value of <code>x</code>.</p>
+
+<pre><code class="basic">print abs(-2), abs(2)
+</code></pre>
+
+<p>Prints <code>2 2</code>.</p>
+
+<h3 id="sig">sig()</h3>
+
+<p><code>y = sig(x)</code> returns 1, -1 or 0, according to the sign of <code>x</code>.</p>
+
+<pre><code class="basic">print sig(-3), sig(0), sig(3)
+</code></pre>
+
+<h3 id="int">int()</h3>
+
+<p><code>y = int(x)</code> returns the integer part of <code>x</code>, discarding the fraction and
+rounding towards zero, so <code>int(-2.5)</code> is -2.</p>
+
+<pre><code class="basic">print int(2.5), int(-2.3)
+</code></pre>
+
+<h3 id="frac">frac()</h3>
+
+<p><code>y = frac(x)</code> returns the fractional part of <code>x</code>, i.e. <code>x - int(x)</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print frac(sqr(a))
+next a
+</code></pre>
+
+<h3 id="floor">floor()</h3>
+
+<p><code>y = floor(x)</code> returns the largest integer that is not greater than <code>x</code>. For
+negative numbers this differs from <code>int()</code>: <code>floor(-1.5)</code> is -2.</p>
+
+<pre><code class="basic">print int(-1.5), floor(-1.5)
+</code></pre>
+
+<p>Prints <code>\-1 -2</code>.</p>
+
+<h3 id="ceil">ceil()</h3>
+
+<p><code>y = ceil(x)</code> returns the smallest integer that is not less than <code>x</code>.</p>
+
+<pre><code class="basic">print ceil(1.5), ceil(2)
+</code></pre>
+
+<p>Prints <code>2 2</code>.</p>
+
+<h3 id="round">round()</h3>
+
+<p><code>y = round(x)</code> returns the nearest integer, with halves rounded away from zero,
+so <code>round(2.5)</code> is 3 and <code>round(-2.5)</code> is -3.</p>
+
+<pre><code class="basic">print round(2.3), round(2.5), round(-2.5)
+</code></pre>
+
+<h2 id="powersandroots">Powers and roots</h2>
+
+<h3 id="sqr">sqr()</h3>
+
+<p><code>y = sqr(x)</code> returns the square of <code>x</code>, the same as <code>x ^ 2</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print a, sqr(a)
+next a
+</code></pre>
+
+<h3 id="sqrt">sqrt()</h3>
+
+<p><code>y = sqrt(x)</code> returns the square root of <code>x</code>, the same as <code>x ^ 0.5</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print a, sqrt(a)
+next a
+</code></pre>
+
+<h2 id="trigonometry">Trigonometry</h2>
+
+<p>All trigonometric functions take and return radians, not degrees. Multiply by
+<code>pi / 180</code> to convert degrees to radians.</p>
+
+<h3 id="sinandcos">sin() and cos()</h3>
+
+<p><code>y = sin(angle)</code> and <code>y = cos(angle)</code> return the sine and cosine of an angle in
+radians.</p>
+
+<pre><code class="basic">for d = 0 to 90 step 30
+    print d, sin(d * pi / 180), cos(d * pi / 180)
+next d
+</code></pre>
+
+<h3 id="tan">tan()</h3>
+
+<p><code>y = tan(angle)</code> returns the tangent of an angle in radians.</p>
+
+<pre><code class="basic">print tan(45 * pi / 180)
+</code></pre>
+
+<h3 id="asinacosandatan">asin(), acos() and atan()</h3>
+
+<p>These are the inverse functions: they return the angle (in radians) whose sine,
+cosine or tangent is the argument.</p>
+
+<p><code>atan()</code> has a two-argument form. <code>atan(y, x)</code> returns the angle of the point <code>(x, y)</code>, in the range <code>\\-pi</code> to <code>pi</code>, whereas <code>atan(y/x)</code> is limited to <code>\\-pi/2</code>
+to <code>pi/2</code>.</p>
+
+<pre><code class="basic">print asin(0.5), acos(0.5), atan(1)
+print atan(-0, -1), atan(-0, 1)
+</code></pre>
+
+<h3 id="expandlog">exp() and log()</h3>
+
+<p><code>exp(x)</code> returns <code>e</code> raised to the power <code>x</code>; <code>log(x)</code> returns the natural
+logarithm, and <code>log(x, base)</code> the logarithm to another base.</p>
+
+<pre><code class="basic">print exp(1), log(euler), log(8, 2)
+</code></pre>
+
+<p>Prints <code>2.71828 1 3</code>.</p>
+
+<h2 id="maximumminimumandremainder">Maximum, minimum and remainder</h2>
+
+<h3 id="maxandmin">max() and min()</h3>
+
+<p><code>max(a, b)</code> and <code>min(a, b)</code> return the larger and the smaller of their two
+arguments.</p>
+
+<pre><code class="basic">print max(3, 7), min(3, 7)
+</code></pre>
+
+<h3 id="mod">mod()</h3>
+
+<p><code>mod(a, b)</code> returns the remainder of the division <code>a / b</code>. For positive numbers
+it is the same as <code>a - b * int(a / b)</code>.</p>
+
+<pre><code class="basic">for a = 1 to 6
+    print a, mod(a, 3)
+next a
+</code></pre>
+
+<h2 id="randomnumbers">Random numbers</h2>
+
+<h3 id="ran">ran()</h3>
+
+<p><code>ran()</code> returns a random number from 0 up to, but not including, 1. <code>ran(n)</code>
+returns one from 0 up to, but not including, <code>n</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print ran(), int(ran(100))
+next a
+</code></pre>
+
+<p>The sequence is seeded from the clock when the program starts, so every run
+differs.</p>
+
+<h2 id="bitoperations">Bit operations</h2>
+
+<p>The bit functions convert their arguments to 32-bit integers and work on their
+binary representation.</p>
+
+<h3 id="andorxorandeor">and(), or(), xor() and eor()</h3>
+
+<pre><code class="basic">print and(6, 3), or(6, 3), xor(7, 4)
+</code></pre>
+
+<p>Prints <code>2 7 3</code>. <code>eor()</code> is another name for <code>xor()</code>.</p>
+
+<h3 id="bitnot">bitnot()</h3>
+
+<p><code>bitnot(x)</code> inverts every bit of <code>x</code>.</p>
+
+<pre><code class="basic">print bin$(bitnot(17))
+</code></pre>
+
+<h3 id="shlandshr">shl() and shr()</h3>
+
+<p><code>shl(x, n)</code> shifts <code>x</code> <code>n</code> bits to the left, filling with zeroes, which is a
+multiplication by 2<sup>n</sup>. <code>shr(x, n)</code> shifts to the right, discarding the bits that
+fall off.</p>
+
+<pre><code class="basic">for i = 0 to 5
+    print shl(1, i), shr(32, i)
+next i
+</code></pre>
+
+<h2 id="numberconversion">Number conversion</h2>
+
+<h3 id="bin">bin$()</h3>
+
+<p><code>bin$(n)</code> returns the binary representation of a number as a string. Negative
+numbers get a leading <code>\-</code>.</p>
+
+<pre><code class="basic">for a = 1 to 5
+    print a, bin$(a)
+next a
+</code></pre>
+
+<h3 id="hex">hex$()</h3>
+
+<p><code>hex$(n)</code> returns the hexadecimal representation of a number.</p>
+
+<pre><code class="basic">print hex$(255), hex$(4095)
+</code></pre>
+
+<h3 id="dec">dec()</h3>
+
+<p><code>dec(s$)</code> converts a hexadecimal string to a number, and <code>dec(s$, 2)</code> a binary
+string. Only bases 2 and 16 are supported.</p>
+
+<pre><code class="basic">print dec(&quot;ff&quot;), dec(&quot;1010&quot;, 2)
+</code></pre>
+
+<p>Prints <code>255 10</code>.</p>
+
+<h3 id="strandval">str$() and val()</h3>
+
+<p><code>str$(n)</code> converts a number to a string and <code>val(s$)</code> converts the leading
+number in a string to a number. They are described with the other string
+functions in <a href="03-Strings.html">chapter 3</a>.</p>
+
+<h2 id="printingnumbers">Printing numbers</h2>
+
+<p><code>print</code> prints a number without trailing zeroes and with as many digits as the
+value needs; very large and very small values switch to exponent notation. To
+control the format, use <code>print using</code> (see
+<a href="07-Console_printing.html#print-using">chapter 7</a>).</p>
+
+<pre><code class="basic">print 1/3, 1e20, 1e-20
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Return to Index</a></p>
+
+</body>
+</html>
+
