@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sottoprogrammiperifile">Sottoprogrammi per i file</h1>
+
+<p><strong>Sottoprogrammi che ottengono informazioni sui file o li gestiscono.</strong></p>
+
+<p>Tenete presente che se c&#8217;è anche solo la minima possibilità che il nome del file
+contenga spazi, dovete metterlo tra virgolette, per esempio
+<code>a$ = chr$(34) + &quot;/boot/home/Desktop/New text file&quot; + chr$(34)</code>.</p>
+
+<p>Per usare questa libreria mettete questo comando presto nel vostro codice:<br />
+<code>import stdlib_files</code></p>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sottoprogrammiperifile">Sottoprogrammi per i file</a>
+<ul>
+<li><a href="#basename">BaseName$()</a></li>
+<li><a href="#bytecount">ByteCount()</a></li>
+<li><a href="#charcount">CharCount()</a></li>
+<li><a href="#directoryexists">DirectoryExists()</a></li>
+<li><a href="#executablefileexists">ExecutableFileExists()</a></li>
+<li><a href="#fileexists">FileExists()</a></li>
+<li><a href="#killfile">Killfile()</a></li>
+<li><a href="#linecount">LineCount()</a></li>
+<li><a href="#makefileexecutable">MakeFileExecutable()</a></li>
+<li><a href="#makefilereadable">MakeFileReadable()</a></li>
+<li><a href="#makefilewritable">MakeFileWritable()</a></li>
+<li><a href="#makefileununexecutable">MakeFileUnUnExecutable()</a></li>
+<li><a href="#makefileununreadable">MakeFileUnUnReadable()</a></li>
+<li><a href="#makefileununwritable">MakeFileUnUnWritable()</a></li>
+<li><a href="#removeextension">RemoveExtension$()</a></li>
+<li><a href="#symlinkexists">SymlinkExists()</a></li>
+<li><a href="#wordcount">WordCount()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<h2 id="basename">BaseName$()</h2>
+
+<p>Ottiene un nome di file togliendo i componenti di directory iniziali.</p>
+
+<p><strong>Uso:</strong> <code>a$ = BaseName(filename$)</code></p>
+
+<p><strong>Esempio</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print BaseName$(&quot;/boot/home/Nextcloud/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="bytecount">ByteCount()</h2>
+
+<p>Restituisce un numero con il numero di byte di un file</p>
+
+<p><strong>Uso</strong>: <code>a = ByteCount(File$)</code></p>
+
+<h2 id="charcount">CharCount()</h2>
+
+<p>Restituisce un numero con il numero di caratteri di un file</p>
+
+<p><strong>Uso</strong>: <code>a = CharCount(File$)</code></p>
+
+<h2 id="directoryexists">DirectoryExists()</h2>
+
+<p>Verifica se esiste una directory.</p>
+
+<p><strong>Uso</strong>: DirectoryExists(File$)</p>
+
+<p>Restituisce: 1 per sì, 0 per no</p>
+
+<h2 id="executablefileexists">ExecutableFileExists()</h2>
+
+<p>Verifica se esiste un file eseguibile.</p>
+
+<p><strong>Uso</strong>: ExecutableFileExists(File$)</p>
+
+<p>Restituisce: 1 per sì, 0 per no</p>
+
+<h2 id="fileexists">FileExists()</h2>
+
+<p>Verifica se esiste un file.</p>
+
+<p><strong>Uso</strong>: FileExists(File$)</p>
+
+<p>Restituisce: 1 per sì, 0 per no</p>
+
+<h2 id="killfile">Killfile()</h2>
+
+<p>Cancella un file</p>
+
+<p><strong>Uso</strong>: KillFile(filename$)</p>
+
+<p>No, non farò una versione per cancellare un mucchio di file. La possibilità di
+trovare spazi nei nomi dei file è troppo da gestire. Provate un ciclo FOR&#8230;NEXT.</p>
+
+<h2 id="linecount">LineCount()</h2>
+
+<p>Restituisce un numero con il numero di righe di un file</p>
+
+<p><strong>Uso</strong>: <code>a = LineCount(File$)</code></p>
+
+<h2 id="makefileexecutable">MakeFileExecutable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileExecutable(File$)</code></p>
+
+<h2 id="makefilereadable">MakeFileReadable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileReadable(File$)</code></p>
+
+<h2 id="makefilewritable">MakeFileWritable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileWritable(File$)</code></p>
+
+<h2 id="makefileununexecutable">MakeFileUnUnExecutable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileUnUnExecutable(File$)</code></p>
+
+<h2 id="makefileununreadable">MakeFileUnUnReadable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileUnUnReadable(File$)</code></p>
+
+<h2 id="makefileununwritable">MakeFileUnUnWritable()</h2>
+
+<p>Rende un file eseguibile</p>
+
+<p><strong>Uso</strong>: <code>MakeFileUnUnWritable(File$)</code></p>
+
+<h2 id="removeextension">RemoveExtension$()</h2>
+
+<p>Toglie l&#8217;estensione di un file</p>
+
+<p>Può essere utile come primo passo quando volete cambiare l&#8217;estensione di un file,
+anche se non sapete quale sia.</p>
+
+<p>I dotfile (file che cominciano con un punto, di solito usati per la configurazione
+e le impostazioni) e i file senza un punto nel nome NON vengono cambiati, perché in
+entrambi i casi otterreste una stringa vuota.</p>
+
+<p>Notate che questa routine non rinomina davvero il file: lo fa il vostro codice. Vi
+dà solo il nome del file senza l&#8217;estensione.</p>
+
+<p><strong>Uso</strong> <code>a$ = RemoveExtension$(filename$)</code></p>
+
+<p><strong>Restituisce:</strong> <code>filename$</code> con l&#8217;estensione tolta.</p>
+
+<p><strong>Esempio</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print RemoveExtension$(&quot;stdlib_files.yab&quot;)
+print RemoveExtension$(&quot;stdlib_files.yab&quot;) + &quot;.bas&quot;
+print RemoveExtension$(&quot;/boot/home/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="symlinkexists">SymlinkExists()</h2>
+
+<p>Verifica se esiste un collegamento simbolico.</p>
+
+<p><strong>Uso</strong>: SymlinkExists(File$)</p>
+
+<p>Restituisce: 1 per sì, 0 per no</p>
+
+<h2 id="wordcount">WordCount()</h2>
+
+<p>Restituisce un numero con il numero di parole di un file</p>
+
+<p><strong>Uso</strong>: <code>a = WordCount(File$)</code></p>
+
+<hr />
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

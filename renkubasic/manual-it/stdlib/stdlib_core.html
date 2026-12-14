@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sottoprogrammidibase">Sottoprogrammi di base</h1>
+
+<p><strong>Sottoprogrammi legati al sistema</strong></p>
+
+<p>Per usare questa libreria mettete questo comando presto nel vostro codice:
+<code>import stdlib_core</code></p>
+
+<p>C&#8217;è una certa sovrapposizione tra questa libreria e <code>stdlib_renkuos</code>.
+Queste routine sono più legate al sistema, mentre <code>stdlib_renkuos</code>
+è più legata alla GUI e specifica di RenkuOS. Comunque la situazione
+è fluida e le routine possono spostarsi tra queste librerie nelle
+prime fasi dello sviluppo di RenkuBASIC.</p>
+
+<p>Per usare questa libreria mettete questo comando presto nel vostro codice:<br />
+<code>import stdlib_core</code></p>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sottoprogrammidibase">Sottoprogrammi di base</a>
+<ul>
+<li><a href="#brightnessdown">BrightnessDown()</a></li>
+<li><a href="#brightnessmid">BrightnessMid()</a></li>
+<li><a href="#brightnessup">BrightnessUp()</a></li>
+<li><a href="#cattextfile">CatTextfile$()</a></li>
+<li><a href="#clearkeyboard">ClearKeyboard()</a></li>
+<li><a href="#dateiso">DateISO$()</a></li>
+<li><a href="#getkey">GetKey$()</a></li>
+<li><a href="#getlanguage">GetLanguage$()</a></li>
+<li><a href="#dateposixdateposixdateposix">DatePosix$(), DATEPOSIX$(), dateposix$()</a></li>
+<li><a href="#findtempdir">FindTempDir$()</a></li>
+<li><a href="#freefile">FreeFile()</a></li>
+<li><a href="#incount">InCount()</a></li>
+<li><a href="#interminal">InTerminal()</a></li>
+<li><a href="#killprogram">KillProgram()</a></li>
+<li><a href="#launchme">LaunchMe()</a></li>
+<li><a href="#loremipsum">LoremIpsum()</a></li>
+<li><a href="#loremipsum">LoremIpsum$()</a></li>
+<li><a href="#mktempdir">MkTempDir$()</a></li>
+<li><a href="#mktempfile">MkTempFile$()</a></li>
+<li><a href="#mountallvolumes">MountAllVolumes()</a></li>
+<li><a href="#mountvolume">MountVolume()</a></li>
+<li><a href="#mountvolumero">MountVolumeRO()</a></li>
+<li><a href="#networkisup">NetworkIsUp()</a></li>
+<li><a href="#readlink">ReadLink$()</a></li>
+<li><a href="#screenmode">ScreenMode$()</a></li>
+<li><a href="#settype">SetType()</a></li>
+<li><a href="#shutdown">ShutDown()</a></li>
+<li><a href="#striplf">StripLF$()</a></li>
+<li><a href="#switchtoworkspace">SwitchToWorkspace()</a></li>
+<li><a href="#sysinfo">SysInfo$()</a></li>
+<li><a href="#termheight">TermHeight()</a></li>
+<li><a href="#termsizewarning">TermSizeWarning()</a></li>
+<li><a href="#termwidth">TermWidth()</a></li>
+<li><a href="#unmountvolume">UnmountVolume()</a></li>
+<li><a href="#vmstat">Vmstat$()</a></li>
+<li><a href="#uname">Uname$()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<h2 id="brightnessdown">BrightnessDown()</h2>
+
+<p>Riduce la luminosità dello schermo del 10%</p>
+
+<p><strong>Uso</strong>: <code>BrightnessDown()</code></p>
+
+<h2 id="brightnessmid">BrightnessMid()</h2>
+
+<p>Imposta la luminosità dello schermo al 50%</p>
+
+<p><strong>Uso</strong>: <code>BrightnessMid()</code></p>
+
+<h2 id="brightnessup">BrightnessUp()</h2>
+
+<p>Aumenta la luminosità dello schermo del 10%</p>
+
+<p><strong>Uso</strong>: <code>BrightnessUp()</code></p>
+
+<h2 id="cattextfile">CatTextfile$()</h2>
+
+<p>Prende il contenuto di un file di testo e lo assegna a una variabile</p>
+
+<p>Un&#8217;alternativa ad aprire un file con OPEN, leggerlo riga per riga e poi chiuderlo con CLOSE.</p>
+
+<p><strong>Uso</strong>: a$ = <code>CatTextfile$(filename$)</code></p>
+
+<h2 id="clearkeyboard">ClearKeyboard()</h2>
+
+<p>Svuota il buffer della tastiera per aiutare a evitare tasti premuti per caso.
+Adattato da una routine QuickBASIC di Matthew R. Usner</p>
+
+<p><strong>Uso</strong>: <code>ClearKeyboard()</code></p>
+
+<p>Richiede CLEAR SCREEN</p>
+
+<h2 id="dateiso">DateISO$()</h2>
+
+<p>Restituisce l&#8217;output del comando <code>date</code> di RenkuOS in formato ISO8601,
+che è diverso dal formato nativo di RenkuBASIC.</p>
+
+<p>Notate che questo restituisce l&#8217;ora del vostro <strong>orologio hardware</strong>.
+Se è impostato su GMT/UTC invece che sull&#8217;ora locale, è quello che otterrete.</p>
+
+<p><strong>Uso:</strong> a$ = DateISO$()</p>
+
+<p><strong>Esempio</strong></p>
+
+<pre><code>import stdlib_core: clear screen
+print date$
+print DatePosix$()
+print DateISO$()
+inkey$
+</code></pre>
+
+<figure>
+<img src="imgs/core_date.png" alt="" />
+</figure>
+
+<h2 id="getkey">GetKey$()</h2>
+
+<p>Sostituto di INKEY$
+INKEY$ non funziona nella versione attuale di RenkuBASIC.
+C&#8217;è qualche incompatibilità tra la versione attuale di
+ncurses e il codice yab. Le indagini continuano, ma fino a
+quando non è risolto, potete usare questo. I tasti rilevabili sono:
+ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz
+1234567890 ~`!@#$%^&amp;*()_+{}[]|:&quot;;'&lt;&gt;,.?/
+f1 .. f12 (su alcune tastiere serve il tasto Fn)
+esc tab scrndown (cioè PgDown) scrnup (cioè PgUp) enter</p>
+
+<p><strong>Uso</strong>: <code>a$ = GetKey$(timeout)</code></p>
+
+<h2 id="getlanguage">GetLanguage$()</h2>
+
+<p>Ottiene la lingua attuale del sistema, per esempio en, de, fr &#8230; .</p>
+
+<p><strong>Uso</strong>: <code>a$ = GetLanguage()</code></p>
+
+<h2 id="dateposixdateposixdateposix">DatePosix$(), DATEPOSIX$(), dateposix$()</h2>
+
+<p>Restituisce l&#8217;output predefinito del comando <code>date</code> di RenkuOS, che
+è in un formato diverso da quello nativo di RenkuBASIC.</p>
+
+<p><strong>Uso:</strong> a$ = DatePosix$()</p>
+
+<p><strong>Esempio:</strong> vedi <code>DateISO$()</code> qui sopra</p>
+
+<h2 id="findtempdir">FindTempDir$()</h2>
+
+<p>Trova la directory TMP di RenkuOS (nel tempo è stata spostata)</p>
+
+<p><strong>Uso</strong>: <code>a$ = FindTempDir$()</code></p>
+
+<p>Altre directory standard che si possono trovare adattando questa
+routine sono elencate in:<br />
+<a href="file:///boot/system/documentation/BeBook/BDirectory.html#Constants_directory_which">file:///boot/system/documentation/BeBook/BDirectory.html#Constants_directory_which</a><br />
+oppure<br />
+<a href="https://www.RenkuOS-os.org/legacy-docs/bebook/BDirectory.html#Constants_directory_which">https://www.RenkuOS-os.org/legacy-docs/bebook/BDirectory.html#Constants_directory_which</a></p>
+
+<h2 id="freefile">FreeFile()</h2>
+
+<p>Restituisce il numero di file libero più basso</p>
+
+<p><strong>Uso</strong>: <code>handle = FreeFile() : open file.txt for writing as #handle</code></p>
+
+<h2 id="incount">InCount()</h2>
+
+<p>Restituisce quante volte una sottostringa si trova dentro una stringa.</p>
+
+<p>Mentre <code>INSTR()</code> vi dice se (e dove) si trova una sottostringa,
+<code>InCount</code> vi dice quante volte si trova.</p>
+
+<p><strong>Uso</strong>: <code>a = InCount(Searchthis$, LookForThis$)</code></p>
+
+<p><strong>Esempio</strong>: <code>print InCount(&quot;abracadabra&quot;, &quot;bra&quot;)</code></p>
+
+<p>Adattato da una routine QuickBASIC di Matthew R. Usner</p>
+
+<h2 id="interminal">InTerminal()</h2>
+
+<p>Stabilisce se il programma gira in un Terminale o no</p>
+
+<p><strong>Uso</strong>: <code>a = InTerminal()</code></p>
+
+<p>Restituisce 1 se gira in un Terminale, 0 se no</p>
+
+<p>Usate questo <strong>PRIMA</strong> di <code>CLEAR SCREEN</code> per stabilire se il programma gira in un
+terminale. <code>CLEAR SCREEN</code> fa cadere il programma se gira senza terminale.</p>
+
+<h2 id="killprogram">KillProgram()</h2>
+
+<p>Per i nostri scopi, questo uccide un intero programma, per
+esempio MediaPlayer o WebPositive, e TUTTE le sue finestre,
+anche se il comando kill sottostante può scendere più in dettaglio.</p>
+
+<p><strong>Uso</strong>: <code>KillProgram(Program$)</code></p>
+
+<h2 id="launchme">LaunchMe()</h2>
+
+<p>Apre qualsiasi programma del sistema, o qualsiasi file nel suo programma predefinito.</p>
+
+<p>(Non si può chiamare OPEN: RenkuBASIC lo usa già)</p>
+
+<p><strong>Uso</strong>: <code>LaunchMe(pathname$)</code></p>
+
+<p><strong>Esempio</strong>: <code>LaunchMe(&quot;/boot/system/apps/Otter-Browser/Otter-Browser&quot;)</code></p>
+
+<h2 id="loremipsum">LoremIpsum()</h2>
+
+<p>Stampa testo di riempimento. Nota: nessun LF alla fine</p>
+
+<p><strong>Uso</strong>: <code>LoremIpsum()</code></p>
+
+<h2 id="loremipsum">LoremIpsum$()</h2>
+
+<p>Salva il testo di riempimento in una variabile di stringa</p>
+
+<p><strong>Uso</strong>: <code>a$ = LoremIpsum$()</code></p>
+
+<h2 id="mktempdir">MkTempDir$()</h2>
+
+<p>Crea una directory temporanea con l&#8217;utilità standard <code>mktemp</code> di RenkuOS, e ne restituisce il nome.</p>
+
+<p>La directory temporanea avrà la forma /tmp/tmp.XXXXXXXXXX,
+dove XXXXXXXXXX è una sequenza alfanumerica casuale.</p>
+
+<p><strong>Uso</strong>: <code>a$ = MkTempDir$()</code></p>
+
+<h2 id="mktempfile">MkTempFile$()</h2>
+
+<p>Crea un file temporaneo con l&#8217;utilità standard <code>mktemp</code> di RenkuOS, e ne restituisce il nome.</p>
+
+<p>Il file temporaneo avrà la forma /tmp/tmp.XXXXXXXXXX,
+dove XXXXXXXXXX è una sequenza alfanumerica casuale.</p>
+
+<p><strong>Uso</strong>: <code>a$ = MkTempFile$()</code></p>
+
+<h2 id="mountallvolumes">MountAllVolumes()</h2>
+
+<p>Monta in lettura e scrittura tutti i volumi montabili</p>
+
+<p><strong>Uso</strong>: <code>MountAllVolumes()</code></p>
+
+<h2 id="mountvolume">MountVolume()</h2>
+
+<p>Monta in lettura e scrittura un volume indicato</p>
+
+<p><strong>Uso</strong>: <code>MountVolume(vol$)</code></p>
+
+<h2 id="mountvolumero">MountVolumeRO()</h2>
+
+<p>Monta in sola lettura un volume indicato</p>
+
+<p><strong>Uso</strong>: <code>MountVolumeRO(vol$)</code></p>
+
+<h2 id="networkisup">NetworkIsUp()</h2>
+
+<p>Fa il ping al server DNS di Google per vedere se la rete funziona.</p>
+
+<p>Fallirà se Google è giù, ma in quel caso la civiltà è crollata
+e avete problemi più grossi! Godetevi l&#8217;apocalisse.</p>
+
+<p>Se la vostra rete è davvero giù, questo può bloccare il programma per qualche secondo.</p>
+
+<p><strong>Uso</strong>: <code>if NetworkIsUp() do something ...</code></p>
+
+<p>Restituisce 1 se la rete funziona, 0 se no.</p>
+
+<h2 id="readlink">ReadLink$()</h2>
+
+<p>Dà il percorso reale di un collegamento simbolico</p>
+
+<p><strong>Uso</strong>: <code>a$ = ReadLink$(link$)</code></p>
+
+<p><strong>Esempio</strong></p>
+
+<pre><code>import stdlib_core: clear screen
+print ReadLink$(&quot;/boot/system/lib/libamd.so.2&quot;)
+
+Output is: /boot/system/lib/libamd.so.2.4.6
+</code></pre>
+
+<h2 id="screenmode">ScreenMode$()</h2>
+
+<p>Ottiene le proprietà dello schermo dello spazio di lavoro attuale di RenkuOS</p>
+
+<p><strong>Uso</strong>: <code>a$ = ScreenMode$()</code></p>
+
+<p><strong>Restituisce</strong>: una stringa con le informazioni seguenti, separate da spazi:</p>
+
+<p>dimensione x, dimensione y, profondità di colore, frequenza</p>
+
+<p>Usate TOKEN o SPLIT per prendere il pezzo che vi serve, poi VAL per trasformarlo in
+un valore numerico.</p>
+
+<h2 id="settype">SetType()</h2>
+
+<p>Imposta il tipo MIME di un file</p>
+
+<p><strong>Uso</strong>: SetType (type$, file$)</p>
+
+<h2 id="shutdown">ShutDown()</h2>
+
+<p>Spegne o riavvia il computer</p>
+
+<p>Mostra una finestra di dialogo spegni/riavvia/annulla</p>
+
+<p><strong>Uso:</strong> <code>ShutDown()</code></p>
+
+<h2 id="striplf">StripLF$()</h2>
+
+<p>Se una funzione o un sottoprogramma restituisce una stringa con un LF indesiderato
+alla fine (non dovrebbe, ma &#8230;) questo lo toglie.
+Controlla anche le terminazioni CR se leggete dati da file DOS/Windows.
+Anche STRIP (o RSTRIP) incorporato lo fa, ma forse volete
+tenere gli spazi e le tabulazioni?</p>
+
+<p><strong>Uso</strong>:	<code>a$ = StripLF$(Other_Function)</code><br />
+oppure<br />
+<code>a$ = Other_Function(parameters)</code><br />
+<code>a$ = StripLF$(a$)</code></p>
+
+<p>Questa routine si usa molto nelle altre librerie.</p>
+
+<h2 id="switchtoworkspace">SwitchToWorkspace()</h2>
+
+<p>Passa allo spazio di lavoro indicato (da 0 a 31, NON da 1 a 32)</p>
+
+<p><strong>Uso</strong>: <code>SwitchToWorkspace(space)</code></p>
+
+<p>se provate a passare a uno spazio di lavoro che non esiste, non succede nulla</p>
+
+<h2 id="sysinfo">SysInfo$()</h2>
+
+<p>Ottiene informazioni sul sistema.</p>
+
+<p>Ottiene informazioni sul sistema dall&#8217;utilità <code>sysinfo</code>, in una stringa davvero
+grande delimitata da LF.</p>
+
+<p><strong>Uso</strong>: a$ = SysInfo$()</p>
+
+<h2 id="termheight">TermHeight()</h2>
+
+<p>Un&#8217;alternativa a <code>peek(&quot;screenheight&quot;)</code></p>
+
+<p>La trovo un po' più affidabile, soprattutto con Konsole</p>
+
+<p><strong>Uso</strong>: <code>a = TermHeight()</code></p>
+
+<h2 id="termsizewarning">TermSizeWarning()</h2>
+
+<p>Avvisa l&#8217;utente se il Terminale è troppo piccolo.</p>
+
+<p>Una finestra di Terminale o Konsole si può ridimensionare fino a dimensioni
+davvero ridicole. Alcuni comandi di RenkuBASIC (in particolare i comandi &#8220;box&#8221; di
+<code>stdlib_native</code>) presuppongono un Terminale di almeno 80x25. Sono solo valori
+predefiniti sensati.</p>
+
+<p>Questa routine, se la chiamate presto nel programma (ma dopo <code>clear screen</code>),
+chiede all&#8217;utente di ridimensionare il Terminale almeno a quella dimensione.</p>
+
+<p><strong>Uso:</strong> <code>TermSizeWarning()</code></p>
+
+<p><strong>Esempio:</strong></p>
+
+<pre><code>import stdlib_core: clear screen
+TermSizeWarning()
+</code></pre>
+
+<h2 id="termwidth">TermWidth()</h2>
+
+<p>Un&#8217;alternativa a <code>peek(&quot;screenwidth&quot;)</code></p>
+
+<p>La trovo un po' più affidabile, soprattutto con Konsole</p>
+
+<p><strong>Uso</strong>: <code>a = TermWidth()</code></p>
+
+<h2 id="unmountvolume">UnmountVolume()</h2>
+
+<p>Smonta un volume indicato</p>
+
+<p><strong>Uso</strong>: <code>UnmountVolume(vol$)</code></p>
+
+<h2 id="vmstat">Vmstat$()</h2>
+
+<p>Ottiene informazioni sul sistema.</p>
+
+<p>Ottiene informazioni sul sistema dall&#8217;utilità <code>vmstat</code>, in una grande stringa
+delimitata da LF, in quest&#8217;ordine:</p>
+
+<ul>
+<li>memoria massima</li>
+<li>memoria libera</li>
+<li>memoria necessaria</li>
+<li>memoria della cache dei blocchi</li>
+<li>spazio di swap massimo</li>
+<li>spazio di swap libero</li>
+<li>page fault</li>
+</ul>
+
+<p><strong>Uso</strong>: a$ = Vmstat$()</p>
+
+<h2 id="uname">Uname$()</h2>
+
+<p>Ottiene informazioni sul sistema.</p>
+
+<p>Ottiene informazioni sul sistema dall&#8217;utilità <code>uname</code>, in una grande stringa, in
+quest&#8217;ordine:</p>
+
+<ul>
+<li>nome del kernel</li>
+<li>nome del nodo di rete</li>
+<li>versione del kernel</li>
+<li>versione del kernel</li>
+<li>macchina</li>
+<li>processore</li>
+<li>sistema operativo</li>
+</ul>
+
+<p>Sulla mia macchina dà:<br />
+<code>RenkuOS shredder 1 hrev57937+129 Dec 10 2024 21:49 x86_64 x86_64 RenkuOS</code></p>
+
+<p>Un po' ripetitivo, ma potete usare SPLIT o TOKEN per prendere i pezzi che vi
+servono davvero.</p>
+
+<hr />
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

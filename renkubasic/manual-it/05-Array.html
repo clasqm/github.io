@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="5.arrayedati">5. Array e dati</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#5.arrayedati">5. Array e dati</a>
+<ul>
+<li><a href="#dim">dim</a></li>
+<li><a href="#riferimentiagliarray">Riferimenti agli array</a></li>
+<li><a href="#arraydim">arraydim()</a></li>
+<li><a href="#arraysize">arraysize()</a></li>
+<li><a href="#arrayerase">arrayerase()</a></li>
+<li><a href="#datimemorizzati:dataeread">Dati memorizzati: data e read</a></li>
+<li><a href="#restore">restore</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Un array contiene molti valori sotto un solo nome. Gli array numerici si scrivono
+<code>a(...)</code>, quelli di stringa <code>a$(...)</code>.</p>
+
+<h2 id="dim">dim</h2>
+
+<p><code>dim</code> crea un array, o ne ingrandisce uno esistente. I suoi argomenti sono
+l&#8217;indice massimo di ogni dimensione, e gli indici partono da 0, quindi <code>dim a(5)</code>
+vi lascia gli elementi da <code>a(0)</code> a <code>a(5)</code> - sei elementi. Gli elementi partono da
+0 o da <code>&quot;&quot;</code>.</p>
+
+<pre><code class="basic">dim a(5)
+for i = 1 to 5
+    a(i) = i * i
+next i
+print a(1), a(5)
+</code></pre>
+
+<p>Si possono creare più array su una riga, e gli array possono avere fino a dieci
+dimensioni:</p>
+
+<pre><code class="basic">dim a(10, 20), names$(5)
+a(3, 4) = 12
+names$(0) = &quot;zero&quot;
+print a(3, 4), names$(0)
+</code></pre>
+
+<p>Consigliamo di non usare troppe dimensioni. I computer non hanno problemi con
+molte dimensioni, ma gli esseri umani sì.</p>
+
+<p>Questo rappresenta un array a una dimensione: <code>dim a(12)</code></p>
+
+<figure>
+<img src="../manual-images/5.0.png" alt="Un array a una sola dimensione" />
+<figcaption>Un array a una sola dimensione</figcaption>
+</figure>
+
+<p>Il nostro vecchio amico foglio di calcolo illustra l&#8217;array a due dimensioni:
+<code>dim a(1000, 3000)</code></p>
+
+<figure>
+<img src="../manual-images/5.1.png" alt="array a 2 dimensioni" />
+<figcaption>array a 2 dimensioni</figcaption>
+</figure>
+
+<p>Anche tre dimensioni le possiamo gestire: <code>dim a(6,10,5)</code></p>
+
+<figure>
+<img src="../manual-images/5.2.png" alt="un foglio di calcolo a tre dimensioni" />
+<figcaption>un foglio di calcolo a tre dimensioni</figcaption>
+</figure>
+
+<p>Ma dopo, che aspetto hanno le cose? Se non riuscite a visualizzarlo, non riuscite
+a programmarlo. E di sicuro non riuscite a correggerlo. Quindi anche se RenkuBASIC
+può gestire array a dieci dimensioni, fidatevi: voi no.</p>
+
+<p><code>dim</code> può solo ingrandire. Chiamarlo di nuovo con una dimensione più grande
+conserva i vecchi valori e riempie i nuovi elementi con 0 o <code>&quot;&quot;</code>; chiamarlo con una
+dimensione più piccola non fa nulla. Il numero di dimensioni di un array esistente
+non si può cambiare. <code>redim</code> è un sinonimo esatto di <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(5)
+a(3) = 99
+dim a(8)
+print a(3), a(8)
+</code></pre>
+
+<p>Stampa <code>99 0</code>.</p>
+
+<p>Dentro un sottoprogramma, <code>local a(5)</code> o <code>static a(5)</code> crea un array locale senza
+<code>dim</code> (vedi il <a href="04-Cicli_e_condizioni.html#sottoprogrammi">capitolo 4</a>).</p>
+
+<h2 id="riferimentiagliarray">Riferimenti agli array</h2>
+
+<p><code>a()</code> con le parentesi vuote si riferisce all&#8217;array nel suo insieme. Passate un
+riferimento a un array a un sottoprogramma e il sottoprogramma lavora sull&#8217;array
+di chi ha chiamato, non su una copia, quindi può cambiarne gli elementi. È anche
+l&#8217;unico modo in cui un sottoprogramma può restituire più valori.</p>
+
+<pre><code class="basic">dim n(5)
+fill(n())
+print n(1), n(5)
+
+sub fill(arr())
+    local i
+    for i = 1 to 5 : arr(i) = i : next i
+end sub
+</code></pre>
+
+<h2 id="arraydim">arraydim()</h2>
+
+<p><code>n = arraydim(a())</code> restituisce il numero di dimensioni di un array: 1 per un
+vettore, 2 per una matrice, e così via.</p>
+
+<pre><code class="basic">dim a(10, 10), b(10)
+print arraydim(a()), arraydim(b())
+</code></pre>
+
+<p>Stampa <code>2 1</code>.</p>
+
+<h2 id="arraysize">arraysize()</h2>
+
+<p><code>n = arraysize(a(), d)</code> restituisce l&#8217;indice massimo della dimensione <code>d</code>
+dell&#8217;array. Per <code>dim a(10, 20)</code>, <code>arraysize(a(), 1)</code> è 10 e <code>arraysize(a(), 2)</code> è
+20, come i numeri dati a <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(10, 20)
+for i = 1 to arraysize(a(), 1)
+    for j = 1 to arraysize(a(), 2)
+        a(i, j) = i * j
+    next j
+next i
+print a(10, 20)
+</code></pre>
+
+<h2 id="arrayerase">arrayerase()</h2>
+
+<p><code>arrayerase(a())</code> cancella un intero array, liberandone la memoria. Segnala
+<code>array 'a()' is Deleted</code> sull&#8217;output standard.</p>
+
+<pre><code class="basic">dim a(5)
+a(1) = 1
+arrayerase(a())
+print &quot;array removed&quot;
+</code></pre>
+
+<p>Solo gli array interi si possono cancellare così; i singoli elementi non si
+possono togliere. Mettete un elemento a 0 o a <code>&quot;&quot;</code> per svuotarlo.</p>
+
+<h2 id="datimemorizzati:dataeread">Dati memorizzati: data e read</h2>
+
+<p><code>data</code> memorizza valori letterali nel programma; <code>read</code> li riprende, una variabile
+alla volta, nell&#8217;ordine in cui compaiono. Numeri e stringhe si possono mescolare in
+una sola istruzione <code>data</code>, e un programma può contenere quante istruzioni <code>data</code>
+vuole.</p>
+
+<pre><code class="basic">read name$, age
+print name$, &quot; is &quot;, age
+
+data &quot;Ada&quot;, 36
+</code></pre>
+
+<p><code>read</code> può riempire anche gli elementi di un array. Questo è il modo classico per
+caricare una tabella in un array:</p>
+
+<pre><code class="basic">dim prime(5)
+for i = 1 to 5 : read prime(i) : next i
+print prime(5)
+
+data 2, 3, 5, 7, 11
+</code></pre>
+
+<p><code>read</code> e <code>data</code> devono andare d&#8217;accordo nel tipo: leggere un numero in una
+variabile di stringa o il contrario è un errore. Quando i dati finiscono, <code>read</code>
+produce un avviso o un errore e la variabile resta a 0 o <code>&quot;&quot;</code>.</p>
+
+<p>A che cosa può servire? Pensate al formato <a href="https://en.wikipedia.org/wiki/Netpbm">Netpbm</a>.
+RenkuOS ha traduttori che scrivono file .pbm e .ppm, file grafici codificati
+interamente in ASCII. Si possono memorizzare come istruzioni data, leggere e
+ripristinare quando serve, e poi usare come grafica. Così distribuite un solo file
+invece di tanti piccoli file grafici che si possono rovinare o perdere. Se volete
+vederlo in azione, guardate l&#8217;editor di testo Trope negli Esempi.</p>
+
+<h2 id="restore">restore</h2>
+
+<p><code>restore</code> riporta il puntatore dei dati all&#8217;inizio, quindi il prossimo <code>read</code>
+ricomincia dalla prima istruzione <code>data</code>. Con un&#8217;etichetta, la lettura comincia
+dalla prima istruzione <code>data</code> dopo quell&#8217;etichetta, il che permette più insiemi di
+dati indipendenti in un solo programma.</p>
+
+<pre><code class="basic">for pass = 1 to 2
+    restore
+    read a, b
+    print a, b
+next pass
+
+data 1, 2
+</code></pre>
+
+<p>Con le etichette:</p>
+
+<pre><code class="basic">restore german
+read one, one$
+print one, one$
+end
+
+label german
+data 1, &quot;eins&quot;
+</code></pre>
+
+<p>L&#8217;elemento 0 di un array è un elemento normale. Le funzioni di stringa <code>token()</code> e
+<code>split()</code> (vedi il <a href="03-Stringhe.html#token">capitolo 3</a>) ridimensionano l&#8217;array che
+ricevono e lasciano inutilizzato l&#8217;elemento 0, quindi i cicli sui loro risultati
+partono da 1.</p>
+
+<p>Quello che non è possibile (e lo abbiamo provato tante volte) è definire <code>label1</code>,
+<code>label2</code>, <code>label3</code> e così via e poi calcolare quale usare: una cosa come
+<code>restore &quot;label&quot; + chr$(choice)</code> semplicemente non funziona.</p>
+
+<p>Il meglio che potete fare è più o meno</p>
+
+<pre><code class="basic">if choice = 1 then
+    restore label1
+elsif choice=2 then
+    restore label2
+else
+    restore label3
+end if
+</code></pre>
+
+<p>Sì, è goffo. Ma è solo un limite del linguaggio che abbiamo scelto.</p>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

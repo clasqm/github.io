@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="appendicec.comandirimossidarenkubasic">Appendice C. Comandi rimossi da RenkuBASIC</h1>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Questi comandi e opzioni di yab non esistono più in RenkuBASIC. Un programma che
+ne usa uno va modificato: <code>bind</code> si ferma con un errore di sintassi e <code>-bind</code> è
+un&#8217;opzione sconosciuta. <code>peek(&quot;isbound&quot;)</code> è l&#8217;unica eccezione - è ancora accettato
+così i vecchi programmi funzionano senza modifiche, e restituisce sempre 0.</p>
+
+<h2 id="bind">bind</h2>
+
+<p><code>bind interpreter$</code> trasformava un programma yab in un eseguibile autonomo che
+portava con sé la propria copia dell&#8217;interprete. RenkuBASIC non lo fa. Per dare a
+un programma un&#8217;icona e una voce nella Deskbar, costruite invece intorno ad esso
+uno stub di avvio; vedete l'<a href="Appendice-D.html">Appendice D</a>.</p>
+
+<pre><code class="basic">rem this is a syntax error in RenkuBASIC
+rem bind &quot;/boot/system/bin/renkubasic&quot;
+</code></pre>
+
+<h2 id="peekisbound">peek(&#8220;isbound&#8221;)</h2>
+
+<p><code>peek(&quot;isbound&quot;)</code> indicava se il programma girava da un eseguibile collegato. La
+chiamata è ancora accettata così i vecchi programmi girano senza modifiche, ma
+restituisce sempre 0.</p>
+
+<pre><code class="basic">print peek(&quot;isbound&quot;)
+</code></pre>
+
+<h2 id="lopzionedellarigadicomando-bind">L&#8217;opzione della riga di comando -bind</h2>
+
+<p>L&#8217;interprete non ha più un&#8217;opzione <code>-bind</code>, e non cerca più un programma
+incorporato nell&#8217;eseguibile da cui è stato avviato. Niente la sostituisce:
+eseguite direttamente il file <code>.yab</code>, oppure tramite uno stub di avvio.</p>
+
+<h2 id="rimozionicollegatesenzaparolachiave">Rimozioni collegate senza parola chiave</h2>
+
+<ul>
+<li>L&#8217;interprete non ha una risorsa di firma propria, quindi un programma senza una
+riga <code>#mimetype</code> viene registrato come <code>application/x-vnd.renkubasic-app</code>
+invece che come <code>application/x-vnd.yab-app</code> di yab. I programmi che indicano la
+propria firma non sono toccati. Un programma trascinato sull&#8217;interprete viene
+semplicemente eseguito.</li>
+<li>La proprietà di scripting <code>YabSendString</code> e i nomi delle classi <code>Yab*</code> della
+libreria condivisa sono conservati, così gli script RenkuOS esistenti che
+pilotano un programma RenkuBASIC in esecuzione continuano a funzionare.</li>
+</ul>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

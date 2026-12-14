@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="14.menu">14. Menu</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#14.menu">14. Menu</a>
+<ul>
+<li><a href="#menu">menu</a></li>
+<li><a href="#menuset">menu set</a></li>
+<li><a href="#submenu">submenu</a></li>
+<li><a href="#subsubmenu">subsubmenu</a></li>
+<li><a href="#scorciatoieelocalizzazione">Scorciatoie e localizzazione</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Una finestra può avere una barra dei menu. I menu si costruiscono voce per voce: la
+prima chiamata a <code>menu</code> crea la barra, le successive aggiungono voci allo stesso
+menu o a uno nuovo, e ogni voce invia un messaggio quando viene scelta.</p>
+
+<h2 id="menu">menu</h2>
+
+<p><code>menu head$, item$, shortcut$, view$</code> aggiunge <code>item$</code> al menu <code>head$</code> su <code>view$</code>.
+Una voce <code>&quot;--&quot;</code> è una linea separatrice. La scorciatoia è una lettera, preceduta
+facoltativamente da <code>S</code> (Shift), <code>C</code> (Control) o <code>O</code> (Option); il tasto comando (di
+solito Alt) ne fa sempre parte. <code>&quot;Q&quot;</code> è Alt-Q e <code>&quot;SQ&quot;</code> è Shift-Alt-Q. Le
+combinazioni <code>&quot;SO&quot;</code>, <code>&quot;SC&quot;</code> e <code>&quot;SCO&quot;</code> non sono supportate.</p>
+
+<p>Una voce scelta invia <code>view$:head$:item$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;About...&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;--&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;Quit&quot;, &quot;Q&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Quit|&quot;) print &quot;quit chosen&quot;
+</code></pre>
+
+<figure>
+<img src="../manual-images/14.0.png" alt="menu" />
+<figcaption>menu</figcaption>
+</figure>
+
+<p>Questo davvero non è il posto per reinventare la ruota. Usate le teste di menu
+convenzionali (<code>File</code>, <code>Edit</code>, <code>View</code>, <code>Help</code>) e le scorciatoie usuali: Alt-N
+nuovo, Alt-O apri, Alt-S salva, Alt-W chiudi, Alt-Q esci, Alt-Z annulla, Alt-X
+taglia, Alt-C copia, Alt-V incolla, Alt-A seleziona tutto, Alt-F trova, Alt-G trova
+ancora, Alt-H aiuto e Alt-P stampa. Una voce che apre una finestra di dialogo
+finisce con tre punti; una voce che agisce subito no. Il resto del programma può
+essere innovativo e d&#8217;avanguardia quanto volete, ma lasciate all&#8217;utente il suo
+sistema di menu convenzionale.</p>
+
+<h2 id="menuset">menu set</h2>
+
+<p><code>menu set head$, radio, view$</code> mette un intero menu in modalità radio, in cui resta
+segnata una sola voce. <code>menu set head$, item$, option$, view$</code> cambia una voce:
+<code>&quot;Disable&quot;</code>, <code>&quot;Enable&quot;</code>, <code>&quot;Mark&quot;</code> o <code>&quot;Plain&quot;</code>.</p>
+
+<pre><code class="basic">menu &quot;Tools&quot;, &quot;Grid&quot;, &quot;&quot;, &quot;Main&quot;
+menu &quot;Tools&quot;, &quot;Rulers&quot;, &quot;&quot;, &quot;Main&quot;
+menu set &quot;Tools&quot;, &quot;Grid&quot;, &quot;mark&quot;, &quot;Main&quot;
+menu set &quot;Tools&quot;, &quot;Rulers&quot;, &quot;disable&quot;, &quot;Main&quot;
+</code></pre>
+
+<p>In modalità radio dovete segnare voi la prima voce; poi le scelte dell&#8217;utente
+sostituiscono il segno.</p>
+
+<pre><code class="basic">menu set &quot;Tools&quot;, true, &quot;Main&quot;
+</code></pre>
+
+<h2 id="submenu">submenu</h2>
+
+<p><code>submenu head$, item$, subitem$, shortcut$, view$</code> aggiunge <code>subitem$</code> sotto
+<code>item$</code> nel menu <code>head$</code>, creando ogni livello mancante. <code>&quot;--&quot;</code> crea un separatore.
+Una sotto-voce scelta invia <code>view$:head$:item$:subitem$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+submenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Info...&quot;, &quot;&quot;, &quot;Main&quot;
+submenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Warning...&quot;, &quot;&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Alerts:Info...|&quot;) print &quot;info chosen&quot;
+</code></pre>
+
+<p>submenu](../manual-images/14.1.png)</p>
+
+<p><strong>submenu set</strong></p>
+
+<p><code>submenu set head$, item$, radio, view$</code> rende il sottomenu un gruppo radio;
+<code>submenu set head$, item$, subitem$, option$, view$</code> disabilita, abilita, segna o
+toglie il segno a una voce.</p>
+
+<pre><code class="basic">submenu set &quot;File&quot;, &quot;Alerts&quot;, true, &quot;Main&quot;
+submenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Warning...&quot;, &quot;disable&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="subsubmenu">subsubmenu</h2>
+
+<p><code>subsubmenu head$, item$, subitem$, subsubitem$, shortcut$, view$</code> aggiunge un
+terzo livello. Una voce scelta invia
+<code>view$:head$:item$:subitem$:subsubitem$</code>.</p>
+
+<pre><code class="basic">window open 100, 100 to 400, 300, &quot;Main&quot;, &quot;Main&quot;
+subsubmenu &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, &quot;Info...&quot;, &quot;&quot;, &quot;Main&quot;
+if (message$ = &quot;Main:File:Alerts:Types:Info...|&quot;) print &quot;info chosen&quot;
+</code></pre>
+
+<p>subsubmenu](../manual-images/14.2.png)</p>
+
+<p>Subsubmenu è un membro abbastanza recente della famiglia. Conviene usarlo con
+parsimonia.</p>
+
+<p><strong>subsubmenu set</strong></p>
+
+<p><code>subsubmenu set head$, item$, subitem$, radio, view$</code> mette il terzo livello in
+modalità radio; la forma a sei argomenti cambia una voce:</p>
+
+<pre><code class="basic">subsubmenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, true, &quot;Main&quot;
+subsubmenu set &quot;File&quot;, &quot;Alerts&quot;, &quot;Types&quot;, &quot;Info...&quot;, &quot;mark&quot;, &quot;Main&quot;
+</code></pre>
+
+<h2 id="scorciatoieelocalizzazione">Scorciatoie e localizzazione</h2>
+
+<p>Le scorciatoie mostrate nei menu sono quelle scopribili: l&#8217;utente le vede e non
+deve ricordarle. <code>shortcut</code> (vedi il <a href="10-Finestre.html#shortcut">capitolo 10</a>)
+serve per le combinazioni di tasti senza una voce di menu.</p>
+
+<p>Quando <code>localize</code> è attivo (vedi il
+<a href="08-Interazioni_con_il_sistema.html#localizzazione">capitolo 8</a>), i messaggi dei
+menu arrivano tradotti. Confrontateli con <code>translate$()</code> così il programma funziona
+in ogni lingua:</p>
+
+<pre><code class="basic">localize
+window open 100, 100 to 300, 200, &quot;Main&quot;, &quot;Main&quot;
+menu &quot;File&quot;, &quot;Quit&quot;, &quot;Q&quot;, &quot;Main&quot;
+if (message$ = translate$(&quot;Main:File:Quit&quot;) + &quot;|&quot;) print &quot;quit&quot;
+</code></pre>
+
+<p>Le scorciatoie non scopribili possono essere un incubo per l&#8217;interfaccia. Se
+dovete usarle, abbiate cura extra a scrivere una buona documentazione.</p>
+
+<p><strong>popupmenu</strong></p>
+
+<p><code>popupmenu x, y, items$, view$</code> apre un menu a una posizione e aspetta una scelta.
+Gli elementi sono separati da <code>|</code>, e <code>\--</code> crea un separatore. La funzione
+restituisce la voce scelta o <code>&quot;&quot;</code> se l&#8217;utente ha cliccato altrove. In un menu a
+comparsa non ci sono sottomenu, modalità radio e segni.</p>
+
+<pre><code class="basic">window open 100, 100 to 300, 300, &quot;Main&quot;, &quot;Main&quot;
+button 10, 10 to 100, 30, &quot;Popup&quot;, &quot;Popup&quot;, &quot;Main&quot;
+do
+    if (instr(message$, &quot;Popup&quot;)) chosen$ = popupmenu 10, 31, &quot;About...|--|Quit&quot;, &quot;Main&quot;
+    print chosen$
+loop
+</code></pre>
+
+<p>Date all&#8217;utente un indizio che esiste un menu a comparsa, per esempio una piccola
+freccia sul pulsante che lo apre o, come in questo esempio, un pulsante vero.</p>
+
+<figure>
+<img src="../manual-images/14.3.png" alt="popup" />
+<figcaption>popup</figcaption>
+</figure>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

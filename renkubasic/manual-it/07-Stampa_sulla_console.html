@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="7.stampasullaconsoleeinput">7. Stampa sulla console e input</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#7.stampasullaconsoleeinput">7. Stampa sulla console e input</a>
+<ul>
+<li><a href="#print">print</a></li>
+<li><a href="#printusing">print using</a></li>
+<li><a href="#input">input</a></li>
+<li><a href="#lineinput">line input</a></li>
+<li><a href="#loschermo:clearscreen">Lo schermo: clear screen</a></li>
+<li><a href="#printat">print at</a></li>
+<li><a href="#printcolor">print color</a></li>
+<li><a href="#printreverse">print reverse</a></li>
+<li><a href="#inkey">inkey$</a></li>
+<li><a href="#getscreeneputscreen">getscreen$() e putscreen</a></li>
+<li><a href="#peekeilterminale">peek e il terminale</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Tutto quello che c&#8217;è in questo capitolo avviene nella finestra del Terminale in
+cui il programma è stato avviato. I comandi per lo schermo alla fine del capitolo
+richiedono una compilazione con il supporto ncurses, che il pacchetto RenkuBASIC
+ha.</p>
+
+<h2 id="print">print</h2>
+
+<p><code>print</code> scrive i suoi argomenti sullo schermo e poi comincia una nuova riga. Gli
+elementi separati da virgole vengono scritti con una tabulazione tra loro; gli
+elementi possono essere numeri o stringhe.</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot;, name$, &quot; version &quot;, 1.8
+</code></pre>
+
+<p>Un punto e virgola finale sopprime la nuova riga, quindi il <code>print</code> successivo
+continua sulla stessa riga:</p>
+
+<pre><code class="basic">print &quot;Hello &quot;;
+print &quot;world!&quot;
+</code></pre>
+
+<p>Una virgola finale lascia invece l&#8217;output a una tabulazione:</p>
+
+<pre><code class="basic">print 1, 2,
+print 3
+</code></pre>
+
+<p><code>print</code> senza argomenti scrive una riga vuota. La stessa istruzione scrive in un
+file quando la segue un numero di file con <code>\#</code>, come mostra il
+<a href="06-Gestione_dei_file.html">capitolo 6</a>, che tratta <code>print #</code>.</p>
+
+<h2 id="printusing">print using</h2>
+
+<p><code>print value using format$</code> stampa un numero in un formato descritto nel
+<a href="03-Stringhe.html#str">capitolo 3</a>. <code>using</code> equivale esattamente a formattare il
+numero con <code>str$()</code>:</p>
+
+<pre><code class="basic">for i = 1 to 3
+    print sqrt(i) using &quot;##.###&quot;
+next i
+</code></pre>
+
+<p>Un secondo argomento sostituisce il punto decimale e il separatore delle migliaia,
+per le lingue che scrivono <code>3,141.59</code> come <code>3.141,59</code>:</p>
+
+<pre><code class="basic">print 3141.59 using(&quot;##,###.##&quot;, &quot;.,&quot;)
+</code></pre>
+
+<h2 id="input">input</h2>
+
+<p><code>input</code> chiede un valore all&#8217;utente. Il suo primo argomento può essere una stringa
+di richiesta; il valore viene messo nella variabile che segue. Senza una richiesta,
+viene stampato un <code>?</code>.</p>
+
+<pre><code class="basic">input &quot;Your name: &quot;, name$
+print &quot;Hello, &quot;, name$
+</code></pre>
+
+<p><code>input</code> divide quello che viene digitato agli spazi bianchi, quindi leggere due
+variabili prende due parole da una riga:</p>
+
+<pre><code class="basic">input &quot;Two numbers: &quot;, a, b
+print a + b
+</code></pre>
+
+<p>La lettura da un file funziona allo stesso modo con un numero di file dopo <code>\#</code>;
+vedete il <a href="06-Gestione_dei_file.html">capitolo 6</a>, che tratta <code>input #</code>.</p>
+
+<h2 id="lineinput">line input</h2>
+
+<p><code>line input</code> legge una riga intera, spazi compresi, e toglie la nuova riga finale.
+È il comando giusto per i nomi, le frasi e le righe di file.</p>
+
+<pre><code class="basic">line input &quot;Say something: &quot;, text$
+print len(text$), &quot; characters&quot;
+</code></pre>
+
+<h2 id="loschermo:clearscreen">Lo schermo: clear screen</h2>
+
+<p>I comandi avanzati per lo schermo richiedono prima uno schermo pulito. <code>clear
+screen</code> cancella il terminale e porta RenkuBASIC in modalità a schermo intero, in
+cui il cursore può essere messo ovunque. Pensatelo come l&#8217;equivalente di <code>tput
+init</code> in uno script bash: entrambi servono ad attivare <code>ncurses</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;The screen is now ours.&quot;
+</code></pre>
+
+<p>Dopo un programma che ha pulito lo schermo, l&#8217;interprete stampa
+<code>\---Program done, press RETURN---</code> e aspetta, così si può leggere l&#8217;output (vedi
+<code>end</code> nel <a href="04-Cicli_e_condizioni.html#terminare-il-programma">capitolo 4</a>).</p>
+
+<h2 id="printat">print at</h2>
+
+<p><code>print at(x, y)</code> stampa a una posizione dello schermo pulito, contando da 0, 0
+nell&#8217;angolo in alto a sinistra. Si può scrivere <code>@</code> per <code>at</code>. Le posizioni oltre lo
+schermo vengono ridotte al suo bordo. <code>peek(&quot;screenwidth&quot;)</code> e
+<code>peek(&quot;screenheight&quot;)</code> danno la dimensione del terminale.</p>
+
+<pre><code class="basic">clear screen
+w = peek(&quot;screenwidth&quot;) - 1
+h = peek(&quot;screenheight&quot;) - 1
+print at(w/2, h/2) &quot;middle&quot;
+</code></pre>
+
+<p>La posizione si può combinare con i colori; l&#8217;ordine è prima <code>color</code>, poi <code>at</code>.</p>
+
+<h2 id="printcolor">print color</h2>
+
+<p><code>print color(fore$)</code> o <code>print color(fore$, back$)</code> cambia i colori del testo per
+quella stampa. I nomi sono <code>black</code>, <code>white</code>, <code>red</code>, <code>blue</code>, <code>green</code>, <code>yellow</code>,
+<code>cyan</code> e <code>magenta</code>, e si possono abbreviare a tre lettere. <code>colour</code> è una grafia
+accettata. I colori richiedono <code>clear screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print color(&quot;red&quot;) &quot;red text&quot;
+print color(&quot;black&quot;, &quot;yellow&quot;) &quot;black on yellow&quot;
+</code></pre>
+
+<h2 id="printreverse">print reverse</h2>
+
+<p><code>print reverse</code> scambia primo piano e sfondo per quella stampa, il che fa risaltare
+il testo. Richiede <code>clear screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;normal, &quot;
+print reverse &quot;reversed&quot;
+</code></pre>
+
+<h2 id="inkey">inkey$</h2>
+
+<p><code>inkey$</code> aspetta la pressione di un tasto e restituisce il tasto come stringa. Con
+un argomento aspetta al massimo quel numero di secondi e restituisce <code>&quot;&quot;</code> se non è
+stato premuto nulla. <code>inkey$</code> richiede <code>clear screen</code>.</p>
+
+<p>I tasti normali restituiscono se stessi; i tasti funzione restituiscono da <code>f1</code> a
+<code>f24</code>, e i tasti speciali restituiscono <code>enter</code>, <code>backspace</code>, <code>del</code>, <code>esc</code>, <code>tab</code>,
+<code>up</code>, <code>down</code>, <code>left</code>, <code>right</code>, <code>home</code>, <code>end</code>, <code>ins</code>, <code>scrnup</code> e <code>scrndown</code>. L&#8217;input
+del mouse in una finestra grafica è descritto nel
+<a href="10-Finestre.html#mouse">capitolo 10</a>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;Press a key, or wait three seconds.&quot;
+k$ = inkey$(3)
+print &quot;You pressed: &quot;, k$
+</code></pre>
+
+<h2 id="getscreeneputscreen">getscreen$() e putscreen</h2>
+
+<p><code>getscreen$(x1, y1, x2, y2)</code> copia un rettangolo dello schermo in una stringa, e
+<code>putscreen s$, x, y</code> ridisegna quella stringa a una posizione. Entrambi richiedono
+<code>clear screen</code>.</p>
+
+<pre><code class="basic">clear screen
+print &quot;Hello&quot;
+s$ = getscreen$(0, 0, 5, 1)
+putscreen s$, 10, 5
+</code></pre>
+
+<h2 id="peekeilterminale">peek e il terminale</h2>
+
+<p><code>peek(&quot;screenwidth&quot;)</code> e <code>peek(&quot;screenheight&quot;)</code> restituiscono la dimensione del
+terminale in caratteri. La loro controparte <code>peek$()</code> e gli altri obiettivi di
+<code>peek</code> sono descritti nel <a href="08-Interazioni_con_il_sistema.html#peek">capitolo 8</a>.</p>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

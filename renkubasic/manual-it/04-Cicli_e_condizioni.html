@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="4.ciclicondizioniesottoprogrammi">4. Cicli, condizioni e sottoprogrammi</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#4.ciclicondizioniesottoprogrammi">4. Cicli, condizioni e sottoprogrammi</a>
+<ul>
+<li><a href="#condizioni">Condizioni</a></li>
+<li><a href="#if">if</a>
+<ul>
+<li><a href="#if...thensuunariga">if &#8230; then su una riga</a></li>
+</ul>
+</li>
+<li><a href="#switch">switch</a></li>
+<li><a href="#cicli">Cicli</a>
+<ul>
+<li><a href="#for...next">for &#8230; next</a></li>
+<li><a href="#while...wend">while &#8230; wend</a></li>
+<li><a href="#repeat...until">repeat &#8230; until</a></li>
+<li><a href="#do...loop">do &#8230; loop</a></li>
+<li><a href="#breakecontinue">break e continue</a></li>
+</ul>
+</li>
+<li><a href="#salti">Salti</a></li>
+<li><a href="#sottoprogrammi">Sottoprogrammi</a></li>
+<li><a href="#librerieeimport">Librerie e import</a></li>
+<li><a href="#terminareilprogramma">Terminare il programma</a></li>
+<li><a href="#interruzioni">Interruzioni</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Questo capitolo tratta le istruzioni che decidono che cosa viene eseguito dopo:
+i salti condizionali, i cicli, i salti e i sottoprogrammi.</p>
+
+<h2 id="condizioni">Condizioni</h2>
+
+<p>Una condizione è un&#8217;espressione ordinaria. <code>true</code> vale 1 e <code>false</code> vale 0, e
+entrambe le parole si possono usare al posto dei numeri:</p>
+
+<pre><code class="basic">ok = true
+if (not ok) print &quot;never&quot;
+</code></pre>
+
+<p><code>and</code>, <code>or</code> e <code>not</code> combinano le condizioni. Si può scrivere <code>!</code> per <code>not</code>, e le
+parentesi rendono chiaro il raggruppamento. Sia <code>and</code> sia <code>or</code> smettono di
+valutare appena il risultato è noto (vedi il
+<a href="01-Introduzione.html#espressioni-e-condizioni">capitolo 1</a>).</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Parola chiave</th>
+	<th>Significato</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>true</code> </td>
+	<td>1  </td>
+</tr>
+<tr>
+	<td><code>false</code></td>
+	<td>0  </td>
+</tr>
+<tr>
+	<td><code>not</code>, <code>!</code></td>
+	<td>negozione </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">a = 5
+if (a &gt; 0 and a &lt; 10) print &quot;single digit&quot;
+if (not (a &gt; 10)) print &quot;smaller than eleven&quot;
+</code></pre>
+
+<h2 id="if">if</h2>
+
+<p>Ci sono due forme. La forma breve non ha <code>then</code> e finisce alla fine della riga,
+quindi solo una riga può essere condizionale:</p>
+
+<pre><code class="basic">if (2 &lt; 3) print &quot;the short form&quot;
+</code></pre>
+
+<p>La forma lunga usa <code>then</code> e va chiusa con <code>endif</code> (o <code>fi</code>, o <code>end if</code>):</p>
+
+<pre><code class="basic">a = 2
+if (a = 1) then
+    print &quot;one&quot;
+elsif (a = 2)
+    print &quot;two&quot;
+else
+    print &quot;something else&quot;
+endif
+</code></pre>
+
+<p><code>elsif</code> si può scrivere anche <code>elseif</code>, e ogni <code>elsif</code> può avere un <code>then</code>
+facoltativo. Il ramo <code>else</code> è facoltativo. Dopo un <code>else</code> non può venire una
+condizione; per quello usate <code>elsif</code>.</p>
+
+<h3 id="if...thensuunariga">if &#8230; then su una riga</h3>
+
+<p>Dopo <code>then</code> possono venire istruzioni sulla stessa riga; in quel caso <code>endif</code>
+serve ancora se la costruzione deve occupare più righe. Tenete separate le due
+forme e la regola è semplice: <code>then</code> più nuova riga richiede <code>endif</code>; senza <code>then</code>
+la condizione vale solo per la riga.</p>
+
+<h2 id="switch">switch</h2>
+
+<p><code>switch</code> confronta un&#8217;espressione con una serie di valori. Ogni ramo comincia con
+<code>case</code>, e l&#8217;intera istruzione finisce con <code>end switch</code>. A differenza di alcuni
+dialetti BASIC, un ramo <strong>non</strong> finisce da solo: usate <code>break</code>, altrimenti viene
+eseguito anche il caso successivo.</p>
+
+<pre><code class="basic">n = 3
+switch n
+    case 1 : print &quot;one&quot; : break
+    case 2 : print &quot;two&quot; : break
+    default : print &quot;many&quot;
+end switch
+</code></pre>
+
+<p>Più etichette <code>case</code> possono condividere un ramo. Un ramo <code>default</code> è facoltativo
+e prende tutto quello che non ha corrisposto a un <code>case</code>.</p>
+
+<pre><code class="basic">switch n
+    case 2 : case 3 : print &quot;two or three&quot; : break
+    case 4 : print &quot;four&quot; : break
+end switch
+</code></pre>
+
+<p><code>case</code> confronta numeri con numeri e stringhe con stringhe; l&#8217;espressione dello
+<code>switch</code> decide quale dei due.</p>
+
+<h2 id="cicli">Cicli</h2>
+
+<h3 id="for...next">for &#8230; next</h3>
+
+<p><code>for</code> fa contare una variabile attraverso un intervallo. <code>step</code> imposta
+l&#8217;incremento, che può essere negativo; il valore predefinito è 1. <code>next</code> può
+nominare la variabile o no.</p>
+
+<pre><code class="basic">for a = 1 to 5
+    print a
+next a
+</code></pre>
+
+<p>I limiti e il passo vengono valutati di nuovo a ogni passaggio, quindi possono
+dipendere dalla variabile del ciclo.</p>
+
+<pre><code class="basic">for a = 10 to 1 step -3
+    print a
+next
+</code></pre>
+
+<h3 id="while...wend">while &#8230; wend</h3>
+
+<p><code>while</code> verifica la sua condizione prima di ogni passaggio, quindi il corpo può
+non essere eseguito mai. <code>wend</code> si può scrivere <code>end while</code>.</p>
+
+<pre><code class="basic">a = 1
+while (a &lt;= 3)
+    print a
+    a = a + 1
+wend
+</code></pre>
+
+<h3 id="repeat...until">repeat &#8230; until</h3>
+
+<p><code>repeat</code> verifica la sua condizione dopo ogni passaggio, quindi il corpo viene
+eseguito almeno una volta, e continua a ripetere <strong>finché</strong> la condizione non
+diventa vera.</p>
+
+<pre><code class="basic">a = 1
+repeat
+    print a
+    a = a + 1
+until (a &gt; 3)
+</code></pre>
+
+<h3 id="do...loop">do &#8230; loop</h3>
+
+<p><code>do</code> e <code>loop</code> creano un ciclo senza fine; uscitene con <code>break</code> o <code>goto</code>.</p>
+
+<pre><code class="basic">a = 1
+do
+    print a
+    a = a + 1
+    if (a &gt; 3) break
+loop
+</code></pre>
+
+<h3 id="breakecontinue">break e continue</h3>
+
+<p><code>break</code> esce dal ciclo o dallo <code>switch</code> più interno. <code>continue</code> avvia subito il
+passaggio successivo di un ciclo <code>for</code>, <code>while</code>, <code>repeat</code> o <code>do</code>; la condizione
+del ciclo viene verificata di nuovo per <code>for</code> e <code>while</code>, ma non per <code>repeat</code> e
+<code>do</code>.</p>
+
+<pre><code class="basic">for a = 1 to 6
+    if (mod(a, 2) = 0) continue
+    print a
+next a
+</code></pre>
+
+<p>Stampa i numeri dispari <code>1 3 5</code>.</p>
+
+<h2 id="salti">Salti</h2>
+
+<p><code>goto</code> continua da un&#8217;etichetta o da un numero di riga; <code>gosub</code> ricorda anche da
+dove è venuto, e <code>return</code> torna lì.</p>
+
+<pre><code class="basic">goto skip
+print &quot;never&quot;
+label skip
+print &quot;here&quot;
+print &quot;before&quot;
+gosub hello
+print &quot;after&quot;
+end
+label hello
+print &quot;inside&quot;
+return
+</code></pre>
+
+<p>Le etichette sono locali al programma o alla libreria in cui appaiono, quindi due
+librerie possono usare lo stesso nome di etichetta. <code>goto</code> può uscire da un ciclo
+ma non va usato per uscire da un sottoprogramma.</p>
+
+<p><code>on goto</code> e <code>on gosub</code> scelgono una destinazione da un elenco, per numero. Un
+numero di 1 o meno sceglie la prima destinazione; un numero oltre la fine sceglie
+l&#8217;ultima, quindi la prima e l&#8217;ultima voce sono comodi ripieghi.</p>
+
+<pre><code class="basic">choice = 2
+on choice goto first, second, first
+label first
+print &quot;first&quot;
+end
+label second
+print &quot;second&quot;
+</code></pre>
+
+<h2 id="sottoprogrammi">Sottoprogrammi</h2>
+
+<p><code>sub</code> definisce un sottoprogramma con un nome, un elenco di parametri
+facoltativo, un corpo e <code>end sub</code>. Un nome che finisce in <code>$</code> restituisce una
+stringa; ogni altro nome restituisce un numero.</p>
+
+<pre><code class="basic">print twice(21)
+
+sub twice(n)
+    return n * 2
+end sub
+</code></pre>
+
+<p>Un sottoprogramma può essere chiamato prima che compaia la sua definizione, può
+usare <code>return</code> in qualsiasi punto, e <code>return</code> senza un valore dà 0 o la stringa
+vuota. Gli argomenti mancanti valgono 0 o <code>&quot;&quot;</code>.</p>
+
+<pre><code class="basic">print greet$(&quot;Renku&quot;)
+
+sub greet$(name$)
+    return &quot;Hello, &quot; + name$ + &quot;!&quot;
+end sub
+</code></pre>
+
+<p>I parametri sono sempre locali. Le altre variabili sono globali se non dichiarate
+diversamente:</p>
+
+<ul>
+<li><code>local</code> rende una variabile locale a questa chiamata, che parte da 0 o da <code>&quot;&quot;</code>
+ogni volta;</li>
+<li><code>static</code> rende una variabile locale al sottoprogramma ma ne conserva il valore
+tra una chiamata e l&#8217;altra;</li>
+<li>gli array si possono dichiarare locali o statici senza <code>dim</code>.</li>
+</ul>
+
+<pre><code class="basic">count()
+count()
+
+
+sub count()
+    static calls
+    calls = calls + 1
+    print calls
+end sub
+</code></pre>
+
+<p><code>numparams</code> (scritto anche <code>numparam</code>) contiene il numero di argomenti
+effettivamente passati, il che permette a un sottoprogramma di servire più forme
+di chiamata:</p>
+
+<pre><code class="basic">print part$(&quot;123456789&quot;, 4)
+print part$(&quot;123456789&quot;, 3, 7)
+
+sub part$(a$, startpos, endpos)
+    if (numparams = 2) return mid$(a$, startpos)
+    return mid$(a$, startpos, endpos - startpos + 1)
+end sub
+</code></pre>
+
+<p><code>from</code> e <code>to</code> sono parole riservate (vedi il
+<a href="16-Miscellanea.html#parole-riservate">capitolo 16</a>), ed è per questo che i
+parametri qui sopra si chiamano <code>startpos</code> e <code>endpos</code>.</p>
+
+<p>Un sottoprogramma e un array non possono avere lo stesso nome, perché <code>name(...)</code>
+è ambiguo tra una chiamata e un elemento.</p>
+
+<h2 id="librerieeimport">Librerie e import</h2>
+
+<p>Una libreria è un file <code>.yab</code> che definisce sottoprogrammi e variabili. <code>import</code>
+la carica; il nome del file si dà senza <code>.yab</code>.</p>
+
+<pre><code class="basic">import mylib
+
+print mylib.square(5)
+</code></pre>
+
+<p>I sottoprogrammi marcati con <code>export</code> sono disponibili anche senza il prefisso
+della libreria; quelli non marcati solo con il prefisso:</p>
+
+<pre><code class="basic">export sub square(n)
+    return n * n
+end sub
+</code></pre>
+
+<p><code>import</code> cerca nella directory corrente, poi in <code>libs</code> e <code>subs</code> sotto di essa,
+poi nella directory delle impostazioni di RenkuBASIC
+(<code>/boot/home/config/settings/renkubasic</code>) o nella directory data con
+<code>\-librarypath</code> (vedi il <a href="01-Introduzione.html#opzioni-della-riga-di-comando">capitolo 1</a>).</p>
+
+<h2 id="terminareilprogramma">Terminare il programma</h2>
+
+<p><code>end</code> ferma il programma. Se è stata aperta una finestra o è stato pulito lo
+schermo, l&#8217;interprete stampa <code>\---Program done, press RETURN---</code> e aspetta, così
+si può leggere l&#8217;output. <code>exit</code> ferma subito e può portare un codice di uscita
+(vedi il <a href="08-Interazioni_con_il_sistema.html#exit">capitolo 8</a>).</p>
+
+<h2 id="interruzioni">Interruzioni</h2>
+
+<p>Ctrl-C di solito ferma il programma con un errore. <code>on interrupt continue</code> ignora
+Ctrl-C finché il programma non finisce o finché <code>on interrupt break</code> non ripristina
+il comportamento predefinito. Usarlo intorno all&#8217;aggiornamento di un file è una
+precauzione sensata.</p>
+
+<pre><code class="basic">on interrupt continue
+print &quot;critical work&quot;
+on interrupt break
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

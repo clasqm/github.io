@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sottoprogrammipericolori">Sottoprogrammi per i colori</h1>
+
+<p><strong>Sottoprogrammi che gestiscono il testo e i colori oltre a quello che <code>RenkuBASIC</code> può fare facilmente.</strong></p>
+
+<p>Per usare questa libreria mettete questo comando presto nel vostro codice:<br />
+<code>import stdlib_color</code></p>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sottoprogrammipericolori">Sottoprogrammi per i colori</a>
+<ul>
+<li><a href="#bold">Bold()</a></li>
+<li><a href="#cleartoblack">ClearToBlack()</a></li>
+<li><a href="#cleartowhite">ClearToWhite()</a></li>
+<li><a href="#inverse">Inverse()</a></li>
+<li><a href="#underline">Underline()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<h2 id="bold">Bold()</h2>
+
+<p>Attiva e disattiva il grassetto</p>
+
+<p><strong>Uso</strong>: <code>Bold(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 per attivare, 0 (o omesso) per disattivare</li>
+</ul>
+
+<p><strong>ATTENZIONE</strong>: Il testo in grassetto non è attivo di default nelle impostazioni del Terminale di RenkuOS.</p>
+
+<h2 id="cleartoblack">ClearToBlack()</h2>
+
+<p>Pulisce lo schermo rendendolo nero - notate che le scritture successive saranno nei colori predefiniti di quel terminale, a meno che non abbiate cura di usare istruzioni PRINT COLOR specifiche.</p>
+
+<p><strong>Uso</strong>: <code>ClearToBlack()</code></p>
+
+<h2 id="cleartowhite">ClearToWhite()</h2>
+
+<p>Pulisce lo schermo rendendolo bianco - notate che le scritture successive saranno nei colori predefiniti di quel terminale, a meno che non abbiate cura di usare istruzioni PRINT COLOR specifiche.</p>
+
+<p><strong>Uso</strong>: <code>ClearToWhite()</code></p>
+
+<h2 id="inverse">Inverse()</h2>
+
+<p>Attiva e disattiva la modalità inversa<br />
+(stesso effetto di <code>PRINT REVERSE</code>, ma chiamarla <code>reverse</code> sarebbe cercare guai)</p>
+
+<p><strong>Uso</strong>: <code>Inverse(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 per attivare, 0 (o omesso) per disattivare</li>
+</ul>
+
+<h2 id="underline">Underline()</h2>
+
+<p>Attiva e disattiva la sottolineatura</p>
+
+<p><strong>Uso</strong>: <code>Underline(mode)</code></p>
+
+<ul>
+<li><code>mode</code>: 1 per attivare, 0 (o omesso) per disattivare</li>
+</ul>
+
+<hr />
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sottoprogrammiesterni">Sottoprogrammi esterni</h1>
+
+<p><strong>Usano programmi esterni dentro il codice RenkuBASIC.</strong></p>
+
+<p>Queste routine usano utilità che non sono incluse in un&#8217;installazione
+predefinita di RenkuOS e non si possono installare dal repository
+RenkuOSPorts, ma vanno scaricate e forse compilate
+da un sito esterno,
+<strong>oppure</strong> sono incluse con RenkuBASIC. Seguono le istruzioni per ogni routine.</p>
+
+<p>Dovete assicurarvi che il vostro utente abbia le utilità sottostanti.</p>
+
+<p>Per usare questa libreria mettete questi comandi presto nel vostro codice:</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_foreign</code></p>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sottoprogrammiesterni">Sottoprogrammi esterni</a>
+<ul>
+<li><a href="#banner">Banner()</a></li>
+<li><a href="#buttonbox">ButtonBox()</a></li>
+<li><a href="#rain">Rain()</a></li>
+<li><a href="#suck">Suck()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<h2 id="banner">Banner()</h2>
+
+<p>Mostra testo grande</p>
+
+<p>È un&#8217;alternativa più semplice a <code>figlet</code> e <code>toilet</code> e
+usa l&#8217;utilità inclusa <code>stdlib_banner</code>. Il codice sorgente originale
+è <a href="https://github.com/UffeJakobsen/sysvbanner">qui</a>. La licenza originale vale
+ancora.</p>
+
+<p>Se distribuite il programma dovrete distribuire con esso anche questo
+eseguibile.</p>
+
+<p><strong>Uso</strong>: Banner (text$)</p>
+
+<h2 id="buttonbox">ButtonBox()</h2>
+
+<p>Crea una finestra con una colonna di pulsanti</p>
+
+<p>Crea e mostra in modo dinamico una serie di pulsanti in
+una finestra GTK3, ognuno dei quali esegue un comando quando viene premuto.</p>
+
+<p><strong>Uso</strong>: <code>ButtonBox(label$, buttons$)</code></p>
+
+<ul>
+<li><code>label$</code>: Il testo nella scheda gialla. Gli spazi sono ammessi.</li>
+<li><code>buttons$</code>: Una stringa con titoli di pulsanti e comandi alternati, separati da spazi.</li>
+</ul>
+
+<p><strong>Esempio</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_foreign
+ButtonBox(&quot;This is a test&quot;, &quot;Editor StyledEdit Browser WebPositive Updater SoftwareUpdater&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/foreign_buttonbox.png" alt="" />
+</figure>
+
+<p><code>ButtonBox()</code> usa l&#8217;utilità <code>sgt</code>. La potete scaricare
+<a href="https://sourceforge.net/projects/misc-RenkuOS-utilities-and-ports/files/sgt/">qui</a>
+e il codice sorgente è <a href="https://github.com/ngpaladi/simple-gtk-tools">qui</a>. La
+licenza originale vale ancora.</p>
+
+<p><code>ButtonBox()</code> <em>stamperà</em> alcuni messaggi di errore nel Terminale. Non è colpa del
+programma ma dell&#8217;implementazione GTK di RenkuOS. Ridisegnate lo schermo dopo
+aver chiamato questa utilità!</p>
+
+<h2 id="rain">Rain()</h2>
+
+<p>Uno screensaver per il terminale</p>
+
+<p><strong>Uso</strong>: <code>Rain()</code></p>
+
+<p>Premete q per uscire dallo screensaver</p>
+
+<p>Rain usa l&#8217;utilità inclusa <code>stdlib_rain</code>. Il codice sorgente
+originale è <a href="https://github.com/nkleemann/ascii-rain">qui</a>.
+Se distribuite il programma dovrete distribuire con esso anche questo
+eseguibile.</p>
+
+<h2 id="suck">Suck()</h2>
+
+<p>Suck pulisce lo schermo del Terminale in modo divertente, &#8220;risucchiando&#8221;
+tutto verso il centro dello schermo. Un&#8217;alternativa
+al comando CLS.</p>
+
+<p>Suck usa l&#8217;utilità inclusa <code>stdlib_suck</code>. Il codice sorgente
+originale è <a href="http://mama.indstate.edu/users/ice/progs.html">qui</a>.
+Se distribuite il programma dovrete distribuire con esso anche questo
+eseguibile.</p>
+
+<p><strong>Uso</strong>: <code>Suck()</code></p>
+
+<hr />
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

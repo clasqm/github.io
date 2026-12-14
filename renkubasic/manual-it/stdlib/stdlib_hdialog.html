@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sottoprogrammiperhdialog">Sottoprogrammi per hdialog</h1>
+
+<p><strong>Mostrano vari widget grafici e prendono informazioni dall&#8217;utente.</strong></p>
+
+<p>Queste routine richiedono l&#8217;utilità <em>hdialog</em>. Non fa parte
+dell&#8217;installazione predefinita di RenkuOS e va installata con il comando
+<code>pkgman install hdialog</code>
+oppure impostata come dipendenza nel <code>.PackageInfo.</code> della vostra app.
+Le routine NON controllano se <em>hdialog</em> è disponibile.</p>
+
+<p>In questa libreria lasciamo che <code>hdialog</code> decida da solo la larghezza e l&#8217;altezza
+più adatte, ma se volete intervenire di persona potete adattare queste routine.</p>
+
+<p>Per usare questa libreria mettete questi comandi presto nel vostro codice:<br />
+<code>import stdlib_core</code><br />
+<code>import stdlib_hdialog</code></p>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sottoprogrammiperhdialog">Sottoprogrammi per hdialog</a>
+<ul>
+<li><a href="#hd_checkbox">HD_Checkbox$()</a></li>
+<li><a href="#hd_color">HD_Color$()</a></li>
+<li><a href="#hd_info">HD_Info()</a></li>
+<li><a href="#hd_input">HD_Input$()</a></li>
+<li><a href="#hd_radiobox">HD_Radiobox$()</a></li>
+<li><a href="#hd_yesno">HD_YesNo()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<h2 id="hd_checkbox">HD_Checkbox$()</h2>
+
+<p>Mostra una casella di controllo con opzioni</p>
+
+<p><strong>Uso</strong>:	a$ = <code>HD_CheckBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em>   1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em>  Il messaggio che volete che la finestra mostri</li>
+<li><em>Options$:</em>  Una stringa di opzioni tra cui dovete sceglierne UNA.
+ Devono essere parole singole (senza spazi), ma potete usare
+ un carattere di sottolineatura o uno spazio non divisibile (Unicode U+00A0). Notate che
+ vengono restituiti anche gli spazi non divisibili, quindi preparatevi a toglierli! A
+ pensarci bene, restate sulle opzioni di una sola parola.</li>
+<li><em>Title$:</em>  Quello che viene stampato nella scheda, se c&#8217;è. Può essere una stringa vuota. Viene ignorato
+ in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>:  L&#8217;opzione scelta come stringa. Se ne viene scelta più di una, vengono restituite con un LF che le separa.</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Checkbox$(1, &quot;How good is RenkuBASIC?\nSelect one or more options&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_checkbox.png" alt="" />
+</figure>
+
+<p>Notate come possiamo dividere Msg$ in 2 righe inserendo un LF (\n).</p>
+
+<h2 id="hd_color">HD_Color$()</h2>
+
+<p>Mostra un selettore di colore di RenkuOS.</p>
+
+<p><strong>Uso</strong>: <code>a$ = HD_Color$ (tab, Msg$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em> 1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em> Il messaggio che volete che la finestra mostri</li>
+<li><em>Title$:</em> Quello che viene stampato nella scheda, se c&#8217;è. Può essere vuoto. Viene ignorato
+in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>: Il codice del colore scelto come stringa RGB, in formato esadecimale.</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Color$(0, &quot;Pick a colour&quot;,&quot;&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_color.png" alt="" />
+</figure>
+
+<h2 id="hd_info">HD_Info()</h2>
+
+<p>Mostra un messaggio (più o meno come l'<code>alert</code> a un pulsante di RenkuOS)</p>
+
+<p><strong>Uso</strong>: HD_Info(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 		1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em> 	Il messaggio che volete che la finestra mostri</li>
+<li><em>Title$:</em> 		Quello che viene stampato nella scheda, se c&#8217;è. Può essere vuoto. Viene ignorato
+in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>: Niente</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+HD_Info(1, &quot;This is a hdialog Info widget\nNote how we can split the\ntext with a linefeed&quot;,&quot;Info!&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_info.png" alt="" />
+</figure>
+
+<h2 id="hd_input">HD_Input$()</h2>
+
+<p>Mostra un widget di inserimento di testo su una riga.</p>
+
+<p><strong>Uso</strong>:	a$ = HD_Input(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 			1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em> 	Il messaggio che volete che la finestra mostri</li>
+<li><em>Title$:</em> 		Quello che viene stampato nella scheda, se c&#8217;è. Può essere vuoto. Viene ignorato
+in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>: Il testo inserito come stringa.</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Input$(1, &quot;Send us your honest opinion of RenkuBASIC&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_input.png" alt="" />
+</figure>
+
+<h2 id="hd_radiobox">HD_Radiobox$()</h2>
+
+<p>Mostra una casella di opzione con opzioni. Molto simile a HD_Checkbox, ma permette di scegliere UNA sola opzione.</p>
+
+<p><strong>Uso</strong>:	a$ = <code>HD_RadioBox$(tab, Msg$, Options$, Title$)</code></p>
+
+<ul>
+<li><em>tab:</em>   1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em>  Il messaggio che volete che la finestra mostri</li>
+<li><em>Options$:</em>  Una stringa di opzioni tra cui dovete sceglierne UNA.
+ Devono essere parole singole (senza spazi), ma potete usare
+ un carattere di sottolineatura o uno spazio non divisibile (Unicode U+00A0). Notate che
+ vengono restituiti anche gli spazi non divisibili, quindi preparatevi a toglierli! A
+ pensarci bene, restate sulle opzioni di una sola parola.</li>
+<li><em>Title$:</em>  Quello che viene stampato nella scheda, se c&#8217;è. Può essere vuoto. Viene ignorato
+ in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>:  L&#8217;opzione scelta come stringa.</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_Radiobox$(1, &quot;How good is RenkuBASIC? Select one option&quot;, &quot;Great! Good Okay Meh Terrible&quot;, &quot;RenkuBASIC opinion poll&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_radiobox.png" alt="" />
+</figure>
+
+<h2 id="hd_yesno">HD_YesNo()</h2>
+
+<p>Mostra una finestra con una domanda e le opzioni sì o no.</p>
+
+<p><strong>Uso</strong>: 				a = HD_YesNo(tab, Msg$, Title$)</p>
+
+<ul>
+<li><em>tab:</em> 			1 per mostrare una scheda, 0 per nessuna scheda (aspetto modale, ma comportamento non modale)</li>
+<li><em>Msg$:</em> 	Il messaggio che volete che la finestra mostri</li>
+<li><em>Title$:</em> 		Quello che viene stampato nella scheda, se c&#8217;è. Può essere una stringa vuota. Viene ignorato
+in una finestra senza scheda.</li>
+</ul>
+
+<p><strong>Restituisce</strong>: 1 per Sì, 0 per No</p>
+
+<p><strong>Esempio</strong>:</p>
+
+<pre><code>import stdlib_core: import stdlib_hdialog
+print HD_YesNo(1, &quot;Do you really, really like  RenkuBASIC?&quot;,&quot;RenkuBASIC customer feedback&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/hdialog_yesno.png" alt="" />
+</figure>
+
+<hr />
+
+<p><a href="../index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

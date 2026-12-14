@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="3.stringhe">3. Stringhe</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#3.stringhe">3. Stringhe</a>
+<ul>
+<li><a href="#unirelestringhe">Unire le stringhe</a></li>
+<li><a href="#confrontarelestringhe">Confrontare le stringhe</a></li>
+<li><a href="#lunghezzaeconversione">Lunghezza e conversione</a>
+<ul>
+<li><a href="#len">len()</a></li>
+<li><a href="#str">str$()</a></li>
+<li><a href="#val">val()</a></li>
+<li><a href="#asc">asc()</a></li>
+<li><a href="#chr">chr$()</a></li>
+</ul>
+</li>
+<li><a href="#scomporrelestringhe">Scomporre le stringhe</a>
+<ul>
+<li><a href="#left">left$()</a></li>
+<li><a href="#right">right$()</a></li>
+<li><a href="#mid">mid$()</a></li>
+<li><a href="#instr">instr()</a></li>
+<li><a href="#rinstr">rinstr()</a></li>
+<li><a href="#token">token()</a></li>
+<li><a href="#split">split()</a></li>
+</ul>
+</li>
+<li><a href="#cambiareilcasoeibordi">Cambiare il caso e i bordi</a>
+<ul>
+<li><a href="#upperelower">upper$() e lower$()</a></li>
+<li><a href="#ltrimrtrimetrim">ltrim$(), rtrim$() e trim$()</a></li>
+<li><a href="#chomp">chomp$()</a></li>
+</ul>
+</li>
+<li><a href="#cercareconimodelli">Cercare con i modelli</a>
+<ul>
+<li><a href="#glob">glob()</a></li>
+</ul>
+</li>
+<li><a href="#sostituireiltesto">Sostituire il testo</a>
+<ul>
+<li><a href="#str_replace">str_replace$()</a></li>
+</ul>
+</li>
+<li><a href="#stringhechecambianosestesse">Stringhe che cambiano se stesse</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>Una stringa è un pezzo di testo. Le variabili di stringa finiscono in <code>$</code>, i
+valori letterali di stringa sono racchiusi tra virgolette doppie, e le funzioni di
+stringa finiscono in <code>$</code> quando restituiscono una stringa.</p>
+
+<p>Una stringa è una sequenza di byte, senza limite di lunghezza sotto la memoria
+disponibile. Non c&#8217;è un tipo carattere separato: una funzione come <code>len()</code> conta i
+byte, e le funzioni di questo capitolo lavorano sui byte, quindi un testo UTF-8 si
+misura in byte e non in caratteri. Quando diciamo testo, intendiamo ASCII a 7 bit</p>
+
+<ul>
+<li>le lettere e i numeri che vedete su una tastiera inglese. Per ora RenkuBASIC
+non va d&#8217;accordo con i caratteri Unicode. È una cosa che intendiamo correggere
+nelle versioni future.</li>
+</ul>
+
+<h2 id="unirelestringhe">Unire le stringhe</h2>
+
+<p>L&#8217;operatore <code>\+</code> unisce le stringhe:</p>
+
+<pre><code class="basic">name$ = &quot;Renku&quot;
+print &quot;Hello, &quot; + name$ + &quot;!&quot;
+</code></pre>
+
+<p><code>\+</code> non mescola mai un numero e una stringa: la conversione si fa con <code>str$()</code> e
+<code>val()</code>.</p>
+
+<h2 id="confrontarelestringhe">Confrontare le stringhe</h2>
+
+<p>Le stringhe si confrontano lettera per lettera. <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code> e <code>&gt;=</code>
+funzionano tutti e restituiscono 1 o 0:</p>
+
+<pre><code class="basic">if (&quot;apple&quot; &lt; &quot;banana&quot;) print &quot;apple comes first&quot;
+</code></pre>
+
+<p>Il confronto distingue le maiuscole dalle minuscole, perché le lettere maiuscole
+vengono prima delle minuscole; <code>lower$()</code> e <code>upper$()</code> aiutano quando il caso non
+deve contare.</p>
+
+<h2 id="lunghezzaeconversione">Lunghezza e conversione</h2>
+
+<h3 id="len">len()</h3>
+
+<p><code>n = len(s$)</code> restituisce il numero di caratteri di <code>s$</code>.</p>
+
+<pre><code class="basic">print len(&quot;RenkuBASIC&quot;), len(&quot;&quot;)
+</code></pre>
+
+<p>Stampa <code>10 0</code>.</p>
+
+<h3 id="str">str$()</h3>
+
+<p><code>s$ = str$(n)</code> converte un numero in una stringa. Un secondo argomento facoltativo
+è un formato, nello stile di <code>printf</code> del C oppure come immagine dell&#8217;output
+voluto con <code>\#</code> per le cifre.</p>
+
+<pre><code class="basic">print str$(42), str$(pi, &quot;%2.3f&quot;), str$(1000*pi, &quot;##,###.##&quot;)
+</code></pre>
+
+<p>Stampa <code>42 3.142 3,141.59</code>. Nelle forme in stile C, <code>%f</code> e <code>%g</code> con una larghezza
+e una precisione si comportano come in C. Nelle forme a immagine, <code>\#</code> sta per una
+cifra, il punto decimale è un <code>.</code> letterale, e le virgole raggruppano le cifre. Un
+terzo argomento sostituisce la virgola e il punto, per esempio
+<code>str$(x, &quot;##,###.##&quot;, &quot;.,&quot;)</code> per le lingue che scrivono <code>3.141,59</code>.</p>
+
+<p>Se il numero non entra nell&#8217;immagine - troppe cifre prima del punto - viene
+restituita invariata la stringa di formato stessa, quindi controllate i vostri
+formati.</p>
+
+<h3 id="val">val()</h3>
+
+<p><code>n = val(s$)</code> restituisce il numero all&#8217;inizio di <code>s$</code>. Gli spazi iniziali sono
+ammessi; se la stringa non comincia con un numero, <code>val()</code> restituisce 0.</p>
+
+<pre><code class="basic">print val(&quot;12.5&quot;), val(&quot; 7 apples&quot;), val(&quot;none&quot;)
+</code></pre>
+
+<p>Stampa <code>12.5 7 0</code>.</p>
+
+<h3 id="asc">asc()</h3>
+
+<p><code>n = asc(s$)</code> restituisce il codice del carattere iniziale di <code>s$</code>.</p>
+
+<pre><code class="basic">print asc(&quot;A&quot;), asc(&quot;a&quot;)
+</code></pre>
+
+<h3 id="chr">chr$()</h3>
+
+<p><code>s$ = chr$(n)</code> restituisce il carattere con codice <code>n</code>. I caratteri di controllo
+si possono anche scrivere con le sequenze di escape dentro un valore letterale
+(vedi il <a href="16-Miscellanea.html#sequenze-di-escape">capitolo 16</a>).</p>
+
+<p><strong>Tabella dei codici dei caratteri:</strong></p>
+
+<pre><code>    0 NUL    16 DLE    32      48 0    64 @    80 P    96 `   112 p 
+    1 SOH    17 DC1    33 !    49 1    65 A    81 Q    97 a   113 q 
+    2 STX    18 DC2    34 &quot;    50 2    66 B    82 R    98 b   114 r 
+    3 ETX    19 DC3    35 #    51 3    67 C    83 S    99 c   115 s 
+    4 EOT    20 DC4    36 $    52 4    68 D    84 T   100 d   116 t 
+    5 ENQ    21 NAK    37 %    53 5    69 E    85 U   101 e   117 u 
+    6 ACK    22 SYN    38 &amp;    54 6    70 F    86 V   102 f   118 v 
+    7 BEL    23 ETB    39 '    55 7    71 G    87 W   103 g   119 w 
+    8 BS     24 CAN    40 (    56 8    72 H    88 X   104 h   120 x 
+    9 HT     25 EM     41 )    57 9    73 I    89 Y   105 i   121 y 
+   10 LF     26 SUB    42 *    58 :    74 J    90 Z   106 j   122 z 
+   11 VT     27 ESC    43 +    59 ;    75 K    91 [   107 k   123 { 
+   12 FF     28 FS     44 ,    60 &lt;    76 L    92 \   108 l   124 | 
+   13 CR     29 GS     45 -    61 =    77 M    93 ]   109 m   125 } 
+   14 SO     30 RS     46 .    62 &gt;    78 N    94 ^   110 n   126 ~ 
+   15 SI     31 US     47 /    63 ?    79 O    95 _   111 o   127 DEL 
+
+print &quot;a&quot;, chr$(10), &quot;b&quot;
+</code></pre>
+
+<p>Stampa <code>a</code> e <code>b</code> su righe separate perché il carattere 10 è LF, che sta per Line
+Feed (avanzamento di riga). Dei primi 32 caratteri, 10 e 27 sono i soli che
+probabilmente interessano ai programmatori RenkuBASIC.</p>
+
+<h2 id="scomporrelestringhe">Scomporre le stringhe</h2>
+
+<p>Le posizioni nelle stringhe contano da 1, non da 0.</p>
+
+<h3 id="left">left$()</h3>
+
+<p><code>s$ = left$(text$, n)</code> restituisce i primi <code>n</code> caratteri di <code>text$</code>. Si può anche
+assegnare ad essa, il che sovrascrive quei caratteri sul posto:</p>
+
+<pre><code class="basic">a$ = &quot;Heiho World!&quot;
+left$(a$, 5) = &quot;Hello&quot;
+print a$
+</code></pre>
+
+<p>Stampa <code>Hello World!</code>. L&#8217;assegnazione non cambia mai la lunghezza della stringa.</p>
+
+<h3 id="right">right$()</h3>
+
+<p><code>s$ = right$(text$, n)</code> restituisce gli ultimi <code>n</code> caratteri, e si può assegnare
+ad essa come a <code>left$</code>.</p>
+
+<pre><code class="basic">print right$(&quot;RenkuBASIC&quot;, 5)
+</code></pre>
+
+<p>Stampa <code>BASIC</code>.</p>
+
+<h3 id="mid">mid$()</h3>
+
+<p><code>s$ = mid$(text$, start, n)</code> restituisce <code>n</code> caratteri che cominciano dalla
+posizione <code>start</code>. Senza il terzo argomento restituisce tutto fino alla fine della
+stringa. Si può assegnare anche a <code>mid$</code>.</p>
+
+<pre><code class="basic">a$ = &quot;Hello World!&quot;
+mid$(a$, 7, 5) = &quot;there&quot;
+print a$
+</code></pre>
+
+<p>Stampa <code>Hello there!</code>.</p>
+
+<h3 id="instr">instr()</h3>
+
+<p><code>p = instr(text$, find$)</code> restituisce la posizione della prima occorrenza di
+<code>find$</code> in <code>text$</code>, oppure 0 se non c&#8217;è. Un terzo argomento imposta la posizione
+da cui comincia la ricerca.</p>
+
+<pre><code class="basic">print instr(&quot;abcabc&quot;, &quot;bc&quot;), instr(&quot;abcabc&quot;, &quot;bc&quot;, 3), instr(&quot;abc&quot;, &quot;z&quot;)
+</code></pre>
+
+<p>Stampa <code>2 5 0</code>.</p>
+
+<h3 id="rinstr">rinstr()</h3>
+
+<p><code>p = rinstr(text$, find$)</code> restituisce la posizione dell&#8217;ultima occorrenza. Un
+terzo argomento imposta da dove comincia la ricerca.</p>
+
+<pre><code class="basic">print rinstr(&quot;foofoofoobar&quot;, &quot;foo&quot;), instr(&quot;foofoofoobar&quot;, &quot;foo&quot;)
+</code></pre>
+
+<p>Stampa <code>7 1</code>.</p>
+
+<h3 id="token">token()</h3>
+
+<p><code>n = token(text$, array$())</code> divide <code>text$</code> in parole e le mette in un array di
+stringhe, che viene ridimensionato se serve (vedi il <a href="05-Array.html">capitolo 5</a>
+per gli array). Senza un terzo argomento, spazi e tabulazioni separano le parole;
+un terzo argomento è un insieme di caratteri separatori. <code>token()</code> non produce mai
+token vuoti e restituisce il loro numero. L&#8217;elemento 0 dell&#8217;array non si usa.</p>
+
+<pre><code class="basic">dim w$(8)
+n = token(&quot;one,two;three&quot;, w$(), &quot;,;&quot;)
+for i = 1 to n : print w$(i) : next i
+</code></pre>
+
+<h3 id="split">split()</h3>
+
+<p><code>n = split(text$, array$())</code> è come <code>token()</code>, ma tiene i token vuoti: ogni
+separatore produce un nuovo token. Restituisce il numero di token.</p>
+
+<pre><code class="basic">dim w$(8)
+n = split(&quot;a,,b&quot;, w$(), &quot;,&quot;)
+print n, &quot; tokens&quot;
+</code></pre>
+
+<p>Stampa <code>3 tokens</code>.</p>
+
+<h2 id="cambiareilcasoeibordi">Cambiare il caso e i bordi</h2>
+
+<h3 id="upperelower">upper$() e lower$()</h3>
+
+<p><code>upper$(s$)</code> restituisce la stringa in maiuscolo, <code>lower$(s$)</code> in minuscolo.
+Cambiano solo le lettere ASCII.</p>
+
+<pre><code class="basic">print upper$(&quot;Renku&quot;), lower$(&quot;BASIC&quot;)
+</code></pre>
+
+<h3 id="ltrimrtrimetrim">ltrim$(), rtrim$() e trim$()</h3>
+
+<p>Queste tolgono gli spazi bianchi (spazi e tabulazioni) dall&#8217;inizio, dalla fine, o
+da entrambe le estremità di una stringa.</p>
+
+<pre><code class="basic">a$ = &quot;  Hello  &quot;
+print &quot;[&quot; + trim$(a$) + &quot;]&quot;, &quot;[&quot; + ltrim$(a$) + &quot;]&quot;, &quot;[&quot; + rtrim$(a$) + &quot;]&quot;
+</code></pre>
+
+<h3 id="chomp">chomp$()</h3>
+
+<p><code>chomp$(s$)</code> toglie un carattere di nuova riga finale, se c&#8217;è. È utile per
+l&#8217;output di <code>system$()</code>, che finisce con una nuova riga (vedi il
+<a href="08-Interazioni_con_il_sistema.html">capitolo 8</a>).</p>
+
+<pre><code class="basic">print &quot;Hello &quot; + chomp$(&quot;world\n&quot;) + &quot;!&quot;
+</code></pre>
+
+<h2 id="cercareconimodelli">Cercare con i modelli</h2>
+
+<h3 id="glob">glob()</h3>
+
+<p><code>glob(text$, pattern$)</code> restituisce 1 se tutto <code>text$</code> corrisponde a <code>pattern$</code>. In
+un modello, <code>*</code> corrisponde a un numero qualsiasi di caratteri (anche nessuno) e
+<code>?</code> corrisponde a esattamente uno. La corrispondenza distingue le maiuscole dalle
+minuscole.</p>
+
+<pre><code class="basic">print glob(&quot;abc&quot;, &quot;a*&quot;), glob(&quot;abc&quot;, &quot;a?&quot;), glob(&quot;abc&quot;, &quot;A*&quot;)
+</code></pre>
+
+<p>Stampa <code>1 0 0</code>.</p>
+
+<h2 id="sostituireiltesto">Sostituire il testo</h2>
+
+<h3 id="str_replace">str_replace$()</h3>
+
+<p><code>str_replace$(text$, find$, replace$)</code> restituisce <code>text$</code> con ogni occorrenza di
+<code>find$</code> sostituita da <code>replace$</code>.</p>
+
+<pre><code class="basic">print str_replace$(&quot;one fish, two fish&quot;, &quot;fish&quot;, &quot;cat&quot;)
+</code></pre>
+
+<p>Stampa <code>one cat, two cat</code>. La funzione non cambia i suoi argomenti; assegnate il
+risultato a una variabile se volete conservarlo.</p>
+
+<h2 id="stringhechecambianosestesse">Stringhe che cambiano se stesse</h2>
+
+<p><code>left$()</code>, <code>right$()</code> e <code>mid$()</code> sono le sole funzioni che possono stare a
+sinistra di un&#8217;assegnazione. Non cambiano mai la lunghezza della stringa: la
+sostituzione viene scritta sopra i caratteri esistenti, e l&#8217;eccesso è scartato (o
+la stringa viene riempita con spazi se la sostituzione è più corta, e in quel caso
+potete vedere spazi finali).</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+mid$(s$, 3, 4) = &quot;abcd&quot;
+print s$
+</code></pre>
+
+<p>Stampa <code>12abcd78</code>.</p>
+
+<p>Un altro modo di fare la stessa cosa sarebbe</p>
+
+<pre><code class="basic">s$ = &quot;12345678&quot;
+print left$(s$, 2) + &quot;abcd&quot; + mid$(s$, 7)
+</code></pre>
+
+<p>Usate la forma che trovate più comoda.</p>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

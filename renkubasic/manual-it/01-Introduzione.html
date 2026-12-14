@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="1.introduzione">1. Introduzione</h1>
+
+<h2 id="checosaèrenkubasic">Che cosa è RenkuBASIC</h2>
+
+<p>RenkuBASIC è un interprete BASIC tradizionale con un&#8217;interfaccia grafica moderna.
+Capisce le costruzioni classiche del BASIC - i numeri di riga, <code>goto</code>, <code>gosub</code>,
+<code>read</code>/<code>data</code>, le variabili di stringa che finiscono in <code>$</code> - e aggiunge
+sottoprogrammi e funzioni veri, librerie, array, cicli strutturati e accesso
+diretto all&#8217;interfaccia utente di RenkuOS.</p>
+
+<p>Deriva da <a href="https://github.com/lorglas/yab">yab</a>, che a sua volta deriva da
+<a href="https://github.com/marcIhm/yabasic">yabasic</a>. I programmi scritti per yab di
+solito funzionano senza modifiche. I programmi yabasic funzionano se non usano la
+&#8220;finestra grafica&#8221;. RenkuBASIC è l&#8217;edizione per RenkuOS di questa tradizione di
+programmazione: i comandi grafici parlano l&#8217;API di RenkuOS, l&#8217;interprete si
+registra come applicazione di RenkuOS, e un piccolo stub di avvio dà a ogni
+programma la sua voce nella Deskbar e in &#8220;Applicazioni recenti&#8221; (vedi
+<a href="Appendice-D.html">Appendice D</a>).</p>
+
+<p>RenkuBASIC è formato dall&#8217;eseguibile <code>renkubasic</code> e dalla libreria
+<code>librenkubasic.so</code>. Non serve altro. C&#8217;è un solo interprete per i programmi da
+console e per quelli grafici. Un programma che non apre finestre si comporta
+come qualsiasi BASIC da terminale; uno che apre una finestra diventa
+un&#8217;applicazione RenkuOS, qualunque tradizione usi. RenkuBASIC può eseguire questo
+codice CLI di 50 anni fa:</p>
+
+<figure>
+<img src="../manual-images/1.2.png" alt="Hammurabi" />
+<figcaption>Hammurabi</figcaption>
+</figure>
+
+<p>e può creare un programma grafico moderno pieno di widget che funzionano:</p>
+
+<figure>
+<img src="../manual-images/1.3.png" alt="AllInOne" />
+<figcaption>AllInOne</figcaption>
+</figure>
+
+<p>e qualsiasi cosa nel mezzo.</p>
+
+<h3 id="eseguireunprogramma">Eseguire un programma</h3>
+
+<p>Scrivete il programma in un editor di testo e salvatelo con l&#8217;estensione <code>.yab</code>,
+per esempio <code>Hello.yab</code>. Poi eseguitelo da un Terminale:</p>
+
+<pre><code class="sh">renkubasic Hello.yab
+</code></pre>
+
+<p>Un programma può anche partire dal Tracker, facendo di <code>renkubasic</code> il programma
+che apre i file <code>.yab</code>, oppure creando per esso uno stub di avvio (vedi
+<a href="Appendice-D.html">Appendice D</a>).</p>
+
+<p>L&#8217;interprete legge il file, lo compila e lo esegue. Gli errori sono riportati con
+il numero di riga e il testo che li ha causati; non parte nulla finché tutto il
+programma non è stato letto e compilato, quindi un errore di sintassi in un punto
+qualsiasi impedisce al programma di partire.</p>
+
+<p>Un ambiente di sviluppo integrato è un editor di testo più sofisticato, in cui
+potete eseguire il programma con la pressione di un tasto. RenkuBASIC non
+include un IDE. Questo non vuol dire che non ci sarà mai: vuol dire solo che gli
+IDE che svilupperemo per il linguaggio saranno distribuiti in pacchetti separati.</p>
+
+<h2 id="unprimoprogramma">Un primo programma</h2>
+
+<p>Salvate questo come <code>Hello.yab</code> (o <code>test.bas</code>, o quello che volete), ed
+eseguitelo:</p>
+
+<pre><code class="basic">print &quot;Hello, world!&quot;
+name$ = &quot;RenkuBASIC&quot;
+print &quot;This is &quot; + name$
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.0.png" alt="Il nostro primo programma!" />
+<figcaption>Il nostro primo programma!</figcaption>
+</figure>
+
+<p><code>print</code> scrive nella finestra del Terminale (vedi il <a href="07-Stampa_sulla_console.html">capitolo 7</a>). La seconda riga assegna una stringa alla variabile <code>name$</code>; il <code>$</code>
+indica una variabile di stringa, e una variabile senza di esso contiene un
+numero.</p>
+
+<p>Ogni programma RenkuBASIC è un&#8217;applicazione RenkuOS, quindi ha una firma MIME:
+<code>application/x-vnd.renkubasic-app</code>, a meno che il programma non indichi la
+propria in un commento vicino all&#8217;inizio del file.</p>
+
+<pre><code class="basic">#mimetype &quot;application/x-vnd.Pong.yab&quot;
+print &quot;Hello, world!&quot;
+name$ = &quot;RenkuBASIC&quot;
+print &quot;This is &quot; + name$
+</code></pre>
+
+<p>Gli altri programmi usano la firma per inviare messaggi a questo (vedi
+<code>message send</code> nel <a href="10-Finestre.html#message-send">capitolo 10</a>). Due
+applicazioni non possono condividere una firma, quindi un programma che deve
+girare accanto a un altro ha bisogno di una firma propria. L&#8217;interprete non
+porta con sé una risorsa di firma, quindi non avverte mai di una differenza.</p>
+
+<h2 id="modalitàdiretta">Modalità diretta</h2>
+
+<p>Avviato senza un nome di file, RenkuBASIC legge un programma dalla tastiera e lo
+esegue appena premete Invio due volte:</p>
+
+<pre><code class="sh">renkubasic
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.1.png" alt="modalità diretta" />
+<figcaption>modalità diretta</figcaption>
+</figure>
+
+<p>Serve per esperimenti rapidi: il programma non si può salvare, quindi usate un
+editor per tutto quello che volete conservare.</p>
+
+<h2 id="opzionidellarigadicomando">Opzioni della riga di comando</h2>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Opzione   </th>
+	<th>Significato                  </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\-help</code>   </td>
+	<td>breve aiuto; <code>\-help-usage</code> e <code>\-help-license</code> stampano l&#8217;uso e la licenza</td>
+</tr>
+<tr>
+	<td><code>\-version</code>  </td>
+	<td>stampa la versione ed esce              </td>
+</tr>
+<tr>
+	<td><code>\-execute COMMANDS</code></td>
+	<td>esegue i comandi dati come una sola stringa, per esempio <code>renkubasic -execute &quot;print 2+2&quot;</code>  </td>
+</tr>
+<tr>
+	<td><code>\-check</code>  </td>
+	<td>compila soltanto e segnala possibili problemi di compatibilità       </td>
+</tr>
+<tr>
+	<td><code>\-docu NAME</code> </td>
+	<td>stampa la documentazione incorporata di un programma o di una libreria (vedi <code>doc</code>)    </td>
+</tr>
+<tr>
+	<td><code>\-librarypath DIR</code></td>
+	<td>cerca le librerie in DIR prima della directory delle librerie predefinita     </td>
+</tr>
+<tr>
+	<td><code>\-infolevel LEVEL</code></td>
+	<td>quanto output diagnostico mostrare: <code>debug</code>, <code>note</code>, <code>warning</code> (predefinito), <code>error</code> o <code>fatal</code></td>
+</tr>
+<tr>
+	<td><code>\-enter</code>  </td>
+	<td>aspetta Invio dopo la fine del programma         </td>
+</tr>
+<tr>
+	<td><code>\--</code>   </td>
+	<td>tutto quello che segue appartiene al programma, non all&#8217;interprete    </td>
+</tr>
+</tbody>
+</table>
+
+<p>Le opzioni si possono abbreviare. Una forma breve sceglie la prima opzione
+nell&#8217;elenco dell&#8217;interprete che le corrisponde, quindi <code>\-e</code> significa <code>\-enter</code>,
+non <code>\-execute</code>; scrivete <code>\-ex</code> o <code>\-execute</code> per quest&#8217;ultima.</p>
+
+<h2 id="strutturadelprogramma">Struttura del programma</h2>
+
+<p>Un programma è una sequenza di righe. I numeri di riga non sono obbligatori, ma
+potete usarli, e <code>goto</code> e <code>gosub</code> accettano sia un numero di riga sia un&#8217;etichetta.
+Una riga può contenere più istruzioni, separate da due punti:</p>
+
+<pre><code class="basic">a = 1
+b = 2
+print a + b
+</code></pre>
+
+<p>e</p>
+
+<pre><code class="basic">a = 1 : b = 2 : print a + b
+</code></pre>
+
+<p>sono esattamente lo stesso pezzo di codice. Due punti alla fine di una riga sono
+ammessi. Lo è anche una riga che contiene solo due punti.</p>
+
+<p>RenkuBASIC non ha continuazione di riga: tenete ogni istruzione su una riga,
+oppure separate più istruzioni con i due punti.</p>
+
+<h3 id="etichette">Etichette</h3>
+
+<p>Un&#8217;etichetta è un nome su una riga da sola; <code>goto</code> e <code>gosub</code> saltano ad essa:</p>
+
+<pre><code class="basic">goto skip
+print &quot;never printed&quot;
+label skip
+print &quot;jumped here&quot;
+</code></pre>
+
+<p><strong>Lo diciamo solo per completezza storica. RenkuBASIC è capace di programmazione
+moderna e strutturata, che rende superflui i numeri di riga e il GOTO. Avremmo
+eliminato le etichette del tutto se avessimo trovato un altro modo per usare il
+comando restore.</strong></p>
+
+<h3 id="commenti">Commenti</h3>
+
+<p>Esistono quattro forme di commento:</p>
+
+<ul>
+<li><code>rem</code> (seguito da uno spazio) commenta il resto della riga, ovunque si trovi;</li>
+<li><code>//</code> fa lo stesso;</li>
+<li><code>#</code> lo fa pure, ma solo come primissimo carattere di una riga - in qualsiasi
+altro punto <code>#</code> è un numero di file;</li>
+<li><code>'</code> funziona come <code>#</code> ed è un commento anch&#8217;esso solo come primissimo
+carattere di una riga.</li>
+</ul>
+
+<p><code>doc</code> (anche <code>docu</code> o <code>documentation</code>) segna una riga come documentazione
+incorporata invece che come commento (vedi <code>doc</code> nel <a href="08-Interazioni_con_il_sistema.html">capitolo 8</a>).</p>
+
+<pre><code class="basic">rem This whole line is a comment
+// This one too
+' and this
+# and this
+print &quot;comments do not run&quot; // trailing comment
+print &quot;they are for your eyes only&quot; rem trailing comment
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.5.png" alt="commenti" />
+<figcaption>commenti</figcaption>
+</figure>
+
+<p><strong>Variabili</strong></p>
+
+<p>Un nome di variabile può contenere lettere, cifre, punti e caratteri di
+sottolineatura, ed è sensibile alle maiuscole. <code>myvariable</code>, <code>MyVariable</code> e
+<code>MYVARIABLE</code> sono tre variabili diverse. Ecco, fatemelo dimostrare.</p>
+
+<pre><code class="basic">myvariable = 1: MyVariable = 2 : MYVARIABLE = 3
+print myvariable, MyVariable , MYVARIABLE
+</code></pre>
+
+<figure>
+<img src="../manual-images/1.4.png" alt="sensibilità alle maiuscole" />
+<figcaption>sensibilità alle maiuscole</figcaption>
+</figure>
+
+<p>In RenkuBASIC esistono due tipi di variabili:</p>
+
+<ul>
+<li>le variabili numeriche, come <code>count</code> o <code>total.price</code>, che contengono un numero
+in virgola mobile a doppia precisione e partono da 0 finché non viene
+assegnato un valore diverso; non c&#8217;è una variabile intera separata. Gli interi
+sono solo numeri senza niente dopo il punto, e gli interi grandi perdono
+precisione come qualsiasi double.</li>
+<li>le variabili di stringa, il cui nome finisce in <code>$</code>, come <code>name$</code> o <code>line$</code>,
+che contengono testo e partono vuote.</li>
+</ul>
+
+<pre><code class="basic">count = 3
+count = count + 1
+name$ = &quot;Renku&quot;
+print name$, &quot; &quot;, count
+</code></pre>
+
+<p>Non c&#8217;è dichiarazione per le variabili ordinarie: assegnando a una la si crea.
+Gli array sono l&#8217;eccezione e vanno dimensionati con <code>dim</code> (vedi il
+<a href="05-Array.html">capitolo 5</a>). Stringhe e numeri non si mescolano mai
+implicitamente: usate <code>str$()</code> e <code>val()</code> per convertire tra loro (vedi il
+<a href="03-Stringhe.html">capitolo 3</a>).</p>
+
+<p>Detto questo, dichiarare esplicitamente le variabili quando cominciate a usarle è
+una buona pratica di programmazione.</p>
+
+<h2 id="espressioniecondizioni">Espressioni e condizioni</h2>
+
+<p>Non c&#8217;è differenza tra un&#8217;espressione e una condizione: un confronto produce
+semplicemente 1 per vero e 0 per falso. Questo vuol dire che potete mettere una
+condizione in una variabile e usare qualsiasi numero in un <code>if</code>:</p>
+
+<pre><code class="basic">a = 5
+ok = a &gt; 3 and a &lt; 10
+if (ok) print &quot;in range&quot;
+</code></pre>
+
+<p><code>and</code> e <code>or</code> smettono di valutare appena il risultato è noto, quindi
+<code>if (a &lt;&gt; 0 and 10/a &gt; 2)</code> è sicuro anche quando <code>a</code> vale zero. <code>not</code> inverte una
+condizione. Vedete il <a href="04-Cicli_e_condizioni.html">capitolo 4</a> per l&#8217;insieme
+completo delle strutture di controllo.</p>
+
+<h2 id="valoriletteralinumericiedistringa">Valori letterali numerici e di stringa</h2>
+
+<p>I numeri si scrivono in decimale (<code>42</code>, <code>\-1.5</code>), in esadecimale con <code>0x</code> (<code>0xFF</code>)
+o in binario con <code>0b</code> (<code>0b1010</code>). Le stringhe sono racchiuse tra virgolette
+doppie. La barra rovesciata introduce le sequenze di escape dentro le stringhe:</p>
+
+<pre><code class="basic">print &quot;a tab:\there&quot;
+print &quot;a quote: \&quot; and a backslash: \\&quot;
+print 0xFF, 0b1010
+</code></pre>
+
+<p>L&#8217;elenco completo delle sequenze di escape è nel
+<a href="16-Miscellanea.html#sequenze-di-escape">capitolo 16</a>.</p>
+
+<h2 id="errori">Errori</h2>
+
+<p>Un errore a tempo di esecuzione stampa un messaggio e ferma il programma. Potete
+sollevarne uno voi con <code>error</code> (vedi il <a href="08-Interazioni_con_il_sistema.html">capitolo 8</a>); <code>exit</code> termina il programma normalmente, con un codice di uscita
+se volete:</p>
+
+<pre><code class="basic">print &quot;before&quot;
+error &quot;something went wrong&quot;
+print &quot;never reached&quot;
+</code></pre>
+
+<h2 id="terminareunprogramma">Terminare un programma</h2>
+
+<p><code>exit n</code> esce con n. Usate <code>exit 0</code> per una fine normale.</p>
+
+<p>Un errore non intercettato - un errore di sintassi, un file mancante, un errore
+a tempo di esecuzione come una divisione per zero - stampa il messaggio ed esce
+con un codice diverso da zero; gli errori dell&#8217;interprete indicano l&#8217;istruzione o
+la cosa mancante, non un guasto generico.</p>
+
+<p><strong>Dove andare adesso</strong></p>
+
+<p>Il capitolo <a href="02-Numeri.html">2</a> tratta i numeri e l&#8217;aritmetica, il capitolo
+<a href="03-Stringhe.html">3</a> le stringhe, il capitolo <a href="04-Cicli_e_condizioni.html">4</a> le
+strutture di controllo e i sottoprogrammi. I capitoli grafici cominciano dal
+<a href="09-Avvisi_e_pannelli_dei_file.html">capitolo 9</a>.</p>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

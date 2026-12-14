@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="2.numeri">2. Numeri</h1>
+
+<hr />
+
+<p><strong>Indice</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#2.numeri">2. Numeri</a>
+<ul>
+<li><a href="#operatoriaritmetici">Operatori aritmetici</a></li>
+<li><a href="#operatoridiconfronto">Operatori di confronto</a></li>
+<li><a href="#operatorilogici">Operatori logici</a>
+<ul>
+<li><a href="#pi">pi</a></li>
+<li><a href="#euler">euler</a></li>
+</ul>
+</li>
+<li><a href="#arrotondamentoenumeriinteri">Arrotondamento e numeri interi</a>
+<ul>
+<li><a href="#abs">abs()</a></li>
+<li><a href="#sig">sig()</a></li>
+<li><a href="#int">int()</a></li>
+<li><a href="#frac">frac()</a></li>
+<li><a href="#floor">floor()</a></li>
+<li><a href="#ceil">ceil()</a></li>
+<li><a href="#round">round()</a></li>
+</ul>
+</li>
+<li><a href="#potenzeeradici">Potenze e radici</a>
+<ul>
+<li><a href="#sqr">sqr()</a></li>
+<li><a href="#sqrt">sqrt()</a></li>
+</ul>
+</li>
+<li><a href="#trigonometria">Trigonometria</a>
+<ul>
+<li><a href="#sinecos">sin() e cos()</a></li>
+<li><a href="#tan">tan()</a></li>
+<li><a href="#asinacoseatan">asin(), acos() e atan()</a></li>
+<li><a href="#expelog">exp() e log()</a></li>
+</ul>
+</li>
+<li><a href="#massimominimoeresto">Massimo, minimo e resto</a>
+<ul>
+<li><a href="#maxemin">max() e min()</a></li>
+<li><a href="#mod">mod()</a></li>
+</ul>
+</li>
+<li><a href="#numericasuali">Numeri casuali</a>
+<ul>
+<li><a href="#ran">ran()</a></li>
+</ul>
+</li>
+<li><a href="#operazionisuibit">Operazioni sui bit</a>
+<ul>
+<li><a href="#andorxoreeor">and(), or(), xor() e eor()</a></li>
+<li><a href="#bitnot">bitnot()</a></li>
+<li><a href="#shleshr">shl() e shr()</a></li>
+</ul>
+</li>
+<li><a href="#conversionedeinumeri">Conversione dei numeri</a>
+<ul>
+<li><a href="#bin">bin$()</a></li>
+<li><a href="#hex">hex$()</a></li>
+<li><a href="#dec">dec()</a></li>
+<li><a href="#streval">str$() e val()</a></li>
+</ul>
+</li>
+<li><a href="#stampareinumeri">Stampare i numeri</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>RenkuBASIC ha un solo tipo di variabile numerica: un valore in virgola mobile a
+doppia precisione (che cosa significhi lo potete cercare in un manuale del C.
+Diciamo solo che è più che sufficiente per i nostri scopi). L&#8217;aritmetica intera,
+le frazioni, la trigonometria e le operazioni sui bit lavorano tutti sugli stessi
+valori; le funzioni che hanno bisogno di un intero (le funzioni sui bit, per
+esempio) convertono il loro argomento in silenzio.</p>
+
+<p>Ne segue che non ha molto senso forzare i numeri in formato intero: il programma
+non risparmia memoria e non diventa più veloce. Se siete abituati a indicare le
+variabili intere con il simbolo %, potete farlo, ma sarà solo un piccolo promemoria
+per voi stessi. Una divisione disattenta può togliere la parte intera alla
+variabile lasciando il % al suo posto.</p>
+
+<h2 id="operatoriaritmetici">Operatori aritmetici</h2>
+
+<table>
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Operatore</th>
+	<th>Significato    </th>
+	<th>Esempio  </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>\+</code> </td>
+	<td>addizione    </td>
+	<td><code>print 2 + 3</code> </td>
+</tr>
+<tr>
+	<td><code>\-</code> </td>
+	<td>sottrazione, negazione</td>
+	<td><code>print 5 - 2, -7</code></td>
+</tr>
+<tr>
+	<td><code>*</code> </td>
+	<td>moltiplicazione  </td>
+	<td><code>print 3 * 4</code> </td>
+</tr>
+<tr>
+	<td><code>/</code>  </td>
+	<td>divisione    </td>
+	<td><code>print 7 / 2</code> </td>
+</tr>
+<tr>
+	<td><code>^</code> o <code>**</code></td>
+	<td>elevamento a potenza  </td>
+	<td><code>print 2 ^ 10</code> </td>
+</tr>
+</tbody>
+</table>
+
+<p><code>/</code> produce sempre una frazione: <code>7/2</code> è 3.5, non 3. Usate <code>int()</code> o <code>floor()</code> per
+ottenere un numero intero.</p>
+
+<pre><code class="basic">print 2 + 3, 10 - 4, 6 * 7, 7 / 2, 2 ^ 8
+</code></pre>
+
+<p>Il risultato è <code>5 6 42 3.5 256</code>.</p>
+
+<p>L&#8217;elevamento a potenza dà un risultato solo quando quel risultato è un numero
+reale: la potenza di un numero negativo con esponente frazionario non viene
+calcolata. Gli esponenti frazionari servono a estrarre le radici, quindi <code>x ^ 0.5</code>
+è la radice quadrata di <code>x</code>:</p>
+
+<pre><code class="basic">print 9 ^ 0.5, 27 ^ (1/3)
+</code></pre>
+
+<p>Vale la precedenza usuale: prima l&#8217;elevamento a potenza, poi la negazione, poi <code>*</code>
+e <code>/</code>, poi <code>\+</code> e <code>\-</code>; le parentesi la cambiano.</p>
+
+<pre><code class="basic">print 2 + 3 * 4, (2 + 3) * 4
+</code></pre>
+
+<h2 id="operatoridiconfronto">Operatori di confronto</h2>
+
+<p>I confronti producono 1 quando sono veri e 0 quando sono falsi, e si possono
+usare ovunque si possa usare un numero.</p>
+
+<table>
+<colgroup>
+<col />
+<col />
+</colgroup>
+
+<thead>
+<tr>
+	<th>Operatore </th>
+	<th>Significato              </th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td><code>=</code>   </td>
+	<td>uguale (in un&#8217;espressione; <code>=</code> all&#8217;inizio di un&#8217;istruzione assegna)</td>
+</tr>
+<tr>
+	<td><code>&lt;&gt;</code>  </td>
+	<td>diverso              </td>
+</tr>
+<tr>
+	<td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></td>
+	<td>minore, maggiore, minore o uguale, maggiore o uguale     </td>
+</tr>
+</tbody>
+</table>
+
+<pre><code class="basic">print 2 = 2, 2 &lt;&gt; 2, 3 &lt; 4, 3 &gt;= 4
+</code></pre>
+
+<p>Questo stampa <code>1 0 1 0</code>.</p>
+
+<h2 id="operatorilogici">Operatori logici</h2>
+
+<p><code>and</code>, <code>or</code> e <code>not</code> lavorano su condizioni. <code>and</code> e <code>or</code> usano scorciatoie
+logiche: la valutazione si ferma appena la risposta è nota.</p>
+
+<pre><code class="basic">a = 0
+if (a &lt;&gt; 0 and 10 / a &gt; 2) print &quot;impossible&quot;
+print &quot;no division by zero happened&quot;
+</code></pre>
+
+<p>RenkuBASIC riconosce la vecchia parola chiave <code>let</code>: <code>a = 0</code> e <code>let a = 0</code> hanno
+la stessa funzione. Ma oggi sembra terribilmente antiquato.</p>
+
+<p>Inoltre a tutti noi piace il codice ordinato, ma a RenkuBASIC non importa se ci
+sono spazi intorno al simbolo =. I programmatori Bash tirano un enorme sospiro di
+sollievo.</p>
+
+<p><strong>Costanti</strong></p>
+
+<h3 id="pi">pi</h3>
+
+<p>La costante 3.14159265359. È una costante, non una funzione: scrivete <code>pi</code>, non
+<code>pi()</code>, e non assegnatele valori.</p>
+
+<pre><code class="basic">print &quot;The sine of 30 degrees is &quot;, sin(30 * pi / 180)
+</code></pre>
+
+<h3 id="euler">euler</h3>
+
+<p>La costante 2.71828182864, la base del logaritmo naturale.</p>
+
+<pre><code class="basic">print euler
+</code></pre>
+
+<h2 id="arrotondamentoenumeriinteri">Arrotondamento e numeri interi</h2>
+
+<h3 id="abs">abs()</h3>
+
+<p><code>y = abs(x)</code> restituisce il valore assoluto di <code>x</code>.</p>
+
+<pre><code class="basic">print abs(-2), abs(2)
+</code></pre>
+
+<p>Stampa <code>2 2</code>.</p>
+
+<h3 id="sig">sig()</h3>
+
+<p><code>y = sig(x)</code> restituisce 1, -1 o 0, secondo il segno di <code>x</code>.</p>
+
+<pre><code class="basic">print sig(-3), sig(0), sig(3)
+</code></pre>
+
+<h3 id="int">int()</h3>
+
+<p><code>y = int(x)</code> restituisce la parte intera di <code>x</code>, scartando la frazione e
+arrotondando verso lo zero, quindi <code>int(-2.5)</code> è -2.</p>
+
+<pre><code class="basic">print int(2.5), int(-2.3)
+</code></pre>
+
+<h3 id="frac">frac()</h3>
+
+<p><code>y = frac(x)</code> restituisce la parte frazionaria di <code>x</code>, cioè <code>x - int(x)</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print frac(sqr(a))
+next a
+</code></pre>
+
+<h3 id="floor">floor()</h3>
+
+<p><code>y = floor(x)</code> restituisce il più grande intero non maggiore di <code>x</code>. Per i numeri
+negativi questo è diverso da <code>int()</code>: <code>floor(-1.5)</code> è -2.</p>
+
+<pre><code class="basic">print int(-1.5), floor(-1.5)
+</code></pre>
+
+<p>Stampa <code>\-1 -2</code>.</p>
+
+<h3 id="ceil">ceil()</h3>
+
+<p><code>y = ceil(x)</code> restituisce il più piccolo intero non minore di <code>x</code>.</p>
+
+<pre><code class="basic">print ceil(1.5), ceil(2)
+</code></pre>
+
+<p>Stampa <code>2 2</code>.</p>
+
+<h3 id="round">round()</h3>
+
+<p><code>y = round(x)</code> restituisce l&#8217;intero più vicino, con le metà arrotondate lontano
+dallo zero, quindi <code>round(2.5)</code> è 3 e <code>round(-2.5)</code> è -3.</p>
+
+<pre><code class="basic">print round(2.3), round(2.5), round(-2.5)
+</code></pre>
+
+<h2 id="potenzeeradici">Potenze e radici</h2>
+
+<h3 id="sqr">sqr()</h3>
+
+<p><code>y = sqr(x)</code> restituisce il quadrato di <code>x</code>, lo stesso di <code>x ^ 2</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print a, sqr(a)
+next a
+</code></pre>
+
+<h3 id="sqrt">sqrt()</h3>
+
+<p><code>y = sqrt(x)</code> restituisce la radice quadrata di <code>x</code>, lo stesso di <code>x ^ 0.5</code>.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print a, sqrt(a)
+next a
+</code></pre>
+
+<h2 id="trigonometria">Trigonometria</h2>
+
+<p>Tutte le funzioni trigonometriche prendono e restituiscono radianti, non gradi.
+Moltiplicate per <code>pi / 180</code> per convertire i gradi in radianti.</p>
+
+<h3 id="sinecos">sin() e cos()</h3>
+
+<p><code>y = sin(angle)</code> e <code>y = cos(angle)</code> restituiscono il seno e il coseno di un angolo
+in radianti.</p>
+
+<pre><code class="basic">for d = 0 to 90 step 30
+    print d, sin(d * pi / 180), cos(d * pi / 180)
+next d
+</code></pre>
+
+<h3 id="tan">tan()</h3>
+
+<p><code>y = tan(angle)</code> restituisce la tangente di un angolo in radianti.</p>
+
+<pre><code class="basic">print tan(45 * pi / 180)
+</code></pre>
+
+<h3 id="asinacoseatan">asin(), acos() e atan()</h3>
+
+<p>Queste sono le funzioni inverse: restituiscono l&#8217;angolo (in radianti) il cui
+seno, coseno o tangente è l&#8217;argomento.</p>
+
+<p><code>atan()</code> ha una forma a due argomenti. <code>atan(y, x)</code> restituisce l&#8217;angolo del punto
+<code>(x, y)</code>, nell&#8217;intervallo da <code>\-pi</code> a <code>pi</code>, mentre <code>atan(y/x)</code> è limitato da
+<code>\-pi/2</code> a <code>pi/2</code>.</p>
+
+<pre><code class="basic">print asin(0.5), acos(0.5), atan(1)
+print atan(-0, -1), atan(-0, 1)
+</code></pre>
+
+<h3 id="expelog">exp() e log()</h3>
+
+<p><code>exp(x)</code> restituisce <code>e</code> elevato alla potenza <code>x</code>; <code>log(x)</code> restituisce il
+logaritmo naturale, e <code>log(x, base)</code> il logaritmo in un&#8217;altra base.</p>
+
+<pre><code class="basic">print exp(1), log(euler), log(8, 2)
+</code></pre>
+
+<p>Stampa <code>2.71828 1 3</code>.</p>
+
+<h2 id="massimominimoeresto">Massimo, minimo e resto</h2>
+
+<h3 id="maxemin">max() e min()</h3>
+
+<p><code>max(a, b)</code> e <code>min(a, b)</code> restituiscono il maggiore e il minore dei loro due
+argomenti.</p>
+
+<pre><code class="basic">print max(3, 7), min(3, 7)
+</code></pre>
+
+<h3 id="mod">mod()</h3>
+
+<p><code>mod(a, b)</code> restituisce il resto della divisione <code>a / b</code>. Per i numeri positivi è
+lo stesso di <code>a - b * int(a / b)</code>.</p>
+
+<pre><code class="basic">for a = 1 to 6
+    print a, mod(a, 3)
+next a
+</code></pre>
+
+<h2 id="numericasuali">Numeri casuali</h2>
+
+<h3 id="ran">ran()</h3>
+
+<p><code>ran()</code> restituisce un numero casuale da 0 fino a 1 escluso. <code>ran(n)</code> ne
+restituisce uno da 0 fino a <code>n</code> escluso.</p>
+
+<pre><code class="basic">for a = 1 to 3
+    print ran(), int(ran(100))
+next a
+</code></pre>
+
+<p>La sequenza è inizializzata dall&#8217;orologio quando il programma parte, quindi ogni
+esecuzione è diversa.</p>
+
+<h2 id="operazionisuibit">Operazioni sui bit</h2>
+
+<p>Le funzioni sui bit convertono i loro argomenti in interi a 32 bit e lavorano
+sulla loro rappresentazione binaria.</p>
+
+<h3 id="andorxoreeor">and(), or(), xor() e eor()</h3>
+
+<pre><code class="basic">print and(6, 3), or(6, 3), xor(7, 4)
+</code></pre>
+
+<p>Stampa <code>2 7 3</code>. <code>eor()</code> è un altro nome di <code>xor()</code>.</p>
+
+<h3 id="bitnot">bitnot()</h3>
+
+<p><code>bitnot(x)</code> inverte ogni bit di <code>x</code>.</p>
+
+<pre><code class="basic">print bin$(bitnot(17))
+</code></pre>
+
+<h3 id="shleshr">shl() e shr()</h3>
+
+<p><code>shl(x, n)</code> sposta <code>x</code> di <code>n</code> bit a sinistra, riempiendo con zeri, che è una
+moltiplicazione per 2<sup>n</sup>. <code>shr(x, n)</code> sposta a destra, scartando i bit che escono.</p>
+
+<pre><code class="basic">for i = 0 to 5
+    print shl(1, i), shr(32, i)
+next i
+</code></pre>
+
+<h2 id="conversionedeinumeri">Conversione dei numeri</h2>
+
+<h3 id="bin">bin$()</h3>
+
+<p><code>bin$(n)</code> restituisce la rappresentazione binaria di un numero come stringa. I
+numeri negativi ricevono un <code>\-</code> iniziale.</p>
+
+<pre><code class="basic">for a = 1 to 5
+    print a, bin$(a)
+next a
+</code></pre>
+
+<h3 id="hex">hex$()</h3>
+
+<p><code>hex$(n)</code> restituisce la rappresentazione esadecimale di un numero.</p>
+
+<pre><code class="basic">print hex$(255), hex$(4095)
+</code></pre>
+
+<h3 id="dec">dec()</h3>
+
+<p><code>dec(s$)</code> converte una stringa esadecimale in un numero, e <code>dec(s$, 2)</code> una
+stringa binaria. Sono supportate solo le basi 2 e 16.</p>
+
+<pre><code class="basic">print dec(&quot;ff&quot;), dec(&quot;1010&quot;, 2)
+</code></pre>
+
+<p>Stampa <code>255 10</code>.</p>
+
+<h3 id="streval">str$() e val()</h3>
+
+<p><code>str$(n)</code> converte un numero in una stringa e <code>val(s$)</code> converte in numero il
+numero iniziale di una stringa. Sono descritti con le altre funzioni di stringa
+nel <a href="03-Stringhe.html">capitolo 3</a>.</p>
+
+<h2 id="stampareinumeri">Stampare i numeri</h2>
+
+<p><code>print</code> stampa un numero senza zeri finali e con tutte le cifre che il valore
+richiede; i valori molto grandi e molto piccoli passano alla notazione con
+esponente. Per controllare il formato, usate <code>print using</code> (vedi il
+<a href="07-Stampa_sulla_console.html#print-using">capitolo 7</a>).</p>
+
+<pre><code class="basic">print 1/3, 1e20, 1e-20
+</code></pre>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="appendiced.lostubrkb_launcher">Appendice D. Lo stub rkb_launcher</h1>
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+<hr />
+
+<p>RenkuBASIC stesso è un&#8217;applicazione di sfondo: non ha una finestra propria e
+nemmeno una voce nella Deskbar. Un programma avviato da un Terminale sembra quindi
+un processo anonimo. Lo stub di avvio, <code>rkb_launcher</code>, avvolge un programma in una
+piccola applicazione nativa, così compare nella Deskbar e in Applicazioni recenti,
+e chiudendo l&#8217;una o l&#8217;altra parte si chiude anche l&#8217;altra.</p>
+
+<p>Lo stub sta in <code>cppstub/</code> e si compila con un semplice Makefile, separatamente
+dalla compilazione CMake dell&#8217;interprete.</p>
+
+<h2 id="compilareunlauncher">Compilare un launcher</h2>
+
+<p>Si compila un launcher per ogni programma. Indicate il nome del programma che
+volete avvolgere, poi eseguite <code>make</code> con quel nome:</p>
+
+<pre><code class="sh">cd cppstub
+make AllInOne.yab
+</code></pre>
+
+<p>Questo scrive <code>./AllInOne</code>, un semplice eseguibile ELF. Non c&#8217;è nulla di fisso
+dentro tranne il modo in cui trova l&#8217;interprete: il launcher cerca il programma il
+cui nome è il nome del proprio eseguibile più <code>.yab</code> (<code>AllInOne</code> avvia
+<code>AllInOne.yab</code>), prima accanto al launcher stesso e poi nella directory corrente.
+<code>make clean</code> toglie il launcher e il suo file oggetto.</p>
+
+<p>Un percorso di programma dato sulla riga di comando, o un file trascinato sul
+launcher, ha la precedenza sulla regola del nome. Un launcher esegue un solo
+programma: un altro trascinamento viene ignorato mentre un programma è in
+esecuzione.</p>
+
+<p>Lo stub non porta risorse proprie, quindi è un semplice eseguibile ELF: l&#8217;add-on
+FileTypes del Tracker gli può dare un&#8217;icona, ma la sua firma di applicazione è
+quella compilata in <code>rkb_launcher.cpp</code> (vedi i Limiti qui sotto). Si può compilare
+ovunque; trova il suo programma accanto a sé o nella directory corrente.</p>
+
+<figure>
+<img src="../manual-images/d.0.png" alt="filetypes addon" />
+<figcaption>filetypes addon</figcaption>
+</figure>
+
+<p>Il file AllInOne.zip nella directory Examples contiene un launcher di esempio con
+appsig e icona già a posto. Scompattatelo in una directory insieme a AllInOne.yab e
+fate doppio clic. Osservate come, a differenza delle applicazioni Yab, non ci sia
+una voce separata nella Deskbar per l&#8217;interprete stesso,</p>
+
+<figure>
+<img src="../manual-images/d.1.png" alt="deskbar current" />
+<figcaption>deskbar current</figcaption>
+</figure>
+
+<p>e come, dopo che avete chiuso il programma, esso compaia nel menu Applicazioni
+recenti.</p>
+
+<figure>
+<img src="../manual-images/d.2.png" alt="recent apps" />
+<figcaption>recent apps</figcaption>
+</figure>
+
+<h2 id="usareunlauncher">Usare un launcher</h2>
+
+<p>Mettete il launcher e il file <code>.yab</code> nella stessa directory, poi avviate il
+launcher dal Tracker, dalla Deskbar o da un Terminale:</p>
+
+<pre><code class="sh">./AllInOne
+</code></pre>
+
+<p>La Deskbar e Applicazioni recenti mostrano il nome del launcher (<code>AllInOne</code>).
+Poiché il launcher è un&#8217;applicazione normale in primo piano, è lui la voce della
+Deskbar per il programma; l&#8217;interprete continua a girare in sfondo dietro di lui.</p>
+
+<h2 id="spegnimento">Spegnimento</h2>
+
+<p>Ogni parte chiude l&#8217;altra. Quando il programma finisce, il launcher esce; quando si
+chiude il launcher, all&#8217;interprete viene chiesto di uscire e viene ucciso se non
+l&#8217;ha fatto entro 1,5 secondi. Un programma con dati non salvati dovrebbe quindi
+gestire da sé <code>_QuitRequested</code> (vedi il <a href="10-Finestre.html#messaggi">capitolo 10</a>)
+invece di affidarsi alla chiusura.</p>
+
+<h2 id="trovarelinterprete">Trovare l&#8217;interprete</h2>
+
+<p>Lo stub cerca <code>renkubasic</code> in questo ordine: la directory indicata dalla variabile
+d&#8217;ambiente <code>RENKUBASIC_DIR</code>, la directory del launcher stesso, le directory in
+<code>PATH</code>, e infine le directory standard dei binari. Se l&#8217;interprete è installato in
+un posto insolito, impostate <code>RENKUBASIC_DIR</code>.</p>
+
+<h2 id="limiti">Limiti</h2>
+
+<p>Tutti gli stub si compilano dallo stesso sorgente e usano la stessa firma di
+applicazione, <code>application/x-vnd.renkubasic-launcher</code>, quindi la firma da sola non
+distingue due launcher; si distinguono per il nome dell&#8217;eseguibile. Dare a ogni
+launcher una firma propria vorrebbe dire modificare <code>kApplicationSignature</code> in
+<code>rkb_launcher.cpp</code> e ricompilare, cosa che questa versione non fa.</p>
+
+<hr />
+
+<p><a href="./index.html">Ritorno all&#8217;indice</a></p>
+
+</body>
+</html>
+
