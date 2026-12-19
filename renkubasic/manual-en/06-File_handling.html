@@ -17,6 +17,7 @@
 <li><a href="#6.filehandling">6. File handling</a>
 <ul>
 <li><a href="#open">open</a></li>
+<li><a href="#freefile">freefile</a></li>
 <li><a href="#reading:inputandlineinput">Reading: input # and line input</a></li>
 <li><a href="#eof">eof()</a></li>
 <li><a href="#seekandtell">seek and tell</a></li>
@@ -113,6 +114,19 @@ for i = 1 to 3
 next i
 close 1
 </code></pre>
+
+<h2 id="freefile">freefile</h2>
+
+<p><code>freefile</code> returns the lowest file number that is not in use. Use it when you
+take over a file number yourself. The result is a number, so <code>handle = freefile</code>
+works without parentheses too.</p>
+
+<pre><code class="basic">handle = freefile : open &quot;file.txt&quot; for writing as #handle
+print #handle &quot;written through the first free channel&quot;
+close #handle
+</code></pre>
+
+<p>If every channel is in use, <code>freefile</code> returns 0.</p>
 
 <h2 id="reading:inputandlineinput">Reading: input # and line input</h2>
 

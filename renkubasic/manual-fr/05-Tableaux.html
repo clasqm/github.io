@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="5.tableauxetdonnées">5. Tableaux et données</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#5.tableauxetdonnées">5. Tableaux et données</a>
+<ul>
+<li><a href="#dim">dim</a></li>
+<li><a href="#référencesdetableaux">Références de tableaux</a></li>
+<li><a href="#arraydim">arraydim()</a></li>
+<li><a href="#arraysize">arraysize()</a></li>
+<li><a href="#arrayerase">arrayerase()</a></li>
+<li><a href="#donnéesstockées:dataetread">Données stockées : data et read</a></li>
+<li><a href="#restore">restore</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>Un tableau contient plusieurs valeurs sous un seul nom. Les tableaux numériques
+s&#8217;écrivent <code>a(...)</code>, les tableaux de chaînes <code>a$(...)</code>.</p>
+
+<h2 id="dim">dim</h2>
+
+<p><code>dim</code> crée un tableau, ou agrandit un tableau existant. Ses arguments sont
+l&#8217;indice maximal de chaque dimension, et les indices commencent à 0, donc
+<code>dim a(5)</code> vous laisse les éléments de <code>a(0)</code> à <code>a(5)</code> - six éléments. Les
+éléments valent 0 ou <code>&quot;&quot;</code> au départ.</p>
+
+<pre><code class="basic">dim a(5)
+for i = 1 to 5
+    a(i) = i * i
+next i
+print a(1), a(5)
+</code></pre>
+
+<p>Plusieurs tableaux peuvent être créés sur une ligne, et les tableaux peuvent
+avoir jusqu&#8217;à dix dimensions :</p>
+
+<pre><code class="basic">dim a(10, 20), names$(5)
+a(3, 4) = 12
+names$(0) = &quot;zero&quot;
+print a(3, 4), names$(0)
+</code></pre>
+
+<p>Nous vous déconseillons d&#8217;utiliser trop de dimensions. Les ordinateurs n&#8217;ont
+aucun problème avec beaucoup de dimensions, mais les êtres humains si.</p>
+
+<p>Ceci représente un tableau à une dimension : <code>dim a(12)</code></p>
+
+<figure>
+<img src="../manual-images/5.0.png" alt="Un tableau à une seule dimension" />
+<figcaption>Un tableau à une seule dimension</figcaption>
+</figure>
+
+<p>Notre vieil ami le tableur illustre le tableau à deux dimensions :
+<code>dim a(1000, 3000)</code></p>
+
+<figure>
+<img src="../manual-images/5.1.png" alt="tableau à 2 dimensions" />
+<figcaption>tableau à 2 dimensions</figcaption>
+</figure>
+
+<p>Même trois dimensions, nous savons gérer : <code>dim a(6,10,5)</code></p>
+
+<figure>
+<img src="../manual-images/5.2.png" alt="un tableur à trois dimensions" />
+<figcaption>un tableur à trois dimensions</figcaption>
+</figure>
+
+<p>Mais après, à quoi cela ressemble ? Si vous ne pouvez pas le visualiser, vous ne
+pouvez pas le programmer. Et vous ne pouvez certainement pas le déboguer. Donc
+même si RenkuBASIC sait gérer des tableaux à dix dimensions, croyez-nous, vous
+non.</p>
+
+<p><code>dim</code> ne peut qu&#8217;agrandir. L&#8217;appeler de nouveau avec une taille plus grande
+garde les anciennes valeurs et remplit les nouveaux éléments avec 0 ou <code>&quot;&quot;</code> ;
+l&#8217;appeler avec une taille plus petite ne fait rien. Le nombre de dimensions d&#8217;un
+tableau existant ne peut pas être changé. <code>redim</code> est un synonyme exact de <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(5)
+a(3) = 99
+dim a(8)
+print a(3), a(8)
+</code></pre>
+
+<p>Affiche <code>99 0</code>.</p>
+
+<p>Dans un sous-programme, <code>local a(5)</code> ou <code>static a(5)</code> crée un tableau local sans
+<code>dim</code> (voir le <a href="04-Boucles_et_conditions.html#sous-programmes">chapitre 4</a>).</p>
+
+<h2 id="référencesdetableaux">Références de tableaux</h2>
+
+<p><code>a()</code> avec des parenthèses vides désigne le tableau entier. Passez une référence
+de tableau à un sous-programme et le sous-programme travaille sur le tableau de
+l&#8217;appelant, pas sur une copie, donc il peut changer les éléments. C&#8217;est aussi la
+seule façon pour un sous-programme de renvoyer plusieurs valeurs.</p>
+
+<pre><code class="basic">dim n(5)
+fill(n())
+print n(1), n(5)
+
+sub fill(arr())
+    local i
+    for i = 1 to 5 : arr(i) = i : next i
+end sub
+</code></pre>
+
+<h2 id="arraydim">arraydim()</h2>
+
+<p><code>n = arraydim(a())</code> renvoie le nombre de dimensions d&#8217;un tableau : 1 pour un
+vecteur, 2 pour une matrice, et ainsi de suite.</p>
+
+<pre><code class="basic">dim a(10, 10), b(10)
+print arraydim(a()), arraydim(b())
+</code></pre>
+
+<p>Affiche <code>2 1</code>.</p>
+
+<h2 id="arraysize">arraysize()</h2>
+
+<p><code>n = arraysize(a(), d)</code> renvoie l&#8217;indice maximal de la dimension <code>d</code> du tableau.
+Pour <code>dim a(10, 20)</code>, <code>arraysize(a(), 1)</code> vaut 10 et <code>arraysize(a(), 2)</code> vaut 20,
+comme les nombres donnés à <code>dim</code>.</p>
+
+<pre><code class="basic">dim a(10, 20)
+for i = 1 to arraysize(a(), 1)
+    for j = 1 to arraysize(a(), 2)
+        a(i, j) = i * j
+    next j
+next i
+print a(10, 20)
+</code></pre>
+
+<h2 id="arrayerase">arrayerase()</h2>
+
+<p><code>arrayerase(a())</code> supprime un tableau entier et libère sa mémoire. Elle signale
+<code>array 'a()' is Deleted</code> sur la sortie standard.</p>
+
+<pre><code class="basic">dim a(5)
+a(1) = 1
+arrayerase(a())
+print &quot;array removed&quot;
+</code></pre>
+
+<p>Seuls des tableaux entiers peuvent être effacés ainsi ; les éléments isolés ne
+peuvent pas être retirés. Mettez un élément à 0 ou à <code>&quot;&quot;</code> pour le vider.</p>
+
+<h2 id="donnéesstockées:dataetread">Données stockées : data et read</h2>
+
+<p><code>data</code> stocke des valeurs littérales dans le programme ; <code>read</code> les reprend, une
+variable à la fois, dans l&#8217;ordre où elles apparaissent. Nombres et chaînes
+peuvent se mélanger dans une seule instruction <code>data</code>, et un programme peut
+contenir autant d&#8217;instructions <code>data</code> qu&#8217;il veut.</p>
+
+<pre><code class="basic">read name$, age
+print name$, &quot; is &quot;, age
+
+data &quot;Ada&quot;, 36
+</code></pre>
+
+<p><code>read</code> peut aussi remplir des éléments de tableau. C&#8217;est la façon classique de
+charger une table dans un tableau :</p>
+
+<pre><code class="basic">dim prime(5)
+for i = 1 to 5 : read prime(i) : next i
+print prime(5)
+
+data 2, 3, 5, 7, 11
+</code></pre>
+
+<p><code>read</code> et <code>data</code> doivent s&#8217;accorder sur le type : lire un nombre dans une
+variable de chaîne ou l&#8217;inverse est une erreur. Quand les données sont épuisées,
+<code>read</code> produit un avertissement ou une erreur et la variable reste à 0 ou <code>&quot;&quot;</code>.</p>
+
+<p>À quoi cela peut-il servir ? Pensez au format
+<a href="https://en.wikipedia.org/wiki/Netpbm">Netpbm</a>. RenkuOS a des traducteurs qui
+écrivent des fichiers .pbm et .ppm, des fichiers graphiques entièrement codés en
+ASCII. On peut les stocker comme instructions data, les lire et les rétablir
+quand il faut, puis les utiliser comme graphiques. Ainsi vous livrez un seul
+fichier au lieu de tout un tas de petits fichiers graphiques qui pourraient
+s&#8217;abîmer ou se perdre. Si vous voulez le voir en action, regardez l&#8217;éditeur de
+texte Trope dans les Exemples.</p>
+
+<h2 id="restore">restore</h2>
+
+<p><code>restore</code> ramène le pointeur de données au début, donc le prochain <code>read</code>
+recommence à la première instruction <code>data</code>. Avec une étiquette, la lecture
+commence à la première instruction <code>data</code> après cette étiquette, ce qui permet
+plusieurs jeux de données indépendants dans un seul programme.</p>
+
+<pre><code class="basic">for pass = 1 to 2
+    restore
+    read a, b
+    print a, b
+next pass
+
+data 1, 2
+</code></pre>
+
+<p>Avec des étiquettes :</p>
+
+<pre><code class="basic">restore german
+read one, one$
+print one, one$
+end
+
+label german
+data 1, &quot;eins&quot;
+</code></pre>
+
+<p>L&#8217;élément 0 d&#8217;un tableau est un élément normal. Les fonctions de chaîne
+<code>token()</code> et <code>split()</code> (voir le <a href="03-Chaines.html#token">chapitre 3</a>)
+redimensionnent le tableau qu&#8217;elles reçoivent et laissent l&#8217;élément 0 inutilisé,
+donc les boucles sur leurs résultats commencent à 1.</p>
+
+<p>Ce qui n&#8217;est pas possible (et nous l&#8217;avons essayé tant de fois), c&#8217;est de définir
+<code>label1</code>, <code>label2</code>, <code>label3</code> et ainsi de suite puis de calculer laquelle
+utiliser : quelque chose comme <code>restore &quot;label&quot; + chr$(choice)</code> ne fonctionne
+tout simplement pas.</p>
+
+<p>Le mieux que vous puissiez faire ressemble plutôt à</p>
+
+<pre><code class="basic">if choice = 1 then
+    restore label1
+elsif choice=2 then
+    restore label2
+else
+    restore label3
+end if
+</code></pre>
+
+<p>Oui, c&#8217;est maladroit. Mais c&#8217;est juste une limite du langage que nous avons
+choisi.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

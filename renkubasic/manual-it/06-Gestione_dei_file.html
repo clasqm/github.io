@@ -17,6 +17,7 @@
 <li><a href="#6.gestionedeifile">6. Gestione dei file</a>
 <ul>
 <li><a href="#open">open</a></li>
+<li><a href="#freefile">freefile</a></li>
 <li><a href="#leggere:inputelineinput">Leggere: input # e line input</a></li>
 <li><a href="#eof">eof()</a></li>
 <li><a href="#seeketell">seek e tell</a></li>
@@ -141,6 +142,19 @@ for i = 1 to 3
 next i
 close 1
 </code></pre>
+
+<h2 id="freefile">freefile</h2>
+
+<p><code>freefile</code> restituisce il numero di file più basso che non è in uso. Usatelo
+quando prendete in mano un numero di file voi stessi. Il risultato è un numero,
+quindi <code>handle = freefile</code> funziona anche senza parentesi.</p>
+
+<pre><code class="basic">handle = freefile : open &quot;file.txt&quot; for writing as #handle
+print #handle &quot;written through the first free channel&quot;
+close #handle
+</code></pre>
+
+<p>Se tutti i canali sono in uso, <code>freefile</code> restituisce 0.</p>
 
 <h2 id="leggere:inputelineinput">Leggere: input # e line input</h2>
 

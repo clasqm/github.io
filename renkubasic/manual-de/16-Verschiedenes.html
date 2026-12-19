@@ -24,6 +24,8 @@
 <li><a href="#executeundexecute">execute und execute$</a></li>
 </ul>
 </li>
+<li><a href="#nano">nano</a></li>
+<li><a href="#expander">expander</a></li>
 <li><a href="#reserved-words">Reservierte Wörter</a></li>
 <li><a href="#allerlei">Allerlei</a></li>
 </ul>
@@ -173,6 +175,27 @@ end sub
 
 <p>Fast immer sollten Sie einfach den Namen des Unterprogramms direkt schreiben;
 verwenden Sie <code>execute</code>, wenn der Name ein Datum ist.</p>
+
+<h2 id="nano">nano</h2>
+
+<p><code>nano file$</code> öffnet <code>file$</code> im Texteditor nano im aktuellen Terminalfenster.
+Ohne Argument startet <code>nano</code> den Editor ohne geladene Datei. Hat das Programm
+kein Terminalfenster (ein GUI-Programm), öffnet sich ein neues Terminalfenster.
+<code>nano</code> gibt bei Erfolg 0 und bei einem Fehler 1 zurück; <code>x = nano</code> ist gültig.</p>
+
+<pre><code class="basic">x = nano &quot;notes.txt&quot;
+if (x &lt;&gt; 0) print &quot;nano did not start&quot;
+</code></pre>
+
+<h2 id="expander">expander</h2>
+
+<p><code>expander file$</code> öffnet <code>file$</code> in Expander, dem Archivwerkzeug von RenkuOS
+(<code>/boot/system/apps/Expander</code>). Ohne Argument öffnet es Expander ohne geladene
+Datei. <code>expander</code> gibt bei Erfolg 0 und bei einem Fehler 1 zurück;
+<code>x = expander</code> ist gültig.</p>
+
+<pre><code class="basic">x = expander &quot;archive.zip&quot;
+</code></pre>
 
 <h2 id="reserved-words">Reservierte Wörter</h2>
 

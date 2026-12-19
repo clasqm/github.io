@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sous-programmespourlesfichiers">Sous-programmes pour les fichiers</h1>
+
+<p><strong>Des sous-programmes qui obtiennent des informations sur les fichiers ou les manipulent.</strong></p>
+
+<p>Gardez en tête que s&#8217;il y a la moindre chance que votre nom de fichier contienne
+des espaces, vous devez l&#8217;entourer de guillemets, par exemple
+<code>a$ = chr$(34) + &quot;/boot/home/Desktop/New text file&quot; + chr$(34)</code>.</p>
+
+<p>Pour utiliser cette bibliothèque, mettez cette commande tôt dans votre code :<br />
+<code>import stdlib_files</code></p>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sous-programmespourlesfichiers">Sous-programmes pour les fichiers</a>
+<ul>
+<li><a href="#basename">BaseName$()</a></li>
+<li><a href="#bytecount">ByteCount()</a></li>
+<li><a href="#charcount">CharCount()</a></li>
+<li><a href="#directoryexists">DirectoryExists()</a></li>
+<li><a href="#executablefileexists">ExecutableFileExists()</a></li>
+<li><a href="#fileexists">FileExists()</a></li>
+<li><a href="#killfile">Killfile()</a></li>
+<li><a href="#linecount">LineCount()</a></li>
+<li><a href="#makefileexecutable">MakeFileExecutable()</a></li>
+<li><a href="#makefilereadable">MakeFileReadable()</a></li>
+<li><a href="#makefilewritable">MakeFileWritable()</a></li>
+<li><a href="#makefileununexecutable">MakeFileUnUnExecutable()</a></li>
+<li><a href="#makefileununreadable">MakeFileUnUnReadable()</a></li>
+<li><a href="#makefileununwritable">MakeFileUnUnWritable()</a></li>
+<li><a href="#removeextension">RemoveExtension$()</a></li>
+<li><a href="#symlinkexists">SymlinkExists()</a></li>
+<li><a href="#wordcount">WordCount()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="basename">BaseName$()</h2>
+
+<p>Obtient un nom de fichier en retirant les composants de dossier initiaux.</p>
+
+<p><strong>Usage :</strong> <code>a$ = BaseName(filename$)</code></p>
+
+<p><strong>Exemple</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print BaseName$(&quot;/boot/home/Nextcloud/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="bytecount">ByteCount()</h2>
+
+<p>Renvoie un nombre contenant le nombre d&#8217;octets d&#8217;un fichier</p>
+
+<p><strong>Usage</strong> : <code>a = ByteCount(File$)</code></p>
+
+<h2 id="charcount">CharCount()</h2>
+
+<p>Renvoie un nombre contenant le nombre de caractères d&#8217;un fichier</p>
+
+<p><strong>Usage</strong> : <code>a = CharCount(File$)</code></p>
+
+<h2 id="directoryexists">DirectoryExists()</h2>
+
+<p>Teste l&#8217;existence d&#8217;un dossier.</p>
+
+<p><strong>Usage</strong> : DirectoryExists(File$)</p>
+
+<p>Renvoie : 1 pour oui, 0 pour non</p>
+
+<h2 id="executablefileexists">ExecutableFileExists()</h2>
+
+<p>Teste l&#8217;existence d&#8217;un fichier exécutable.</p>
+
+<p><strong>Usage</strong> : ExecutableFileExists(File$)</p>
+
+<p>Renvoie : 1 pour oui, 0 pour non</p>
+
+<h2 id="fileexists">FileExists()</h2>
+
+<p>Teste l&#8217;existence d&#8217;un fichier.</p>
+
+<p><strong>Usage</strong> : FileExists(File$)</p>
+
+<p>Renvoie : 1 pour oui, 0 pour non</p>
+
+<h2 id="killfile">Killfile()</h2>
+
+<p>Supprime un fichier</p>
+
+<p><strong>Usage</strong> : KillFile(filename$)</p>
+
+<p>Non, je ne ferai pas de version pour supprimer un tas de fichiers. La possibilité
+de rencontrer des espaces dans les noms de fichiers est trop lourde à gérer.
+Essayez une boucle FOR&#8230;NEXT.</p>
+
+<h2 id="linecount">LineCount()</h2>
+
+<p>Renvoie un nombre contenant le nombre de lignes d&#8217;un fichier</p>
+
+<p><strong>Usage</strong> : <code>a = LineCount(File$)</code></p>
+
+<h2 id="makefileexecutable">MakeFileExecutable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileExecutable(File$)</code></p>
+
+<h2 id="makefilereadable">MakeFileReadable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileReadable(File$)</code></p>
+
+<h2 id="makefilewritable">MakeFileWritable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileWritable(File$)</code></p>
+
+<h2 id="makefileununexecutable">MakeFileUnUnExecutable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileUnUnExecutable(File$)</code></p>
+
+<h2 id="makefileununreadable">MakeFileUnUnReadable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileUnUnReadable(File$)</code></p>
+
+<h2 id="makefileununwritable">MakeFileUnUnWritable()</h2>
+
+<p>Rend un fichier exécutable</p>
+
+<p><strong>Usage</strong> : <code>MakeFileUnUnWritable(File$)</code></p>
+
+<h2 id="removeextension">RemoveExtension$()</h2>
+
+<p>Retire l&#8217;extension d&#8217;un fichier</p>
+
+<p>Cela peut servir de premier pas quand vous voulez changer l&#8217;extension d&#8217;un
+fichier, même si vous ne savez pas laquelle c&#8217;est.</p>
+
+<p>Les fichiers cachés (les fichiers qui commencent par un point, utilisés en
+général pour la configuration et les réglages) et les fichiers sans point dans
+leur nom ne seront PAS changés, car dans les deux cas vous obtiendriez une chaîne
+vide.</p>
+
+<p>Notez que cette routine ne renomme pas vraiment le fichier : c&#8217;est votre code qui
+le fait. Elle vous donne seulement le nom du fichier sans l&#8217;extension.</p>
+
+<p><strong>Usage</strong> <code>a$ = RemoveExtension$(filename$)</code></p>
+
+<p><strong>Renvoie :</strong> <code>filename$</code> sans l&#8217;extension.</p>
+
+<p><strong>Exemple</strong></p>
+
+<pre><code>import stdlib_files:clear screen
+print RemoveExtension$(&quot;stdlib_files.yab&quot;)
+print RemoveExtension$(&quot;stdlib_files.yab&quot;) + &quot;.bas&quot;
+print RemoveExtension$(&quot;/boot/home/RenkuBASIC/data/RenkuBASIC/libs/stdlib_files.yab&quot;)
+</code></pre>
+
+<h2 id="symlinkexists">SymlinkExists()</h2>
+
+<p>Teste l&#8217;existence d&#8217;un lien symbolique.</p>
+
+<p><strong>Usage</strong> : SymlinkExists(File$)</p>
+
+<p>Renvoie : 1 pour oui, 0 pour non</p>
+
+<h2 id="wordcount">WordCount()</h2>
+
+<p>Renvoie un nombre contenant le nombre de mots d&#8217;un fichier</p>
+
+<p><strong>Usage</strong> : <code>a = WordCount(File$)</code></p>
+
+<hr />
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

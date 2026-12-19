@@ -79,6 +79,7 @@
 <li><a href="#localize">localize</a></li>
 <li><a href="#localizestop">localize stop</a></li>
 <li><a href="#translate">translate$()</a></li>
+<li><a href="#language">language$</a></li>
 <li><a href="#language_available">LANGUAGE_AVAILABLE$()</a></li>
 <li><a href="#timezones_availableedefaulttimezone">TIMEZONES_AVAILABLE$ e DEFAULTTIMEZONE</a></li>
 </ul>
@@ -610,6 +611,16 @@ print &quot;untranslated from here on&quot;
 messaggi che tornano già tradotti, come i messaggi dei menu.</p>
 
 <pre><code class="basic">print translate$(&quot;File&quot;)
+</code></pre>
+
+<h3 id="language">language$</h3>
+
+<p><code>language$</code> restituisce la lingua attuale del sistema come codice di due
+lettere, per esempio <code>en</code>, <code>de</code> o <code>fr</code>. Usatelo per scegliere messaggi o file
+tradotti.</p>
+
+<pre><code class="basic">a$ = language$
+if (a$ = &quot;de&quot;) print &quot;Hallo&quot;
 </code></pre>
 
 <h3 id="language_available">LANGUAGE_AVAILABLE$()</h3>

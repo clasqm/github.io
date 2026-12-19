@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="17.bibliothèquesstandard">17. Bibliothèques standard</h1>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#17.bibliothèquesstandard">17. Bibliothèques standard</a>
+<ul>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#bibliothèques:">Bibliothèques :</a>
+<ul>
+<li><a href="#stdlib_colors.yab:sous-programmespourlescouleurs">stdlib_colors.yab : sous-programmes pour les couleurs</a></li>
+<li><a href="#stdlib_compat.yab:sous-programmesdecompatibilité">stdlib_compat.yab : sous-programmes de compatibilité</a></li>
+<li><a href="#stdlib_core.yab:sous-programmesdebase">stdlib_core.yab : sous-programmes de base</a></li>
+<li><a href="#stdlib_cursor.yab:sous-programmespourlecurseur">stdlib_cursor.yab : sous-programmes pour le curseur</a></li>
+<li><a href="#stdlib_dialog.yab:sous-programmespourdialog">stdlib_dialog.yab : sous-programmes pour dialog</a></li>
+<li><a href="#stdlib_figlet.yab:sous-programmespourfiglet">stdlib_figlet.yab : sous-programmes pour figlet</a></li>
+<li><a href="#stdlib_files.yab:sous-programmespourlesfichiers">stdlib_files.yab : sous-programmes pour les fichiers</a></li>
+<li><a href="#stdlib_foreign.yab:sous-programmesexternes">stdlib_foreign.yab : sous-programmes externes</a></li>
+<li><a href="#stdlib_renkuos.yab:sous-programmespourrenkuos">stdlib_renkuos.yab : sous-programmes pour RenkuOS</a></li>
+<li><a href="#stdlib_hdialog.yab:sous-programmespourhdialog">stdlib_hdialog.yab : sous-programmes pour hdialog</a></li>
+<li><a href="#stdlib_kdialog.yab:sous-programmespourkdialog">stdlib_kdialog.yab : sous-programmes pour kdialog</a></li>
+<li><a href="#stdlib_menu.yab:sous-programmespourlesmenus">stdlib_menu.yab : sous-programmes pour les menus</a></li>
+<li><a href="#stdlib_native.yab:sous-programmesnatifsderenkubasic">stdlib_native.yab : sous-programmes natifs de RenkuBASIC</a></li>
+<li><a href="#stdlib_repo.yab:sous-programmespourrenkuos">stdlib_repo.yab : sous-programmes pour RenkuOS</a></li>
+<li><a href="#stdlib_shanty.yab:sous-programmespourshanty">stdlib_shanty.yab : sous-programmes pour shanty</a></li>
+<li><a href="#stdlib_toilet.yab:sous-programmespourtoiletpasdeblaguessilvousplaît">stdlib_toilet.yab : sous-programmes pour toilet (pas de blagues, s&#8217;il vous plaît)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="introduction">Introduction</h2>
+
+<p>Ceci est la documentation des bibliothèques standard de RenkuBASIC.
+Ces bibliothèques ont été converties depuis un ensemble plus ancien appelé
+Basenji, pour le dialecte yabasic réservé à la ligne de commande. Des traces de
+cette origine peuvent rester dans la documentation.</p>
+
+<h2 id="bibliothèques:">Bibliothèques :</h2>
+
+<p>Toutes ces bibliothèques sont des travaux en cours ! Par exemple,
+vous pouvez voir que seules certaines fonctions de l&#8217;utilitaire <code>dialog</code>
+sont disponibles. Ces routines ne disparaîtront pas dans les versions
+suivantes, mais seront rejointes par de nouvelles qui explorent d&#8217;autres
+aspects de <code>dialog</code>.</p>
+
+<p>Beaucoup de fonctionnalités que vous voyez ici seront plus tard
+intégrées à RenkuBASIC lui-même. Il y aura de la documentation
+sur toute mesure transitoire.</p>
+
+<h3 id="stdlib_colors.yab:sous-programmespourlescouleurs">stdlib_colors.yab : sous-programmes pour les couleurs</h3>
+
+<p>Des sous-programmes qui gèrent les couleurs du texte et du fond d&#8217;un Terminal au-delà de ce que RenkuBASIC sait faire facilement.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_colors.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_compat.yab:sous-programmesdecompatibilité">stdlib_compat.yab : sous-programmes de compatibilité</h3>
+
+<p><strong>Expérimental !!</strong> - Créé pour rendre un peu plus facile l&#8217;importation de programmes BASIC d&#8217;autres dialectes, en créant des alias pour les commandes <code>yabasic</code> existantes.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_compat.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_core.yab:sous-programmesdebase">stdlib_core.yab : sous-programmes de base</h3>
+
+<p>Des sous-programmes qui peuvent être appelés depuis d&#8217;autres routines.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_core.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_cursor.yab:sous-programmespourlecurseur">stdlib_cursor.yab : sous-programmes pour le curseur</h3>
+
+<p>Gèrent le curseur dans un programme en ligne de commande.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <em>tput</em>. Il fait partie du paquet <code>ncurses</code> et devrait déjà être présent dans une installation RenkuOS par défaut.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_cursor.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_dialog.yab:sous-programmespourdialog">stdlib_dialog.yab : sous-programmes pour dialog</h3>
+
+<p>Affichent divers widgets de texte et prennent des informations auprès de l&#8217;utilisateur.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>dialog</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install dialog</code> ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_dialog.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_figlet.yab:sous-programmespourfiglet">stdlib_figlet.yab : sous-programmes pour figlet</h3>
+
+<p>Affichent des messages de texte avec des polices ornées.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>figlet</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install figlet</code> ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_figlet.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_files.yab:sous-programmespourlesfichiers">stdlib_files.yab : sous-programmes pour les fichiers</h3>
+
+<p>Des sous-programmes qui obtiennent des informations sur les fichiers ou les manipulent d&#8217;une façon ou d&#8217;une autre.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_files.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_foreign.yab:sous-programmesexternes">stdlib_foreign.yab : sous-programmes externes</h3>
+
+<p>Utilisent des programmes externes dans le code yabmm.</p>
+
+<p>Ces routines utilisent des utilitaires qui ne sont pas fournis avec une installation par défaut de RenkuOS et ne peuvent pas être installés depuis le dépôt RenkuOSDepot, mais doivent être téléchargés depuis un site externe, ou bien sont fournis avec <code>yabmm</code>.</p>
+
+<p>Vous devrez vous assurer que votre utilisateur les a.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_foreign.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_renkuos.yab:sous-programmespourrenkuos">stdlib_renkuos.yab : sous-programmes pour RenkuOS</h3>
+
+<p>Ces routines utilisent des utilitaires fournis avec une installation par défaut de RenkuOS.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_renkuos.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_hdialog.yab:sous-programmespourhdialog">stdlib_hdialog.yab : sous-programmes pour hdialog</h3>
+
+<p>Affichent divers widgets graphiques et prennent des informations auprès de l&#8217;utilisateur.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>hdialog</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install hdialog</code> ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_hdialog.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_kdialog.yab:sous-programmespourkdialog">stdlib_kdialog.yab : sous-programmes pour kdialog</h3>
+
+<p>Affichent divers widgets graphiques et prennent des informations auprès de l&#8217;utilisateur.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>kdialog</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install dialog</code> ou <code>pkgman install dialog_kf6</code>, selon la configuration de vos applications KDE, ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_kdialog.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_menu.yab:sous-programmespourlesmenus">stdlib_menu.yab : sous-programmes pour les menus</h3>
+
+<p>Des routines qui créent des menus à l&#8217;écran pour votre programme.</p>
+
+<p>Ces routines demandent divers utilitaires externes. Les instructions d&#8217;installation sont données dans chaque section.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_menu.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_native.yab:sous-programmesnatifsderenkubasic">stdlib_native.yab : sous-programmes natifs de RenkuBASIC</h3>
+
+<p>Utilisent diverses routines BASIC.</p>
+
+<p>Ces routines sont écrites en BASIC et ne demandent aucun utilitaire externe, sauf dans quelques cas <code>tput</code>, qui fait partie de <code>ncurses</code> et est installé par défaut sur RenkuOS.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_native.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_repo.yab:sous-programmespourrenkuos">stdlib_repo.yab : sous-programmes pour RenkuOS</h3>
+
+<p>Utilisent divers utilitaires du dépôt Haiports.</p>
+
+<p>Ces routines utilisent des utilitaires qui ne sont pas fournis avec une installation par défaut de RenkuOS, mais peuvent être installés depuis le dépôt RenkuOSPorts. Vous devrez vous assurer que votre utilisateur les a, par exemple en les déclarant comme dépendance dans le <code>.PackageInfo</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_repo.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_shanty.yab:sous-programmespourshanty">stdlib_shanty.yab : sous-programmes pour shanty</h3>
+
+<p>Affichent divers widgets graphiques et prennent des informations auprès de l&#8217;utilisateur.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>shanty</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install shanty</code> ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_shanty.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<h3 id="stdlib_toilet.yab:sous-programmespourtoiletpasdeblaguessilvousplaît">stdlib_toilet.yab : sous-programmes pour toilet (pas de blagues, s&#8217;il vous plaît)</h3>
+
+<p>Affichent des messages de texte avec des polices ornées.</p>
+
+<p>Ces routines demandent l&#8217;utilitaire <code>toilet</code>. Il ne fait pas partie de l&#8217;installation par défaut de RenkuOS et doit être installé avec la commande <code>pkgman install toilet</code>, ou déclaré comme dépendance dans le <code>.PackageInfo.</code> de votre application.</p>
+
+<p>Cliquez <a href="./stdlib/stdlib_toilet.html">ici</a> pour plus de détails sur les routines disponibles.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

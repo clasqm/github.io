@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="annexed.lelanceurrkb_launcher">Annexe D. Le lanceur rkb_launcher</h1>
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<p>RenkuBASIC lui-même est une application d&#8217;arrière-plan : il n&#8217;a pas de fenêtre
+propre et pas d&#8217;entrée dans la Deskbar. Un programme lancé depuis un Terminal
+ressemble donc à un processus anonyme. Le lanceur, <code>rkb_launcher</code>, enveloppe un
+programme dans une petite application native, pour qu&#8217;il apparaisse dans la
+Deskbar et dans Applications récentes, et pour que fermer l&#8217;un ferme l&#8217;autre.</p>
+
+<p>Le lanceur se trouve dans <code>cppstub/</code> et se compile avec un simple Makefile,
+séparément de la compilation CMake de l&#8217;interpréteur.</p>
+
+<h2 id="compilerunlanceur">Compiler un lanceur</h2>
+
+<p>On compile un lanceur par programme. Indiquez le nom du programme à envelopper,
+puis lancez <code>make</code> avec ce nom :</p>
+
+<pre><code class="sh">cd cppstub
+make AllInOne.yab
+</code></pre>
+
+<p>Ceci écrit <code>./AllInOne</code>, un simple exécutable ELF. Rien n&#8217;y est figé sauf la façon
+dont il trouve l&#8217;interpréteur : le lanceur cherche le programme dont le nom est
+le nom de son propre exécutable plus <code>.yab</code> (<code>AllInOne</code> lance <code>AllInOne.yab</code>),
+d&#8217;abord à côté du lanceur lui-même, puis dans le dossier courant. <code>make clean</code>
+retire le lanceur et son fichier objet.</p>
+
+<p>Un chemin de programme donné sur la ligne de commande, ou un fichier déposé sur
+le lanceur, a la priorité sur la règle du nom. Un lanceur exécute un seul
+programme : un autre dépôt est ignoré pendant qu&#8217;un programme tourne.</p>
+
+<p>Le lanceur ne porte aucune ressource propre, c&#8217;est donc un simple exécutable ELF :
+l&#8217;add-on FileTypes du Tracker peut lui donner une icône, mais sa signature
+d&#8217;application est celle compilée dans <code>rkb_launcher.cpp</code> (voir les Limites
+ci-dessous). Il peut se compiler n&#8217;importe où ; il trouve son programme à côté de
+lui ou dans le dossier courant.</p>
+
+<figure>
+<img src="../manual-images/d.0.png" alt="filetypes addon" />
+<figcaption>filetypes addon</figcaption>
+</figure>
+
+<p>Le fichier AllInOne.zip du dossier Examples contient un lanceur d&#8217;exemple avec
+appsig et icône déjà en place. Décompressez-le dans un dossier avec AllInOne.yab
+et double-cliquez dessus. Remarquez comment, à la différence des applications Yab,
+il n&#8217;y a pas d&#8217;entrée séparée dans la Deskbar pour l&#8217;interpréteur lui-même,</p>
+
+<figure>
+<img src="../manual-images/d.1.png" alt="deskbar current" />
+<figcaption>deskbar current</figcaption>
+</figure>
+
+<p>et comment, après que vous avez fermé le programme, il apparaît dans le menu
+Applications récentes.</p>
+
+<figure>
+<img src="../manual-images/d.2.png" alt="recent apps" />
+<figcaption>recent apps</figcaption>
+</figure>
+
+<h2 id="utiliserunlanceur">Utiliser un lanceur</h2>
+
+<p>Mettez le lanceur et le fichier <code>.yab</code> dans le même dossier, puis lancez le
+lanceur depuis le Tracker, depuis la Deskbar ou depuis un Terminal :</p>
+
+<pre><code class="sh">./AllInOne
+</code></pre>
+
+<p>La Deskbar et Applications récentes montrent le nom du lanceur (<code>AllInOne</code>).
+Comme le lanceur est une application normale au premier plan, c&#8217;est lui l&#8217;entrée
+de la Deskbar pour le programme ; l&#8217;interpréteur continue de tourner en
+arrière-plan derrière lui.</p>
+
+<h2 id="arrêt">Arrêt</h2>
+
+<p>Chaque côté ferme l&#8217;autre. Quand le programme finit, le lanceur quitte ; quand on
+quitte le lanceur, on demande à l&#8217;interpréteur de quitter et il est tué s&#8217;il ne
+l&#8217;a pas fait après 1,5 seconde. Un programme qui garde des données non
+enregistrées devrait donc gérer lui-même <code>_QuitRequested</code> (voir le
+<a href="10-Fenetres.html#messages">chapitre 10</a>) plutôt que compter sur sa fermeture.</p>
+
+<h2 id="trouverlinterpréteur">Trouver l&#8217;interpréteur</h2>
+
+<p>Le lanceur cherche <code>renkubasic</code> dans cet ordre : le dossier indiqué par la
+variable d&#8217;environnement <code>RENKUBASIC_DIR</code>, le dossier du lanceur lui-même, les
+dossiers de <code>PATH</code>, et enfin les dossiers standard des binaires. Si l&#8217;interpréteur
+est installé dans un endroit inhabituel, fixez <code>RENKUBASIC_DIR</code>.</p>
+
+<h2 id="limites">Limites</h2>
+
+<p>Tous les lanceurs se compilent depuis le même source et utilisent la même
+signature d&#8217;application, <code>application/x-vnd.renkubasic-launcher</code>, donc la
+signature seule ne distingue pas deux lanceurs ; ils se distinguent par le nom de
+l&#8217;exécutable. Donner à chaque lanceur sa propre signature voudrait dire modifier
+<code>kApplicationSignature</code> dans <code>rkb_launcher.cpp</code> et recompiler, ce que cette
+version ne fait pas.</p>
+
+<hr />
+
+<p><a href="./index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

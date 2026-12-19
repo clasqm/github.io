@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sous-programmespourlesmenus">Sous-programmes pour les menus</h1>
+
+<p><strong>Des routines qui créent des menus à l&#8217;écran pour votre programme.</strong></p>
+
+<p>Ces routines demandent divers utilitaires externes. Les instructions
+d&#8217;installation sont données dans chaque section.</p>
+
+<p>Pour utiliser cette bibliothèque, mettez cette commande tôt dans votre code :<br />
+<code>import stdlib_menu</code></p>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sous-programmespourlesmenus">Sous-programmes pour les menus</a>
+<ul>
+<li><a href="#lotusmenu">LotusMenu$()</a></li>
+<li><a href="#pmenu">Pmenu()</a></li>
+<li><a href="#pmenudir">PmenuDir()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="lotusmenu">LotusMenu$()</h2>
+
+<p>Crée un menu de style Lotus 1&#8211;2&#8211;3</p>
+
+<p>Pour les plus jeunes d&#8217;entre nous, Lotus 1&#8211;2&#8211;3 était un tableur de l&#8217;époque DOS
+qui utilisait un menu horizontal d&#8217;une ligne en bas de l&#8217;écran. Ce sous-programme
+imite cette fonction, mais vous pouvez aussi le placer en haut de l&#8217;écran. Ou
+vraiment n&#8217;importe où.</p>
+
+<p>Ce sous-programme demande l&#8217;utilitaire fourni <code>stdlib_smenu</code>, un programme qui
+crée des menus. Le code source et les conditions de licence sont
+<a href="https://github.com/p-gen/smenu">ici</a>.</p>
+
+<p><strong>Usage</strong> : <code>a$ = LotusMenu$(Itemlist$)</code></p>
+
+<ul>
+<li><code>Itemlist$</code> :	Une liste d&#8217;options de menu d&#8217;UN SEUL MOT, séparées par des espaces</li>
+</ul>
+
+<p>Déplacez-vous dans le menu avec les touches flèche gauche et droite,
+pressez ENTRÉE pour choisir. L&#8217;usage de la souris est désactivé
+(le simple clic marchait, le double clic non).</p>
+
+<p>Sinon, pressez / puis tapez le nom de l&#8217;entrée jusqu&#8217;à ce que la bonne
+soit la seule en surbrillance, puis pressez Entrée.</p>
+
+<p>Si les options dépassent la place horizontale disponible, le menu
+défile pour compenser.</p>
+
+<p>LotusMenu fonctionne toujours en vidéo inverse, donc la couleur n&#8217;est pas une
+chose dont vous devez vous soucier.</p>
+
+<figure>
+<img src="imgs/menu_lotusmenu2.png" alt="" />
+</figure>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>#!  renkubasic
+import stdlib_menu: import stdlib_cursor: clear screen
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorHome()
+	a$ = LotusMenu$(&quot;This is just a demo. Select Exit&quot;)
+wend
+a$ = &quot;&quot;
+while(instr(a$,&quot;Exit&quot;) = 0)
+	CursorBottom()
+	a$ = LotusMenu$(&quot;This is the second demo. Select Exit&quot;)
+wend: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_lotusmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenu">Pmenu()</h2>
+
+<p>Crée un simple menu déroulant</p>
+
+<p>Ce sous-programme demande l&#8217;utilitaire fourni <code>stdlib_pmenu</code>, un programme python
+qui crée de simples menus déroulants. Le code source et les conditions de licence
+sont <a href="https://github.com/sgtpep/pmenu">ici</a>. Utiliser cet utilitaire ajoute
+<code>python3</code> aux dépendances de votre application.</p>
+
+<p><code>Pmenu</code> nettoie l&#8217;écran en affichant son menu, donc préparez-vous à recréer votre
+écran.</p>
+
+<p>Une fois créé, l&#8217;utilisateur peut se déplacer dans le menu avec les touches
+flèche ou simplement taper les options jusqu&#8217;à ce qu&#8217;il n&#8217;en reste qu&#8217;une.
+ENTRÉE choisit. ESC sort et produit une chaîne vide.</p>
+
+<p><strong>Usage</strong> : <code>a$ = Pmenu$ (Title$, Item$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 	Ce qui est affiché au-dessus du menu. Peut contenir plusieurs mots.</li>
+<li><code>Item$:</code> 		Une liste d&#8217;entrées de menu d&#8217;UN SEUL MOT, séparées par des espaces.</li>
+</ul>
+
+<p><strong>Exemple</strong> :</p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+for f = 1 to 2: LoremIpsum(): next f
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+a$ = Pmenu$( &quot;The Menu!&quot;, &quot;File Edit Search View Window Help&quot;)
+a$ = StripLF$(a$) //get rid of unwanted LF
+clear screen: print: print: 
+for f = 1 to 2: LoremIpsum(): next f   //recreate screen
+Print reverse at (0,0) &quot;   You selected &quot; + a$ + &quot;   &quot;
+inkey$: exit
+</code></pre>
+
+<figure>
+<img src="imgs/menu_pmenu.png" alt="" />
+</figure>
+
+<h2 id="pmenudir">PmenuDir()</h2>
+
+<p>Crée un simple menu déroulant qui choisit un dossier</p>
+
+<p>Ce sous-programme demande l&#8217;utilitaire fourni <code>stdlib_pmenu</code>, un programme python
+qui crée de simples menus déroulants. Le code source et les conditions de licence
+sont <a href="https://github.com/sgtpep/pmenu">ici</a>. Utiliser cet utilitaire ajoute
+<code>python3</code> aux dépendances de votre application.</p>
+
+<p><code>Pmenu</code> nettoie l&#8217;écran en affichant son menu, donc préparez-vous à recréer votre
+écran.</p>
+
+<p>Une fois créé, l&#8217;utilisateur peut se déplacer dans le menu avec les touches
+flèche ou simplement taper les options jusqu&#8217;à ce qu&#8217;il n&#8217;en reste qu&#8217;une.
+ENTRÉE choisit. ESC sort et produit une chaîne vide.</p>
+
+<p><strong>Usage</strong> : <code>a$ = PmenuDir$ (Title$, InitialDir$)</code></p>
+
+<ul>
+<li><code>Title$:</code> 		Ce qui est affiché au-dessus du menu. Peut contenir plusieurs mots.</li>
+<li><code>InitialDir$:</code> 	Le dossier facultatif par où commencer.</li>
+</ul>
+
+<p><strong>Renvoie</strong> : Le dossier choisi sous forme de chaîne</p>
+
+<p>Malheureusement, nous ne pouvons l&#8217;utiliser que pour construire des chemins,
+puisque nous n&#8217;avons pas de commande CHDIR.</p>
+
+<p><strong>Exemple</strong></p>
+
+<pre><code>#!  renkubasic
+import stdlib_core: import stdlib_menu: clear screen
+print reverse &quot;Press ESC to access the menu&quot;: print
+while (m$ &lt;&gt; &quot;esc&quot;): m$ = inkey$ : wend
+d$ = StripLF$(system$(&quot;pwd&quot;))
+a$ = PmenuDir$( &quot;Directories in &quot; + d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ : 
+print reverse &quot;Press ESC to access the menu again&quot;: inkey$
+d$ = &quot;/boot/home/Desktop&quot;
+a$ = PmenuDir$( &quot;Directories in &quot; + d$, d$)
+clear screen
+Print reverse &quot; You selected &quot; + d$ + &quot;/&quot; + a$ 
+inkey$: exit
+</code></pre>
+
+<hr />
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

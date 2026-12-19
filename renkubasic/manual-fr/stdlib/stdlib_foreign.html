@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+	<meta charset="utf-8"/>
+</head>
+<body>
+
+<h1 id="sous-programmesexternes">Sous-programmes externes</h1>
+
+<p><strong>Utilisent des programmes externes dans le code RenkuBASIC.</strong></p>
+
+<p>Ces routines utilisent des utilitaires qui ne sont pas fournis avec une
+installation par défaut de RenkuOS et ne peuvent pas être installés depuis le
+dépôt RenkuOSPorts, mais doivent être téléchargés et peut-être compilés
+depuis un site externe,
+<strong>ou</strong> qui sont fournis avec RenkuBASIC. Les instructions suivent pour chaque
+routine.</p>
+
+<p>Vous devrez vous assurer que votre utilisateur a les utilitaires sous-jacents.</p>
+
+<p>Pour utiliser cette bibliothèque, mettez ces commandes tôt dans votre code :</p>
+
+<p><code>import stdlib_core</code><br />
+<code>import stdlib_foreign</code></p>
+
+<hr />
+
+<p><strong>Table des matières</strong></p>
+
+<div class="TOC">
+
+<ul>
+<li><a href="#sous-programmesexternes">Sous-programmes externes</a>
+<ul>
+<li><a href="#banner">Banner()</a></li>
+<li><a href="#buttonbox">ButtonBox()</a></li>
+<li><a href="#rain">Rain()</a></li>
+<li><a href="#suck">Suck()</a></li>
+</ul>
+</li>
+</ul>
+</div>
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+<hr />
+
+<h2 id="banner">Banner()</h2>
+
+<p>Affiche du texte en grand</p>
+
+<p>C&#8217;est une alternative plus simple à <code>figlet</code> et <code>toilet</code> et
+elle utilise l&#8217;utilitaire fourni <code>stdlib_banner</code>. Le code source original
+est <a href="https://github.com/UffeJakobsen/sysvbanner">ici</a>. La licence originale
+s&#8217;applique toujours.</p>
+
+<p>Si vous distribuez votre programme, vous devrez distribuer cet exécutable avec
+lui.</p>
+
+<p><strong>Usage</strong> : Banner (text$)</p>
+
+<h2 id="buttonbox">ButtonBox()</h2>
+
+<p>Crée une fenêtre avec une colonne de boutons</p>
+
+<p>Crée et affiche dynamiquement une série de boutons dans
+une fenêtre GTK3, chacun lançant une commande quand on le presse.</p>
+
+<p><strong>Usage</strong> : <code>ButtonBox(label$, buttons$)</code></p>
+
+<ul>
+<li><code>label$</code> : Le texte de l&#8217;onglet jaune. Les espaces sont permis.</li>
+<li><code>buttons$</code> : Une chaîne avec des titres de boutons et des commandes en alternance, séparés par des espaces.</li>
+</ul>
+
+<p><strong>Exemple</strong></p>
+
+<pre><code>import stdlib_core: import stdlib_foreign
+ButtonBox(&quot;This is a test&quot;, &quot;Editor StyledEdit Browser WebPositive Updater SoftwareUpdater&quot;)
+</code></pre>
+
+<figure>
+<img src="imgs/foreign_buttonbox.png" alt="" />
+</figure>
+
+<p><code>ButtonBox()</code> utilise l&#8217;utilitaire <code>sgt</code>. Vous pouvez le télécharger
+<a href="https://sourceforge.net/projects/misc-RenkuOS-utilities-and-ports/files/sgt/">ici</a>
+et le code source est <a href="https://github.com/ngpaladi/simple-gtk-tools">ici</a>. La
+licence originale s&#8217;applique toujours.</p>
+
+<p><code>ButtonBox()</code> <em>affichera</em> quelques messages d&#8217;erreur dans votre Terminal. Ce n&#8217;est
+pas la faute du programme mais celle de l&#8217;implémentation GTK de RenkuOS.
+Redessinez votre écran après avoir appelé cet utilitaire !</p>
+
+<h2 id="rain">Rain()</h2>
+
+<p>Un économiseur d&#8217;écran pour le terminal</p>
+
+<p><strong>Usage</strong> : <code>Rain()</code></p>
+
+<p>Pressez q pour quitter l&#8217;économiseur d&#8217;écran</p>
+
+<p>Rain utilise l&#8217;utilitaire fourni <code>stdlib_rain</code>. Le code source
+original est <a href="https://github.com/nkleemann/ascii-rain">ici</a>.
+Si vous distribuez votre programme, vous devrez distribuer cet exécutable avec
+lui.</p>
+
+<h2 id="suck">Suck()</h2>
+
+<p>Suck nettoie l&#8217;écran du Terminal de façon amusante en « aspirant »
+tout vers le centre de l&#8217;écran. Une alternative
+à la commande CLS.</p>
+
+<p>Suck utilise l&#8217;utilitaire fourni <code>stdlib_suck</code>. Le code source
+original est <a href="http://mama.indstate.edu/users/ice/progs.html">ici</a>.
+Si vous distribuez votre programme, vous devrez distribuer cet exécutable avec
+lui.</p>
+
+<p><strong>Usage</strong> : <code>Suck()</code></p>
+
+<hr />
+
+<p><a href="../index.html">Retour à l&#8217;index</a></p>
+
+</body>
+</html>
+

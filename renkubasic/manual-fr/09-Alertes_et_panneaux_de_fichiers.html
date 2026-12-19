@@ -18,6 +18,7 @@
 <ul>
 <li><a href="#alert">alert</a></li>
 <li><a href="#filepanel">filepanel</a></li>
+<li><a href="#notify">notify</a></li>
 </ul>
 </li>
 </ul>
@@ -122,6 +123,17 @@ while (not quitting)
     if (instr(message$, &quot;Open&quot;)) file$ = filepanel &quot;load-file&quot;, &quot;Open&quot;, &quot;&quot;, &quot;&quot;
     if (instr(message$, &quot;_QuitRequested&quot;)) quitting = true
 wend
+</code></pre>
+
+<h2 id="notify">notify</h2>
+
+<p><code>notify text$</code> envoie une notification par le service de notifications de
+RenkuOS. Les notifications disparaissent après dix secondes ou quand on clique
+dessus. Sans texte, ou si la notification n&#8217;a pas pu être envoyée, <code>notify</code>
+renvoie 1 ; en cas de succès, il renvoie 0. <code>notify &quot;...&quot;</code> et
+<code>x = notify &quot;...&quot;</code> sont tous deux valides.</p>
+
+<pre><code class="basic">x = notify &quot;The download has finished.&quot;
 </code></pre>
 
 <hr />

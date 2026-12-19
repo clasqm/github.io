@@ -24,6 +24,8 @@
 <li><a href="#executeandexecute">execute and execute$</a></li>
 </ul>
 </li>
+<li><a href="#nano">nano</a></li>
+<li><a href="#expander">expander</a></li>
 <li><a href="#reservedwords">Reserved words</a></li>
 <li><a href="#oddsandends">Odds and ends</a></li>
 </ul>
@@ -169,6 +171,27 @@ end sub
 
 <p>Almost always you should just write the subroutine&#8217;s name directly; use <code>execute</code>
 when the name is data.</p>
+
+<h2 id="nano">nano</h2>
+
+<p><code>nano file$</code> opens <code>file$</code> in the nano text editor in the current Terminal
+window. Without an argument, <code>nano</code> starts the editor with no file loaded. If
+the program has no Terminal window (a GUI program), a new Terminal window opens.
+<code>nano</code> returns 0 on success and 1 on failure; <code>x = nano</code> is valid.</p>
+
+<pre><code class="basic">x = nano &quot;notes.txt&quot;
+if (x &lt;&gt; 0) print &quot;nano did not start&quot;
+</code></pre>
+
+<h2 id="expander">expander</h2>
+
+<p><code>expander file$</code> opens <code>file$</code> in Expander, the RenkuOS archive tool
+(<code>/boot/system/apps/Expander</code>). Without an argument it opens Expander with no
+file loaded. <code>expander</code> returns 0 on success and 1 on failure; <code>x = expander</code>
+is valid.</p>
+
+<pre><code class="basic">x = expander &quot;archive.zip&quot;
+</code></pre>
 
 <h2 id="reservedwords">Reserved words</h2>
 

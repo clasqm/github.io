@@ -17,6 +17,7 @@
 <li><a href="#6.dateiverwaltung">6. Dateiverwaltung</a>
 <ul>
 <li><a href="#open">open</a></li>
+<li><a href="#freefile">freefile</a></li>
 <li><a href="#lesen:inputundlineinput">Lesen: input # und line input</a></li>
 <li><a href="#eof">eof()</a></li>
 <li><a href="#seekundtell">seek und tell</a></li>
@@ -143,6 +144,19 @@ for i = 1 to 3
 next i
 close 1
 </code></pre>
+
+<h2 id="freefile">freefile</h2>
+
+<p><code>freefile</code> gibt die niedrigste Dateinummer zurück, die nicht benutzt wird.
+Verwenden Sie sie, wenn Sie eine Dateinummer selbst übernehmen. Das Ergebnis ist
+eine Zahl, also funktioniert <code>handle = freefile</code> auch ohne Klammern.</p>
+
+<pre><code class="basic">handle = freefile : open &quot;file.txt&quot; for writing as #handle
+print #handle &quot;written through the first free channel&quot;
+close #handle
+</code></pre>
+
+<p>Wenn alle Kanäle benutzt werden, gibt <code>freefile</code> 0 zurück.</p>
 
 <h2 id="lesen:inputundlineinput">Lesen: input # und line input</h2>
 

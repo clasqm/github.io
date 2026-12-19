@@ -24,6 +24,8 @@
 <li><a href="#executeetexecute">execute et execute$</a></li>
 </ul>
 </li>
+<li><a href="#nano">nano</a></li>
+<li><a href="#expander">expander</a></li>
 <li><a href="#mots-reserves">Mots réservés</a></li>
 <li><a href="#bricoles">Bricoles</a></li>
 </ul>
@@ -175,6 +177,28 @@ end sub
 
 <p>Presque toujours, vous devriez simplement écrire le nom du sous-programme ;
 utilisez <code>execute</code> quand le nom est une donnée.</p>
+
+<h2 id="nano">nano</h2>
+
+<p><code>nano file$</code> ouvre <code>file$</code> dans l&#8217;éditeur de texte nano dans la fenêtre Terminal
+actuelle. Sans argument, <code>nano</code> démarre l&#8217;éditeur sans fichier chargé. Si le
+programme n&#8217;a pas de fenêtre Terminal (un programme graphique), une nouvelle
+fenêtre Terminal s&#8217;ouvre. <code>nano</code> renvoie 0 en cas de succès et 1 en cas d&#8217;échec ;
+<code>x = nano</code> est valide.</p>
+
+<pre><code class="basic">x = nano &quot;notes.txt&quot;
+if (x &lt;&gt; 0) print &quot;nano did not start&quot;
+</code></pre>
+
+<h2 id="expander">expander</h2>
+
+<p><code>expander file$</code> ouvre <code>file$</code> dans Expander, l&#8217;outil d&#8217;archives de RenkuOS
+(<code>/boot/system/apps/Expander</code>). Sans argument, il ouvre Expander sans fichier
+chargé. <code>expander</code> renvoie 0 en cas de succès et 1 en cas d&#8217;échec ;
+<code>x = expander</code> est valide.</p>
+
+<pre><code class="basic">x = expander &quot;archive.zip&quot;
+</code></pre>
 
 <h2 id="mots-reserves">Mots réservés</h2>
 
